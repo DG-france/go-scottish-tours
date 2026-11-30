@@ -22,4 +22,10 @@ class TourType extends Model
     {
         return $q->where('is_active', true)->orderBy('sort')->orderBy('name');
     }
+
+    /** "Inclusions" (Admin > Tour types, one per line) as a list. */
+    public function inclusionList(): array
+    {
+        return array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $this->inclusions))));
+    }
 }

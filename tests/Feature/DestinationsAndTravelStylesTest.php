@@ -60,7 +60,7 @@ class DestinationsAndTravelStylesTest extends TestCase
     public function test_menu_and_sitemap_link_the_new_pages(): void
     {
         $this->seedContent();
-        $this->get('/')->assertOk()->assertSee('mega-destinations', false)->assertSee('mega-styles', false)->assertSee(route('travel-styles.show', 'luxury'));
+        $this->get('/destinations')->assertOk()->assertSee(route('destinations.show', 'edinburgh'));
         $this->get('/sitemap.xml')->assertOk()->assertSee(route('destinations.index'))->assertSee(route('travel-styles.show', 'scenic'));
     }
 

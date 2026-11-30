@@ -185,3 +185,35 @@
 /* Home page sections (not the hero): 90px top/bottom, 60px left/right from tablet width up (unlayered so it wins over py-* utilities) */
 @media (min-width: 40rem) { .home-sec, .home-secs > section { padding: 90px 60px; } }
 @media (min-width: 40rem) { .home-sec.home-sec-flush { padding-inline: 0; } }
+
+/*
+ |----------------------------------------------------------------------
+ | goscottishtours.com look (copied 2026-11-30): eyebrow with blue rule + red dot,
+ | italic blue accent words with a red underline, red pill buttons, pale saltire
+ | decorations behind light sections.
+ |----------------------------------------------------------------------
+ */
+@layer components {
+    .gst-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .68rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--color-brand-blue); }
+    .gst-eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: var(--color-brand-blue); }
+    .gst-eyebrow > .dot, .gst-eyebrow::after { content: none; }
+    .gst-eyebrow .dot { display: inline-block; width: .4rem; height: .4rem; border-radius: 9999px; background: var(--color-brand-red); box-shadow: 0 0 0 3px rgb(203 76 70 / .18); }
+    .gst-eyebrow.on-dark { color: #fff; }
+    .gst-eyebrow.on-dark::before { background: rgb(255 255 255 / .6); }
+    .gst-h2 { font-size: 2.1rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--color-ink); }
+    @media (min-width: 64rem) { .gst-h2 { font-size: 3.25rem; } }
+    .gst-accent { font-style: italic; font-weight: 400; color: var(--color-brand-blue); text-decoration: underline; text-decoration-color: var(--color-brand-red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+    .gst-accent.on-dark { color: #fff; }
+    .btn-pill { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; background: var(--color-brand-red); color: #fff; padding: .95rem 1.75rem; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: background .2s, transform .2s; }
+    .btn-pill:hover { background: var(--color-brand-red-dark); transform: translateY(-1px); }
+    .btn-box { display: inline-flex; align-items: center; justify-content: center; padding: .6rem 1rem; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid transparent; transition: background .2s, color .2s; }
+    .btn-box.red { background: var(--color-brand-red); color: #fff; } .btn-box.red:hover { background: var(--color-brand-red-dark); }
+    .btn-box.ghost { border-color: rgb(255 255 255 / .8); color: #fff; } .btn-box.ghost:hover { background: #fff; color: var(--color-brand-navy); }
+    /* Pale saltire (St Andrew's cross) shapes behind light sections, as on goscottishtours.com */
+    .saltire { position: relative; isolation: isolate; overflow: hidden; }
+    .saltire::before, .saltire::after { content: ''; position: absolute; z-index: -1; width: 30rem; height: 30rem; pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M12 0h16l22 30L72 0h16L58 41l42 59H84L50 52 16 100H0l42-59z' fill='%23cfe5f4'/%3E%3C/svg%3E") center/contain no-repeat; opacity: .4; }
+    .saltire::before { left: -9rem; top: -6rem; transform: rotate(-8deg); }
+    .saltire::after { right: -9rem; bottom: -8rem; transform: rotate(10deg); }
+    .saltire.saltire-top::after { top: -8rem; bottom: auto; }
+}

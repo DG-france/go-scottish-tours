@@ -13,7 +13,7 @@ return [
         'self-drive' => ['Self Drive', 'car', 'Drive yourself at your own pace with pre-booked stays, a suggested route and local tips.',
             'Pick up a rental car and follow a route planned around you. You choose where to linger and when to stop for a view; we arrange the stays and the day-by-day route notes.',
             "Pre-booked hotels and B&Bs\nA suggested route with day-by-day notes\nLocal tips for every stop\nYou drive at your own pace",
-            "Rental Car\nFlexible Pace\n3-4 Star Hotels\nCurated Activity", 'type-self-drive'],
+            "Premium Rental Car\nFlexible Pace\n3-4 Star Hotels\nCurated Activity", 'type-self-drive'],
         'chauffeur-driven' => ['Chauffeur Driven', 'steering', 'Sit back while a private driver handles the roads, parking and timings.',
             'A private driver takes you between your stays, so you can watch the glens and lochs go by instead of the single-track roads.',
             "A private driver between your stays\nRoads, parking and timings handled for you\nStays and route planned around you\nTime to enjoy the scenery and a dram",

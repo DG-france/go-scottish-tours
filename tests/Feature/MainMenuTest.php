@@ -5,28 +5,31 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** The header copies goscottishtours.com: top bar, then Home, Self Drive, Chauffeur Driven, Coach Tours, About (mega menus of photo cards). */
 class MainMenuTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_menu_has_home_first_and_packages_only_inside_the_tours_menu(): void
+    public function test_menu_matches_goscottishtours_order_and_mega_menus(): void
     {
         $this->seedContent();
         $html = $this->get('/about')->assertOk()->getContent();
 
-        // desktop nav: Home comes before Tours, and there is no stand-alone "Packages" item any more
-        $desktop = substr($html, strpos($html, 'aria-label="Main"'), 6000);
-        $this->assertLessThan(strpos($desktop, '>Tours</a>'), strpos($desktop, '>Home</a>'));
-        // the "Tours" label itself is a link to the Packages page
-        $this->assertMatchesRegularExpression('#<a href="' . preg_quote(route('packages.index'), '#') . '"[^>]*>Tours</a>#', $desktop);
-        $this->assertStringNotContainsString('hover:bg-current/10">Packages</a>', $html);
+        $desktop = substr($html, strpos($html, 'aria-label="Main"'), 20000);
+        $order = array_map(fn ($l) => strpos($desktop, $l), ['>Home</a>', '>Self Drive</a>', '>Chauffeur Driven</a>', '>Coach Tours</a>', '>About</a>']);
+        $this->assertSame($order, array_values(array_filter($order, 'is_int')), 'every item is there');
+        $sorted = $order; sort($sorted);
+        $this->assertSame($sorted, $order, 'in the source order');
 
-        // mobile menu: same
+        foreach (['mega-self', 'mega-chauffeur', 'mega-coach', 'mega-about'] as $id) {
+            $this->assertStringContainsString('id="'.$id.'"', $html);
+        }
+        foreach (['Scotland Tours', 'England Tours', 'Wales Tours', 'Private Escorted Tours', 'Scotland and Ireland Tours', 'Meet The Team', 'Terms and Conditions'] as $card) {
+            $this->assertStringContainsString($card, $html);
+        }
+        // top bar: contact details from Site settings and the two call-to-actions
+        $this->assertStringContainsString('Get $1,000 Off', $html);
+        $this->assertStringContainsString('Start Your Adventure', $html);
         $this->assertMatchesRegularExpression('#id="mobile-menu".*?>Home</a>#s', $html);
-        $this->assertDoesNotMatchRegularExpression('#py-3\.5 text-sm uppercase tracking-wider" href="[^"]*/packages">Packages</a>#', $html);
-
-        // the packages page is linked from inside the Tours menu (desktop bar and mobile list)
-        $this->assertStringContainsString(route('packages.index'), substr($html, strpos($html, 'id="m-tours"'), 6000));
-        $this->assertStringContainsString(route('packages.index'), substr($html, strpos($html, 'id="mega-tours"'), 9000));
     }
 }

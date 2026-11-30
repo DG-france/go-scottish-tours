@@ -29,16 +29,15 @@ class ContentSeeder extends Seeder
             }
         }
 
-        // DUMMY testimonials shown with a PLACEHOLDER badge while the site is new. Replace with real,
-        // permissioned guest reviews (name, town, source) BEFORE running ads: remove the placeholder flag only for real ones.
+        // Google reviews shown on goscottishtours.com (copied 2026-11-30, the company's own Google Business Profile reviews).
         if (! Testimonial::exists()) {
-            $drafts = [
-                ['Sample Guest A.', 'Sample town', 'We wanted Skye and the Highlands without the stress of planning it all. The route was sorted before we landed and every stay was in the right place for the next day\'s drive.'],
-                ['Sample Guest B.', 'Sample town', 'Having a private driver meant we could enjoy the distilleries and the views instead of the single-track roads. Everything ran on time and nothing felt rushed.'],
-                ['Sample Guest C.', 'Sample town', 'I had a few questions about dates and group size and got a clear, tailored reply, with no pressure. The coach tour of the West Highlands was exactly the pace we wanted.'],
+            $reviews = [
+                ['Bruce Larking', 'The trip " Isles and Glens" was fantastic. From landing in Scotland all through the voyage was seamless. Our tour guide was Matt, in our opinion the best there is in Scotland. He was always feeding us information and historic facts about Scotland. A man who truly cares about the people he guides and a man who knows and loves Scotland. Book this trip through Go Scottish Tours, you will not regret it and have an unforgettable journey.'],
+                ['Joanna Baker', 'Exceptional service from start to finish! Kate at Go Scottish Tours crafted a flawless itinerary for our upcoming trip to Scotland. She even redid the entire itinerary in reverse order so we would be home for our grandson’s birthday! Highly recommend Go Scottish Tours to anyone planning a bucket-list vacation!'],
+                ['Hannele Kormano', 'We wanted to go on a big tour of Scotland, and boy did Brian deliver! He kept to our budget and we still had a ton of places to go: starting in Glasgow, hiking up to the isle of Skye, a stay in a cottage for Christmas, and swinging back down to Edinburgh. It was my first time in Scotland and it was an absolute blast!'],
             ];
-            foreach ($drafts as $i => [$name, $loc, $quote]) {
-                Testimonial::create(['name' => $name, 'location' => $loc, 'quote' => $quote, 'source' => 'Sample review: replace before launch', 'is_placeholder' => true, 'is_active' => true, 'sort' => $i + 1]);
+            foreach ($reviews as $i => [$name, $quote]) {
+                Testimonial::create(['name' => $name, 'quote' => $quote, 'source' => 'Google review', 'is_placeholder' => false, 'is_active' => true, 'sort' => $i + 1]);
             }
         }
 

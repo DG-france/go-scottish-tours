@@ -73,18 +73,18 @@ class PublicPagesTest extends TestCase
         }
     }
 
-    public function test_header_has_the_tours_and_about_us_mega_menus(): void
+    public function test_header_has_the_tour_type_and_about_mega_menus(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('id="mega-tours"', $html);
-        $this->assertStringContainsString('id="mega-about"', $html);
+        foreach (['mega-self', 'mega-chauffeur', 'mega-coach', 'mega-about'] as $id) {
+            $this->assertStringContainsString('id="'.$id.'"', $html);
+        }
         foreach (['Self Drive', 'Chauffeur Driven', 'Coach Tours'] as $type) {
             $this->assertStringContainsString($type, $html);
         }
-        foreach (['/about', '/meet-our-team', '/testimonials', '/faqs'] as $path) {
+        foreach (['/about', '/meet-our-team', '/testimonials', '/terms-and-conditions'] as $path) {
             $this->assertStringContainsString($path, $html);
         }
-        $this->assertStringContainsString(Package::first()->url(), $html, 'tour mega menu lists packages');
         $this->get('/faqs')->assertOk()->assertSee('"@type":"FAQPage"', false);
     }
 

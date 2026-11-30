@@ -18,6 +18,27 @@ use Illuminate\Support\Facades\File;
 class ImageSeeder extends Seeder
 {
     public const ALT = [
+        // goscottishtours.com design photos (the company's own; reused with the owner's confirmation, 2026-11-30)
+        'gst-hero' => 'A steam train crossing the curving Glenfinnan Viaduct among autumn hills in the Scottish Highlands',
+        'gst-about-1' => 'Scottish landscape from the Go Scottish Tours about section',
+        'gst-about-2' => 'Historic Scottish street with church spire and stone buildings',
+        'gst-about-3' => 'Scottish castle and countryside',
+        'gst-type-self-drive' => 'A car on a Highland road, for Self Drive tours',
+        'gst-type-coach' => 'A touring coach in front of the Edinburgh skyline, for Coach Tours',
+        'gst-type-chauffeur' => 'A chauffeur-driven car in the Scottish countryside, for Chauffeur Driven tours',
+        'gst-band-adventure' => 'Scottish Highland landscape behind the Start Your Scotland Adventure section',
+        'gst-band-earlybird' => 'Scottish landscape behind the early-bird pricing section',
+        'gst-mega-scotland' => 'A Scottish castle by the water',
+        'gst-mega-england' => 'Historic college buildings and domes in Oxford, England',
+        'gst-mega-wales' => 'A suspension bridge over the Menai Strait in Wales',
+        'gst-mega-ch-scotland' => 'The Old Man of Storr on the Isle of Skye',
+        'gst-mega-ch-england' => 'English countryside village',
+        'gst-mega-ch-wales' => 'The Pembrokeshire coast in Wales',
+        'gst-mega-edinburgh' => 'Edinburgh at dusk with the castle and old town',
+        'gst-mega-inveraray' => 'Inveraray Castle in Argyll',
+        'gst-mega-team' => 'The Go Scottish Tours team',
+        'gst-mega-testimonial' => 'Go Scottish Tours travelers on a trip in Scotland',
+        'gst-mega-terms' => 'Eilean Donan Castle and its footbridge',
         'hero-eilean-donan' => 'Eilean Donan Castle and its stone footbridge reflected in Loch Duich, with the hills of Kintail behind',
         'banner-highlands' => 'Buachaille Etive Mòr rising above the moor at the entrance to Glen Coe',
         'band-loch' => 'Loch Lomond and its islands seen from the slopes of Ben Lomond',
@@ -54,6 +75,7 @@ class ImageSeeder extends Seeder
         'hl-crail' => 'Whitewashed houses above the harbour at Crail in the East Neuk of Fife',
         'hl-falkland' => 'Falkland Palace in the village of Falkland, Fife',
         'hl-edinburgh-castle' => 'Edinburgh Castle gatehouse seen from the Esplanade',
+        'hl-castle-stalker' => 'Castle Stalker on its small island in Loch Laich, with the hills of Morvern behind',
         'hl-loch-lomond' => 'Sheep grazing on the shore of Loch Lomond in the evening light',
     ];
 
@@ -72,7 +94,7 @@ class ImageSeeder extends Seeder
             }
         }
 
-        $hero = Media::where('original_name', 'hero-eilean-donan.jpg')->first();
+        $hero = Media::where('original_name', 'gst-hero.jpg')->first();
         $home = Page::where('key', 'home')->first();
         if ($hero && $home && empty($home->data['hero_image'])) {
             $home->update(['data' => array_merge($home->data ?? [], ['hero_image' => $hero->path]), 'og_image' => $hero->path]);
