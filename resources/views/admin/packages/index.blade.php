@@ -63,7 +63,7 @@
                 <td class="p-3">
                     @if($view === 'trash')<span class="font-bold">{{ $p->title }}</span>@else<a class="font-bold underline" href="{{ route('admin.packages.edit', $p) }}">{{ $p->title }}</a>@endif
                     @if($p->is_sample) <span class="bg-brand-gold rounded px-1.5 text-xs font-bold">SAMPLE</span>@endif<br><span class="text-ink-soft">{{ $p->nights }} nights</span></td>
-                <td class="p-3">{{ $p->tourType->name }}<br><span class="text-ink-soft">{{ $p->destination->name }}</span></td>
+                <td class="p-3">{{ $p->tourType->name }}<br><span class="text-ink-soft">{{ $p->destination?->name ?? ucwords(str_replace('-', ' & ', (string) $p->region)) }}</span></td>
                 <td class="p-3">{{ $p->price_from ? number_format($p->price_from).' '.$p->currency : '-' }}</td>
                 <td class="p-3">@if($view === 'trash')<span class="rounded bg-gray-200 px-1.5 text-xs font-bold">In trash since {{ $p->deleted_at->format('j M Y') }}</span>@else{{ $p->is_published ? 'Published' : 'Draft' }}{{ $p->is_featured ? ', featured' : '' }}@endif</td>
                 @if($view !== 'trash')

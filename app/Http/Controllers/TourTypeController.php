@@ -13,6 +13,11 @@ class TourTypeController extends Controller
     public function show(string $slug)
     {
         $type = TourType::where('slug', $slug)->where('is_active', true)->firstOrFail();
+
+        // Tour type pages copied from goscottishtours.com (/selfdrive, /chauffeur-driven, /coach-tours): Admin > Pages "tour-{slug}"
+        if ($landing = Page::where('key', "tour-{$type->slug}")->where('template', 'landing')->first()) {
+            return PageController::landing($landing, [['name' => 'Home', 'url' => url('/')], ['name' => $type->name, 'url' => route('tours.show', $type->slug)]]);
+        }
         $packages = $type->packages()->published()->with(['tourType', 'destination', 'images'])->get();
 
         [$faqs, $ownFaqs] = Faq::forPage('tour_type_id', $type->id);

@@ -1,50 +1,46 @@
-@extends('layouts.app')
+{{-- Contact Us, laid out like goscottishtours.com/contact-us: survey hero, contact information boxes left, the enquiry form
+     in an orange frame right, Google Maps link, testimonials. Contact details: Admin > Site settings. --}}
+@extends('layouts.inner', ['sidebar' => false, 'contactToday' => false])
 
-@section('content')
-@include('partials.page-header', ['title' => $page->title, 'crumbs' => [['Home', route('home')], [$page->title, null]]])
 @php
     $tel = preg_replace('/[^+\d]/', '', $site['phone'] ?? '');
-    $phoneShown = $tel ? ($site['phone_display'] ?: $site['phone']) : '+00 000 000 0000 [PLACEHOLDER]';
-    $emailShown = $site['email'] ?? '' ?: 'hello@example.com [PLACEHOLDER]';
-    $addressShown = $site['address'] ?? '' ?: '123 Sample Street, City, Country [PLACEHOLDER: head office address]';
+    $phoneShown = $site['phone_display'] ?: ($site['phone'] ?? '');
+    $address = $site['address'] ?? '';
+    $boxes = array_filter([
+        ($site['email'] ?? '') ? ['mail', 'Email:', $site['email'], 'mailto:'.$site['email']] : null,
+        $tel ? ['phone', 'Telephone:', $phoneShown.' USA/Canada', 'tel:'.$tel] : null,
+        $address ? ['pin', 'Location:', $address, 'https://www.google.com/maps/search/?api=1&query='.urlencode($address)] : null,
+    ]);
 @endphp
-<div class="container-x py-12 sm:py-16">
-    <div class="mx-auto max-w-3xl text-center">
-        <p class="eyebrow text-brand-red-dark">Get in touch</p>
-        <h2 class="mt-4">We're here to help you explore Scotland</h2>
-        <span class="flag-rule mx-auto" aria-hidden="true"></span>
-        <p class="mt-5 text-base sm:text-lg text-ink-soft">Have a question about a package or need help planning your trip? Our team of Scotland travel experts is here to help every step of the way. [PLACEHOLDER: replace this intro]</p>
-    </div>
 
-    <div class="mt-12 grid gap-10 lg:grid-cols-[24rem_1fr] lg:items-start">
-        <aside class="space-y-6">
-            <ul class="space-y-5">
-                <li class="flex gap-4"><x-icon name="pin" class="mt-1 h-6 w-6 shrink-0 text-brand-red-dark"/><div><p class="font-bold text-brand-navy">Head office</p><p class="text-ink-soft">{{ $addressShown }}</p></div></li>
-                <li class="flex gap-4"><x-icon name="mail" class="mt-1 h-6 w-6 shrink-0 text-brand-red-dark"/><div><p class="font-bold text-brand-navy">Customer support email</p>@if(!empty($site['email']))<a class="text-ink-soft underline" href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a>@else<p class="text-ink-soft">{{ $emailShown }}</p>@endif</div></li>
-                <li class="flex gap-4"><x-icon name="phone" class="mt-1 h-6 w-6 shrink-0 text-brand-red-dark"/><div><p class="font-bold text-brand-navy">Phone</p>@if($tel)<a class="text-ink-soft underline" href="tel:{{ $tel }}">{{ $phoneShown }}</a>@else<p class="text-ink-soft">{{ $phoneShown }}</p>@endif</div></li>
-                <li class="flex gap-4"><x-icon name="clock" class="mt-1 h-6 w-6 shrink-0 text-brand-red-dark"/><div><p class="font-bold text-brand-navy">Operating hours</p>
-                    <ul class="text-ink-soft">
-                        <li>Monday to Friday: 9:00 AM to 6:00 PM</li>
-                        <li>Saturday: 10:00 AM to 4:00 PM</li>
-                        <li>Sunday: Closed (reply by email) [PLACEHOLDER: hours and time zone]</li>
-                    </ul></div></li>
-            </ul>
-            @if(!empty($site['facebook_url']) || !empty($site['instagram_url']))
-                <div class="flex gap-3 text-sm font-bold">
-                    @if(!empty($site['facebook_url']))<a class="underline" href="{{ $site['facebook_url'] }}" rel="noopener" target="_blank">Facebook</a>@endif
-                    @if(!empty($site['instagram_url']))<a class="underline" href="{{ $site['instagram_url'] }}" rel="noopener" target="_blank">Instagram</a>@endif
-                </div>
-            @endif
-        </aside>
-
+@section('main')
+    <h1 class="sr-only">{{ $page->title }}</h1>
+    <div class="grid items-start gap-12 lg:grid-cols-2">
         <div>
-            <div class="card border-4 border-brand-orange p-5 sm:p-7">
-                <h3 class="text-2xl">Send us a message</h3>
-                <p class="mt-2 mb-5 text-ink-soft">A travel expert will reply within 24 hours. [PLACEHOLDER: confirm reply time]</p>
-                @if(trim(strip_tags($content ?? '')) !== '')<div class="prose-ggt mb-5">{!! $content !!}</div>@endif
-                <x-enquiry-form form-id="contact" form-name="contact" :extras="true" submit-label="Send My Enquiry"/>
-            </div>
+            <h2 class="text-center text-3xl font-extrabold text-brand-blue">Contact Information</h2>
+            @if(trim(strip_tags($content)) !== '' && ! str_contains($content, 'Sometimes it'))<div class="gst-prose mt-4">{!! $content !!}</div>@endif
+            <ul class="mt-6 space-y-4">
+                @foreach($boxes as [$ic, $label, $value, $href])
+                    <li>
+                        <a href="{{ $href }}" @if(str_starts_with($href, 'http')) target="_blank" rel="noopener" @endif class="flex items-center gap-5 rounded-lg border border-brand-red/20 bg-white px-6 py-4 shadow-[0_2px_10px_rgb(203_76_70/0.25)] hover:border-brand-red/50">
+                            <x-icon :name="$ic" class="size-6 shrink-0 text-brand-red"/>
+                            <span><span class="block font-semibold text-ink">{{ $label }}</span><span class="block text-[1.05rem] font-semibold text-ink-soft">{{ $value }}</span></span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+        <div class="border-[6px] border-brand-orange bg-white p-5 sm:p-7">
+            <h2 class="text-center text-xl font-bold">Send us a message</h2>
+            <p class="mb-5 mt-1 text-center text-sm text-ink-soft">A Scotland travel specialist will reply within 24 hours.</p>
+            <x-enquiry-form form-id="contact" form-name="contact" :extras="true" submit-label="Submit"/>
         </div>
     </div>
-</div>
+    @if($address)
+        <div class="mt-16 text-center">
+            <h2 class="text-2xl font-extrabold">Find Us on Google Maps</h2>
+            <a class="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-blue px-6 py-2.5 font-semibold text-brand-blue hover:bg-brand-blue hover:text-white" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query={{ urlencode($address) }}"><x-icon name="pin" class="size-4"/> Open our office in Google Maps</a>
+        </div>
+    @endif
 @endsection

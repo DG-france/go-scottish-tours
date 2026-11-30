@@ -126,7 +126,7 @@ class PackageController extends AdminController
     {
         return [
             'package' => $package, 'types' => TourType::orderBy('sort')->pluck('name', 'id')->all(),
-            'destinations' => Destination::orderBy('sort')->pluck('name', 'id')->all(),
+            'destinations' => ['' => 'None (outside Scotland: England, Wales, Ireland)'] + Destination::orderBy('sort')->pluck('name', 'id')->all(),
             'styles' => \App\Models\TravelStyle::orderBy('sort')->pluck('name', 'id')->all(),
             'styleIds' => $package->exists ? $package->travelStyles()->pluck('travel_styles.id')->all() : [],
             'mediaOptions' => \App\Models\Media::orderBy('alt')->get()->map(fn ($m) => ['path' => $m->path, 'alt' => $m->alt ?: $m->path, 'thumb' => $m->url(480)])->all(),
@@ -140,7 +140,7 @@ class PackageController extends AdminController
             'title' => ['required', 'string', 'max:150'],
             'slug' => ['nullable', 'string', 'max:150'],
             'tour_type_id' => ['required', 'exists:tour_types,id'],
-            'destination_id' => ['required', 'exists:destinations,id'],
+            'destination_id' => ['nullable', 'exists:destinations,id'],
             'travel_styles' => ['nullable', 'array'],
             'travel_styles.*' => ['integer', 'exists:travel_styles,id'],
             'featured_destinations' => ['nullable', 'array'],
@@ -195,8 +195,10 @@ class PackageController extends AdminController
                 ->map(fn ($h) => ['title' => trim($h['title']), 'text' => trim((string) ($h['text'] ?? '')), 'image' => ($h['image'] ?? null) ?: null])->values()->all(),
             'inclusions' => $this->lines($data['inclusions'] ?? ''),
             'exclusions' => $this->lines($data['exclusions'] ?? ''),
+            // day photos (copied from goscottishtours.com) are not edited in the form: keep them when the day keeps its title
             'itinerary' => collect($data['itinerary'] ?? [])->filter(fn ($d) => filled($d['title'] ?? null))
-                ->map(fn ($d) => ['title' => $d['title'], 'body' => $d['body'] ?? ''])->values()->all(),
+                ->map(fn ($d) => array_filter(['title' => $d['title'], 'body' => $d['body'] ?? '',
+                    'images' => collect($package->itinerary ?? [])->firstWhere('title', $d['title'])['images'] ?? null], fn ($v) => $v !== null))->values()->all(),
             'is_published' => $request->boolean('is_published'), 'is_featured' => $request->boolean('is_featured'),
             'is_sample' => $request->boolean('is_sample'), 'noindex' => $request->boolean('noindex'),
             'sort' => $data['sort'] ?? 0,

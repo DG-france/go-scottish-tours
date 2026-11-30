@@ -16,7 +16,7 @@ class Package extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'highlights' => 'array', 'itinerary' => 'array', 'inclusions' => 'array', 'exclusions' => 'array',
+        'highlights' => 'array', 'itinerary' => 'array', 'inclusions' => 'array', 'exclusions' => 'array', 'overnights' => 'array',
         'is_published' => 'boolean', 'is_featured' => 'boolean', 'is_sample' => 'boolean', 'noindex' => 'boolean',
         'price_from' => 'decimal:2',
         'price_was' => 'decimal:2',

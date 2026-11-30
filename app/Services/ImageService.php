@@ -62,7 +62,8 @@ class ImageService
 
         $bytes = 0;
         foreach ($widths as $w) {
-            $encoded = (string) $manager->read($path)->scaleDown(width: $w)->toWebp(quality: self::QUALITY);
+            // decode the source once; each width works on a copy (re-reading big photos per width was the slow part)
+            $encoded = (string) (clone $image)->scaleDown(width: $w)->toWebp(quality: self::QUALITY);
             Storage::disk('public')->put("{$stem}-{$w}.webp", $encoded);
             $bytes += strlen($encoded);
         }

@@ -41,5 +41,20 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 require __DIR__.'/admin.php';
 
+// goscottishtours.com URLs -> the same content here (301), so copied links, bookmarks and old ads keep working
+foreach (['about-us' => 'about', 'contact-us' => 'contact', 'frequently-asked-questions' => 'faqs', 'testimonial' => 'testimonials',
+    'guest-reviews-ratings' => 'testimonials', 'travel-agents' => 'team', 'blogs' => 'blog.index'] as $from => $to) {
+    Route::get("/$from", fn () => redirect()->route($to, status: 301));
+}
+foreach (App\Console\Commands\SourceImport::TOUR_LANDINGS as $from => $type) {
+    Route::get("/$from", fn () => redirect()->route('tours.show', $type, 301));
+}
+Route::get('/package/{slug}', fn (string $slug) => redirect()->route('packages.show', $slug, 301))->where('slug', '[A-Za-z0-9-]+');
+Route::get('/{y}/{m}/{d}/{slug}', fn ($y, $m, $d, string $slug) => redirect()->route('blog.show', $slug, 301))
+    ->where(['y' => '\d{4}', 'm' => '\d{2}', 'd' => '\d{2}', 'slug' => '[A-Za-z0-9-]+']);
+
+// Landing and content pages copied from goscottishtours.com: /{slug} (pages.slug; Admin > Pages). Keep last.
+Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '[a-z0-9][a-z0-9-]*')->name('pages.show');
+
 // Unknown URLs run through the web middleware (session, CSRF) so the custom 404 page can show the enquiry modal.
 Route::fallback(fn () => abort(404));

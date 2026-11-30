@@ -10,8 +10,8 @@ class BlogController extends Controller
     public function index()
     {
         return view('blog.index', [
-            'posts' => Post::published()->paginate(9),
-            'seo' => Seo::make('Scotland Travel Guides', 'Travel guides and ideas for planning a Scotland trip: castles, glens and island escapes.', [
+            'posts' => Post::published()->paginate(17),
+            'seo' => Seo::make('Scotland Travel Blog', 'Travel guides, itineraries and ideas for planning a Scotland vacation: castles, glens, whisky and island escapes.', [
                 'canonical' => route('blog.index'),
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Travel guides', 'url' => route('blog.index')]],
             ]),

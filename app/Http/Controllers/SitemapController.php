@@ -36,6 +36,10 @@ class SitemapController extends Controller
         foreach (Destination::active()->get() as $d) {
             $urls[] = ['loc' => route('destinations.show', $d->slug), 'mod' => $d->updated_at, 'pri' => '0.8'];
         }
+        // landing and content pages copied from goscottishtours.com (/{slug})
+        foreach (Page::whereNotNull('slug')->whereIn('template', ['landing', 'content'])->where('noindex', false)->get() as $page) {
+            $urls[] = ['loc' => route('pages.show', $page->slug), 'mod' => $page->updated_at, 'pri' => $page->template === 'landing' ? '0.8' : '0.6'];
+        }
         foreach (Package::published()->where('noindex', false)->get() as $p) {
             $urls[] = ['loc' => $p->url(), 'mod' => $p->updated_at, 'pri' => '0.7'];
         }

@@ -21,20 +21,36 @@ Nothing below was invented as fact. Each item is a placeholder (`[CONFIRM: ...]`
 ## Copied from goscottishtours.com: claims to confirm before ads
 The home page now copies goscottishtours.com word for word, including these claims: "5.0 · 1,200+ reviews" (hero), "4.9 Excellent Rated, 207+ verified reviews" and "4.8/4.9 Excellent reviews on Google" (badges), "Best Price Guaranteed", "No Hidden Fees", "7 Days a Week Support", "Fully protected", counters 214 Scottish locations / 149 Scotland tours / 12 personal advisors / 7 days support, "25% off your individual spot" (organizer discount), "Get $1,000 off", early-bird "save up to 25%" and "before our February window closes", "25% deposit secures your dates · Cancel anytime". The "N people booked this month" lines on the source cards were not copied (they look like auto-generated urgency). The 3 Google reviews are shown as on the source.
 
+## Inner pages copied from goscottishtours.com (2026-11-30, `php artisan source:import`)
+Copied word for word from the owner's site (design rebuilt in this codebase, photos are the company's own). Before running ads on them, confirm:
+- **Regulated / financial claims**: "ATOL Protected" (Luxury tours page), "fully bonded UK tour operator, regulated and guaranteed", "Fully protected", "Financial Protection", "Price Guarantee", "No Hidden Surcharges", "Over 12 Years Experience" (sidebar on every inner page). Remove any that are not literally true.
+- **Numbers**: review counts per page ("5.0 · 1,200+", "Based on 456 reviews", "5.0 · 246+", "4.7 · 5,200+", "240+ Five-Star Travelers", "169+ Group Travelers"), counters (214 Scottish / 448 Scottish & Irish locations, 149 tours, 16 personal advisors), "Mercedes E/S/V-Class and Range Rover Vogue, all under three years old" (Chauffeur page), "maximum of just 12 guests" (Small group page).
+- **Offers**: organizer discount (the source says 50% on some pages and 25% on others, sometimes both in one block: Scotland Coach Tours, Scotland & Ireland), "save up to 25%" early-bird, honeymoon discount. Align the numbers with what is actually offered.
+- **Landing-page reviews** (Emma & Chris, James Whitlock, Richard Holloway, Sarah & James ... three per landing page, in `database/seeders/data/source/landings/*.php`): copied as shown on the source; confirm they are real, permissioned reviews or replace them. The Google reviews list (`google-reviews.php`) is copied from the source's Trustindex widget.
+- **Testimonial cards** (Olivia Davis, Michael Reynolds, Jessica Wilson ... 19, Admin > Testimonials): copied from the source; the same three appear on several source pages with different dates and spellings.
+- **Team** (12 travel consultants, Admin > Team): names, photos and bios from /travel-agents. The source links several people to someone else's email address, so no personal emails are shown.
+- **Ireland / England content on a Scotland site**: Go Irish Golf, Golf Courses, Group Trips, Things to Do, Haunted Ireland (chauffeur), the Scotland & Ireland and England/Wales packages and many 2014-2019 blog posts are about Ireland or the rest of Britain (several mention Go Irish Tours). Copied because the owner asked for everything; unpublish what should not be on this site (Admin > Pages / Packages / Posts).
+- **Source issues kept as they are**: "Custom Private Tours ... a fully tailored Irish experience" (Escorted / Group / Small group pages), the Scotland Coach Tours grid lists some self-drive itineraries, some package titles say "(8 Days)" with a 10-day itinerary.
+- **Missing photos**: some photos are empty files on goscottishtours.com itself (most 2014-2019 blog images, a few gallery photos); those posts show no image and the Luxury gallery falls back to the home page photos.
+- **Terms and Privacy**: now the text from goscottishtours.com (replacing the starter templates). Still needs legal review for this site, and the consent text / `terms_version` rule still applies.
+
 ## Copy and claims (review wording)
 - **Home hero**: "Find the Best Value Vacation Trip to Scotland" (wording from goscottishtours.com) and the badges "Free, no-obligation quote", "Private tours", "Local Scotland experts": confirm each is true.
 - **Home "promises" row and "Why choose us"**: "No hidden fees", "Clear, honest pricing", "Locally crafted itineraries", "Real support", "A real person replies", "Built around you": these are claims; confirm each one before running ads, or remove it.
 - **Tour type inclusions** ("Rental Car / Chauffeur-Guided / Coach-Guided", "Exclusive Tours", "3-4 Star Hotels", "Curated Activity"): copied from the sister site; confirm they are true for Scotland (Admin > Tour types > Inclusions).
-- **Testimonials**: 3 entries labelled PLACEHOLDER ("Sample Guest A/B/C"). Replace with real, permissioned reviews (Admin > Testimonials) and tie each to the destination, tour type or travel style it is about.
-- **General FAQs** (6): three contain `[CONFIRM: ...]` (combining regions/minimum stays, flight policy, deposit/payment/cancellation, partner arrangement for "second quote").
+- **Testimonials**: the 3 PLACEHOLDER entries are switched off; the cards copied from goscottishtours.com replace them (see the section above). Tie each to the destination, tour type or travel style it is about (Admin > Testimonials).
+- **General FAQs**: the 15 questions from goscottishtours.com/frequently-asked-questions replace the 6 starter ones (switched off, not deleted). Check the answers (e.g. "changes allowed up to 60 days before travel", rail tours).
 - **Tour type FAQs** (5 each): `[CONFIRM]` on driver requirements and minimum age, car hire, driver arrangements, vehicle size, group size, guides, departure dates, single supplement, inclusions.
 - **Destination and travel style FAQs** (5 per page): travel facts are general (places, seasons, distances); answers that depend on what we offer carry `[CONFIRM: ...]`: day trips and entrance tickets, ferry tickets, booking lead times for Skye, Loch Ness cruises, the Jacobite steam train, Old Course tee times, luxury hotel standard and services, castle hotels, private guides, airport transfers, distillery tours, genealogy help, heritage passes, luggage transfers, guided walks. Please also sanity-check the place facts.
-- **About page**: company story, years in business, team, accreditation/licence details: `[CONFIRM: ...]`.
+- **About page**: now the goscottishtours.com About text ("one of Scotland’s premier tour operators", "Established by passionate locals"): confirm the claims.
 - **Destination and tour type descriptions**: short general descriptions written from general knowledge; have someone who knows the trips add real detail.
-- **Travel guides** (7): written from general travel knowledge (driving on the left, Skye in four days, self drive vs chauffeur, Speyside whisky, Edinburgh in two days, the West Highlands, best time to visit). Review before launch.
+- **Travel guides** (7, unpublished by `source:import`: the blog is now the 94 copied posts): written from general travel knowledge (driving on the left, Skye in four days, self drive vs chauffeur, Speyside whisky, Edinburgh in two days, the West Highlands, best time to visit). Review before launch.
 - **Home "Early bird offer"** (25% off, month = 3 months ahead, automatic): confirm the offer terms (who qualifies, booking deadline, exclusions) and that the discount is real before running ads.
 
-## Packages (13 SAMPLE)
+## Packages
+The 46 real packages from goscottishtours.com are imported (Scotland, England, Wales, Britain, Scotland & Ireland; prices only where the source shows them, coach tours show "Price on request"). Per-package "5.0 · N customer reviews" lines were not copied. The 13 SAMPLE packages below are unpublished (kept in the admin).
+
+### The 13 SAMPLE packages (unpublished)
 Routes and stops are real places, but names, durations (4 to 9 nights), hotels, inclusions (`[SAMPLE] ...`) and "from" prices ($1,190 to $2,990) are **illustrative placeholders**. Every package has `is_sample` on, so the site shows a SAMPLE note and no price is emitted in structured data. No ratings are set. Replace with the real tours in Admin > Packages (or tell Claude the real itineraries).
 
 ## Meet Our Team

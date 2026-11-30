@@ -7,7 +7,7 @@
         @endif
     </a>
     <div class="p-5 flex flex-col flex-1">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-red-dark">{{ $package->tourType->name }} &middot; {{ $package->destination->name }}</p>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-red-dark">{{ $package->tourType->name }}@if($package->destination) &middot; {{ $package->destination->name }}@endif</p>
         <h{{ $level }} class="mt-2 text-[1.2rem] font-bold leading-tight tracking-tight"><a href="{{ $package->url() }}" class="hover:underline">{{ $package->title }}</a></h{{ $level }}>
         <span class="mt-3 block h-0.5 w-12 rounded-full bg-brand-gold" aria-hidden="true"></span>
         @if($package->rating)<x-stars :rating="$package->rating" :count="$package->review_count" :sample="$package->is_sample" class="mt-2"/>@endif
