@@ -18,6 +18,9 @@ Nothing below was invented as fact. Each item is a placeholder (`[CONFIRM: ...]`
 | Google Sheet | not connected | Admin > Google Sheets |
 | Domain, hosting, GitHub repository | not set up; `APP_URL` local | canonical, sitemap, deploy |
 
+## Copied from goscottishtours.com: claims to confirm before ads
+The home page now copies goscottishtours.com word for word, including these claims: "5.0 · 1,200+ reviews" (hero), "4.9 Excellent Rated, 207+ verified reviews" and "4.8/4.9 Excellent reviews on Google" (badges), "Best Price Guaranteed", "No Hidden Fees", "7 Days a Week Support", "Fully protected", counters 214 Scottish locations / 149 Scotland tours / 12 personal advisors / 7 days support, "25% off your individual spot" (organizer discount), "Get $1,000 off", early-bird "save up to 25%" and "before our February window closes", "25% deposit secures your dates · Cancel anytime". The "N people booked this month" lines on the source cards were not copied (they look like auto-generated urgency). The 3 Google reviews are shown as on the source.
+
 ## Copy and claims (review wording)
 - **Home hero**: "Find the Best Value Vacation Trip to Scotland" (wording from goscottishtours.com) and the badges "Free, no-obligation quote", "Private tours", "Local Scotland experts": confirm each is true.
 - **Home "promises" row and "Why choose us"**: "No hidden fees", "Clear, honest pricing", "Locally crafted itineraries", "Real support", "A real person replies", "Built around you": these are claims; confirm each one before running ads, or remove it.
