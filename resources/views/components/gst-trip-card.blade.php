@@ -34,7 +34,7 @@
         </div>
         @if($p->price_from)<p class="text-[0.65rem] text-ink-soft">per traveller</p>@endif
         <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-            <button type="button" class="rounded-full bg-brand-red px-6 py-2.5 text-[0.65rem] font-extrabold uppercase tracking-wide text-white hover:bg-brand-red-dark"
+            <button type="button" class="btn btn-primary btn-sm"
                     data-title="Get a quote: {{ $p->title }}" @click="$store.modal.show({form:'package_quote', packageId: {{ $p->id }}, ...$el.dataset})">Get free quote</button>
             <a href="{{ $p->url() }}" class="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-ink-soft hover:text-brand-blue">More Info <span class="sr-only">about {{ $p->title }}</span><x-icon name="arrow-right" class="size-3.5"/></a>
         </div>

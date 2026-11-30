@@ -15,8 +15,8 @@
                             @foreach($it['list'] ?? [] as $li)<li class="flex items-center gap-2"><x-icon name="check" class="size-3.5 text-brand-blue"/>{{ $li }}</li>@endforeach
                         </ul>
                         <div class="mt-auto grid grid-cols-2 gap-3 pt-6">
-                            <button type="button" class="rounded-full bg-brand-red px-4 py-2.5 text-[0.7rem] font-extrabold uppercase text-white hover:bg-brand-red-dark" data-title="Get a quote: {{ $it['title'] }}" data-prefill="Interested in: {{ $it['title'] }}." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a Quote</button>
-                            <button type="button" class="rounded-full border border-brand-blue px-4 py-2.5 text-[0.7rem] font-extrabold uppercase text-brand-blue hover:bg-brand-blue hover:text-white" data-title="Ask us a question" data-prefill="Question about {{ $it['title'] }}: " @click="$store.modal.show({form:'package_question', ...$el.dataset})">Ask a Question</button>
+                            <button type="button" class="btn btn-primary btn-sm" data-title="Get a quote: {{ $it['title'] }}" data-prefill="Interested in: {{ $it['title'] }}." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a Quote</button>
+                            <button type="button" class="btn btn-outline-blue btn-sm" data-title="Ask us a question" data-prefill="Question about {{ $it['title'] }}: " @click="$store.modal.show({form:'package_question', ...$el.dataset})">Ask a Question</button>
                         </div>
                     </div>
                 </article>

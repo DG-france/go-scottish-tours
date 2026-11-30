@@ -127,8 +127,8 @@
                         </ul>
                         <a href="{{ route('tours.show', $t->slug) }}" class="mt-4 inline-flex items-center gap-1.5 text-[0.8rem] font-bold hover:text-brand-gold">More Info <span class="sr-only">about {{ $t->name }}</span><x-icon name="arrow-right" class="size-3.5"/></a>
                         <div class="mt-auto grid grid-cols-2 gap-3 pt-5">
-                            <button type="button" class="btn-box red normal-case tracking-normal" data-title="Get a quote: {{ $t->name }}" data-prefill="Interested in: {{ $t->name }}." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get A Quote</button>
-                            <button type="button" class="btn-box ghost normal-case tracking-normal" data-title="Ask us a question" data-prefill="Question about {{ $t->name }}: " @click="$store.modal.show({form:'package_question', ...$el.dataset})">Ask Us A Question</button>
+                            <button type="button" class="btn-box red" data-title="Get a quote: {{ $t->name }}" data-prefill="Interested in: {{ $t->name }}." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get A Quote</button>
+                            <button type="button" class="btn-box ghost" data-title="Ask us a question" data-prefill="Question about {{ $t->name }}: " @click="$store.modal.show({form:'package_question', ...$el.dataset})">Ask Us A Question</button>
                         </div>
                     </div>
                 </article>
@@ -196,7 +196,7 @@
                 </div>
             @endforeach
         </dl>
-        <button type="button" class="mt-14 inline-flex rounded-sm bg-brand-red px-16 py-3.5 text-lg font-bold shadow-lg shadow-black/25 hover:bg-brand-red-dark sm:text-xl" @click="$store.modal.show()">Get Quote Now!</button>
+        <button type="button" class="btn btn-primary btn-lg mt-14" @click="$store.modal.show()">Get Quote Now!</button>
     </div>
 </section>
 

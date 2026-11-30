@@ -7,6 +7,6 @@
             <p>We’ll help you build your dream Scottish vacation from scratch. You’ll be assigned a travel guide with extensive knowledge of our Scotland trips, who will assist you from start to finish, ensuring a seamless and enjoyable experience.</p>
             <p><a href="{{ route('contact') }}" class="font-bold text-brand-blue underline underline-offset-2">Click here</a> to contact us, ask a question, or schedule a phone call to discuss our Scotland package deals. We’ll provide all the information you need about our trip packages, helping you plan and decide. We can’t wait to hear from you!</p>
         </div>
-        <p class="mt-8 text-center"><button type="button" class="inline-flex rounded-full bg-brand-red px-10 py-3 font-bold text-white hover:bg-brand-red-dark" @click="$store.modal.show()">Get Free Quote</button></p>
+        <p class="mt-8 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Free Quote</button></p>
     </div>
 </section>

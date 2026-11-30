@@ -52,7 +52,7 @@
                 </button>
             </div>
             <div class="text-right">
-                <button type="button" class="bg-white px-4 py-1.5 text-[0.78rem] font-semibold text-brand-navy hover:bg-brand-sky" @click="$store.modal.show()">Start Your Adventure</button>
+                <button type="button" class="btn btn-white btn-sm" @click="$store.modal.show()">Start Your Adventure</button>
             </div>
         </div>
     </div>

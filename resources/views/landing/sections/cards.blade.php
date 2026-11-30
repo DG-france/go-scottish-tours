@@ -10,7 +10,7 @@
                         <h3 class="text-xl font-bold text-ink"><a href="{{ $it['url'] }}" class="hover:text-brand-blue">{{ $it['title'] }}</a></h3>
                         <p class="mt-3 text-[0.9rem] leading-relaxed text-ink-soft">{{ $it['text'] }}</p>
                         <div class="mt-auto flex items-center justify-between gap-3 pt-6">
-                            <button type="button" class="rounded-full bg-brand-red px-6 py-2.5 text-[0.7rem] font-extrabold uppercase text-white hover:bg-brand-red-dark" data-title="Get a quote: {{ $it['title'] }}" data-prefill="Interested in: {{ $it['title'] }}." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a Quote</button>
+                            <button type="button" class="btn btn-primary btn-sm" data-title="Get a quote: {{ $it['title'] }}" data-prefill="Interested in: {{ $it['title'] }}." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a Quote</button>
                             <a href="{{ $it['url'] }}" class="inline-flex items-center gap-1 text-[0.8rem] font-semibold text-brand-blue">More info <span class="sr-only">about {{ $it['title'] }}</span><x-icon name="arrow-right" class="size-3.5"/></a>
                         </div>
                     </div>

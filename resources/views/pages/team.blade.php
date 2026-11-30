@@ -21,7 +21,7 @@
                             <h2 class="text-xl font-bold text-brand-blue">{{ $m->name }}</h2>
                             @if($m->role)<p class="mt-1 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-soft">{{ $m->role }}</p>@endif
                             @if($m->bio)<p class="mt-3 line-clamp-4 text-[0.88rem] text-ink-soft">{{ $m->bio }}</p>@endif
-                            <p class="mt-auto pt-5"><button type="button" class="rounded-full bg-brand-red px-6 py-2 text-[0.75rem] font-bold uppercase text-white hover:bg-brand-red-dark" @click="open = {{ $m->id }}" aria-haspopup="dialog">See More <span class="sr-only">about {{ $m->name }}</span></button></p>
+                            <p class="mt-auto pt-5"><button type="button" class="btn btn-primary btn-sm" @click="open = {{ $m->id }}" aria-haspopup="dialog">See More <span class="sr-only">about {{ $m->name }}</span></button></p>
                         </div>
                     </li>
                 @endforeach

@@ -5,7 +5,7 @@
 @section('main')
     <h1 class="text-3xl font-extrabold leading-tight text-brand-blue sm:text-4xl">{{ $h1 ?? $page->title }}</h1>
     <div class="gst-prose mt-6">{!! $content !!}</div>
-    <p class="mt-10"><button type="button" class="inline-flex rounded-full bg-brand-red px-10 py-3 font-bold text-white hover:bg-brand-red-dark" @click="$store.modal.show()">Get Free Quote</button></p>
+    <p class="mt-10"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Free Quote</button></p>
 @endsection
 
 @section('after')

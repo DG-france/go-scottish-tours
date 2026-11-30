@@ -6,13 +6,13 @@
     <div>
         <h2 class="text-[0.95rem] font-extrabold uppercase leading-snug text-ink">Which way of touring Scotland best suits your personality</h2>
         <p class="mt-3 text-[0.95rem] text-ink-soft">Take our quiz and find out which suits you best!</p>
-        <a href="#quote" class="mt-5 inline-flex rounded-full bg-brand-gold px-8 py-2.5 text-[0.78rem] font-bold uppercase text-brand-navy hover:brightness-95">Start quiz</a>
+        <a href="#quote" class="btn btn-gold mt-5">Start quiz</a>
     </div>
     <div>
         <h2 class="text-[0.95rem] font-extrabold uppercase leading-snug text-ink">Speak to our customer directly</h2>
         <p class="mt-3 text-[0.95rem] text-ink-soft">If you’re interested and want to find out more about our vacations, speak to one of our previous customers who have experienced one first-hand.</p>
         <p class="mt-4 text-[0.95rem] text-ink-soft">Just click the button below and request our customer list and we will send you a contact list of past customers who have volunteered to help answer any question you might have.</p>
-        <button type="button" class="mt-5 inline-flex rounded-full bg-brand-gold px-8 py-2.5 text-[0.78rem] font-bold uppercase text-brand-navy hover:brightness-95"
+        <button type="button" class="btn btn-gold mt-5"
                 data-title="Talk to a past customer" data-prefill="Please send me your list of past customers I can speak to."
                 @click="$store.modal.show({form:'package_question', ...$el.dataset})">Talk to us now</button>
     </div>

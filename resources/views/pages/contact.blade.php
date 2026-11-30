@@ -39,7 +39,7 @@
     @if($address)
         <div class="mt-16 text-center">
             <h2 class="text-2xl font-extrabold">Find Us on Google Maps</h2>
-            <a class="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-blue px-6 py-2.5 font-semibold text-brand-blue hover:bg-brand-blue hover:text-white" target="_blank" rel="noopener"
+            <a class="btn btn-outline-blue mt-4" target="_blank" rel="noopener"
                href="https://www.google.com/maps/search/?api=1&query={{ urlencode($address) }}"><x-icon name="pin" class="size-4"/> Open our office in Google Maps</a>
         </div>
     @endif

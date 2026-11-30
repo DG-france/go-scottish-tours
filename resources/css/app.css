@@ -125,23 +125,35 @@
     .gst-prose figure img, .gst-prose > img { border-radius: .75rem; width: 100%; max-width: 40rem; height: auto; }
     .gst-prose blockquote { border-left: 3px solid var(--color-brand-red); padding-left: 1rem; font-style: italic; }
 
-    .btn {
+    /* Buttons: ONE system for every call to action. Shape, type, size and hover are shared;
+       only the colour variant changes. .btn-pill (= btn btn-primary) and .btn-box (= small btn) are kept as aliases
+       for the views copied from goscottishtours.com. Hover: darker fill + 2px lift + soft shadow (no lift with reduced motion). */
+    .btn, .btn-pill, .btn-box {
         display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-        font-weight: 700; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase;
-        border-radius: .25rem; padding: .85rem 1.75rem; min-height: 2.75rem;
-        transition: background-color .2s, color .2s, border-color .2s; cursor: pointer; text-align: center;
-        line-height: 1.2;
+        min-height: 2.75rem; padding: .85rem 1.9rem; border: 2px solid transparent; border-radius: 9999px;
+        font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2; text-align: center;
+        cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s;
     }
-    .btn-primary { background: var(--color-brand-red); color: #fff; } /* CTA red, as on goscottishtours.com */
-    .btn-primary:hover { background: var(--color-brand-red-dark); }
+    :is(.btn, .btn-pill, .btn-box):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgb(7 47 71 / .55); }
+    :is(.btn, .btn-pill, .btn-box):active:not(:disabled) { transform: none; box-shadow: none; }
+    :is(.btn, .btn-pill, .btn-box):disabled { opacity: .6; cursor: not-allowed; }
+    @media (prefers-reduced-motion: reduce) { :is(.btn, .btn-pill, .btn-box):hover { transform: none; } }
+
+    .btn-primary, .btn-pill, .btn-box.red { background: var(--color-brand-red); color: #fff; } /* CTA red, as on goscottishtours.com */
+    :is(.btn-primary, .btn-pill, .btn-box.red):hover { background: var(--color-brand-red-dark); color: #fff; }
     .btn-gold { background: var(--color-brand-gold); color: var(--color-brand-navy); }
-    .btn-gold:hover { background: var(--color-brand-gold-dark); }
-    .btn-outline { border: 2px solid var(--color-brand-navy); color: var(--color-brand-navy); background: transparent; }
+    .btn-gold:hover { background: var(--color-brand-gold-dark); color: var(--color-brand-navy); }
+    .btn-white { background: #fff; color: var(--color-brand-navy); }
+    .btn-white:hover { background: var(--color-brand-sky); color: var(--color-brand-navy); }
+    .btn-outline { border-color: var(--color-brand-navy); color: var(--color-brand-navy); background: transparent; }
     .btn-outline:hover { background: var(--color-brand-navy); color: #fff; }
-    .btn-outline-light { border: 2px solid #fff; color: #fff; }
-    .btn-outline-light:hover { background: #fff; color: var(--color-brand-navy); }
-    .btn-sm { padding: .6rem 1.1rem; min-height: 2.5rem; font-size: .75rem; }
-    .btn.text-lg { font-size: .875rem; }
+    .btn-outline-blue { border-color: var(--color-brand-blue); color: var(--color-brand-blue); background: transparent; }
+    .btn-outline-blue:hover { background: var(--color-brand-blue); color: #fff; }
+    .btn-outline-light, .btn-box.ghost { border-color: rgb(255 255 255 / .85); color: #fff; background: transparent; }
+    :is(.btn-outline-light, .btn-box.ghost):hover { background: #fff; color: var(--color-brand-navy); }
+
+    .btn-sm, .btn-box { min-height: 2.25rem; padding: .55rem 1.15rem; font-size: .68rem; }
+    .btn-lg { min-height: 3.25rem; padding: 1rem 2.75rem; font-size: .85rem; }
 
     .field-label { display: block; font-weight: 700; font-size: .875rem; margin-bottom: .25rem; }
     .field-input {
@@ -229,11 +241,6 @@
     @media (min-width: 64rem) { .gst-h2 { font-size: 3.25rem; } }
     .gst-accent { font-style: italic; font-weight: 400; color: var(--color-brand-blue); text-decoration: underline; text-decoration-color: var(--color-brand-red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
     .gst-accent.on-dark { color: #fff; }
-    .btn-pill { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; background: var(--color-brand-red); color: #fff; padding: .95rem 1.75rem; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: background .2s, transform .2s; }
-    .btn-pill:hover { background: var(--color-brand-red-dark); transform: translateY(-1px); }
-    .btn-box { display: inline-flex; align-items: center; justify-content: center; padding: .6rem 1rem; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid transparent; transition: background .2s, color .2s; }
-    .btn-box.red { background: var(--color-brand-red); color: #fff; } .btn-box.red:hover { background: var(--color-brand-red-dark); }
-    .btn-box.ghost { border-color: rgb(255 255 255 / .8); color: #fff; } .btn-box.ghost:hover { background: #fff; color: var(--color-brand-navy); }
     /* Pale saltire (St Andrew's cross) shapes behind light sections, as on goscottishtours.com */
     .saltire { position: relative; isolation: isolate; overflow: hidden; }
     .saltire::before, .saltire::after { content: ''; position: absolute; z-index: -1; width: 30rem; height: 30rem; pointer-events: none;

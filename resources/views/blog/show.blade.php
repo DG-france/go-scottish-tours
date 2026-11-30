@@ -17,7 +17,7 @@
             $body = preg_replace_callback('~^\s*<h[1-3]>(.*?)</h[1-3]>~s', fn ($m) => preg_replace('/[^a-z]/', '', strtolower(strip_tags($m[1]))) === $t ? '' : $m[0], (string) $post->body);
         @endphp
         <div class="gst-prose mt-8">{!! $body !!}</div>
-        <p class="mt-10"><button type="button" class="inline-flex rounded-full bg-brand-red px-10 py-3 font-bold text-white hover:bg-brand-red-dark" @click="$store.modal.show()">Get Free Quote</button></p>
+        <p class="mt-10"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Free Quote</button></p>
     </article>
     @include('partials.gst.sidebar')
 </div>

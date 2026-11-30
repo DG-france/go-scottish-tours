@@ -120,7 +120,7 @@
 
     <p class="field-error" x-show="generalError" x-text="generalError" role="alert" x-cloak></p>
 
-    <button type="submit" class="btn btn-primary w-full text-lg" :disabled="sending || success">
+    <button type="submit" class="btn btn-primary btn-lg w-full" :disabled="sending || success">
         <span x-show="!sending && !success">{{ $submitLabel }}</span>
         <span x-show="sending" x-cloak>Sending...</span>
         <span x-show="success" x-cloak>Thank you!</span>
