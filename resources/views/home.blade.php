@@ -262,16 +262,7 @@
         <h2 id="places-title" class="gst-h2 mt-4">Discover the <span class="gst-accent">Best of Scotland</span></h2>
         <p class="mx-auto mt-4 max-w-2xl text-[0.95rem] text-ink-soft">A closer look at the breathtaking landscapes, rich culture, and unforgettable moments that await on our expertly guided journeys.</p>
     </div>
-    <div data-carousel="all" class="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        @foreach($places as [$stem, $label])
-            @php $m = $media($stem); @endphp
-            @continue(! $m)
-            <figure class="relative h-60 w-[80%] shrink-0 snap-start overflow-hidden rounded-xl sm:w-[26rem] lg:h-72">
-                <x-picture :path="$m->path" sizes="(min-width: 640px) 26rem, 80vw" class="h-full w-full object-cover"/>
-                <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#021a29]/85 to-transparent px-4 pb-3 pt-10 text-left font-semibold text-white">{{ $label }}</figcaption>
-            </figure>
-        @endforeach
-    </div>
+    @include('partials.gst.marquee', ['items' => collect($places)->map(fn ($p) => [$media($p[0])?->path, $p[1]])->all()])
 </section>
 
 {{-- 13. HOW IT WORKS --}}
