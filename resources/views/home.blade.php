@@ -178,25 +178,25 @@
     </section>
 @endforeach
 
-{{-- 9. START YOUR SCOTLAND ADVENTURE: fixed photo (lg+), slate overlay, counters --}}
+{{-- 9. START YOUR SCOTLAND ADVENTURE: fixed photo (lg+), dark navy overlay, glass counters --}}
 @php $adv = $media('gst-band-adventure'); @endphp
 {{-- Fixed background (like background-attachment: fixed) from lg up: the photo is position:fixed and the section's
      clip-path clips it to the band. Phones keep a normal scrolling photo (cheaper, iOS ignores fixed backgrounds). --}}
 <section class="relative isolate overflow-hidden py-24 text-center text-white [clip-path:inset(0)]" aria-labelledby="adv-title" data-video-root>
     @if($adv)<div class="absolute inset-0 -z-20 lg:fixed" aria-hidden="true"><x-picture :path="$adv->path" alt="" hires sizes="100vw" class="h-full w-full object-cover"/></div>@endif
-    <div class="absolute inset-0 -z-10 bg-[#6b8293]/80" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_36_56/0.62),rgb(11_36_56/0.48)_50%,rgb(11_36_56/0.62))]" aria-hidden="true"></div>
     <div class="container-x max-w-5xl">
         <p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>Scotland · Your next adventure awaits</p>
         <h2 id="adv-title" class="mt-4 text-3xl font-extrabold sm:text-5xl">Start Your Scotland Adventure<span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Book Your Dream Tour Today!</span></span></h2>
-        <dl class="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-4">
+        <dl class="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
             @foreach([[214, 'pin', 'Scottish Locations'], [149, 'car', 'Scotland Tours'], [12, 'user', 'Personal Advisors'], [7, 'clock', 'Days Support']] as [$v, $ic, $l])
-                <div class="flex flex-col-reverse items-center border border-white/30 bg-white/15 px-4 py-6 backdrop-blur-sm">
-                    <dt class="mt-2 inline-flex items-center gap-1.5 text-[0.62rem] font-bold uppercase"><x-icon :name="$ic" class="size-3"/>{{ $l }}</dt>
-                    <dd class="text-5xl font-extrabold"><span data-count-to="{{ $v }}">{{ $v }}</span></dd>
+                <div class="flex flex-col-reverse items-center rounded-md border border-white/30 bg-white/[0.06] px-4 py-7 sm:py-8">
+                    <dt class="mt-2 inline-flex items-center gap-1.5 text-[0.7rem] font-medium uppercase sm:text-[0.8rem]"><x-icon :name="$ic" class="size-3.5"/>{{ $l }}</dt>
+                    <dd class="text-5xl font-extrabold sm:text-6xl"><span data-count-to="{{ $v }}">{{ $v }}</span></dd>
                 </div>
             @endforeach
         </dl>
-        <button type="button" class="mt-12 inline-flex bg-brand-red px-14 py-3.5 text-base font-bold hover:bg-brand-red-dark" @click="$store.modal.show()">Get Quote Now!</button>
+        <button type="button" class="mt-14 inline-flex rounded-sm bg-brand-red px-16 py-3.5 text-lg font-bold shadow-lg shadow-black/25 hover:bg-brand-red-dark sm:text-xl" @click="$store.modal.show()">Get Quote Now!</button>
     </div>
 </section>
 
