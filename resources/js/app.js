@@ -385,3 +385,51 @@ function initCounters() {
 document.addEventListener('DOMContentLoaded', initCounters);
 
 Alpine.start();
+
+/*
+| Footer tone: the footer is white by default; when the section right above it is
+| white or light, it switches to dark navy (.is-dark) so the two never blend.
+| A photo or gradient background counts as dark. A footer with a top margin sits
+| under the white page background, so that also counts as light.
+*/
+function initFooterTone() {
+    const footer = document.querySelector('[data-site-footer]');
+    if (!footer) return;
+
+    const rgba = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+    const isLight = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.6;
+    const visible = (el) => {
+        const cs = getComputedStyle(el);
+        return !['SCRIPT', 'TEMPLATE', 'STYLE'].includes(el.tagName) && cs.display !== 'none' && cs.visibility !== 'hidden'
+            && !['absolute', 'fixed'].includes(cs.position) && el.offsetHeight > 0;
+    };
+    // a full-size photo/overlay layer inside a section (absolute img, picture, video or tinted div)
+    const hasCover = (el) => [...el.children].some((c) => {
+        const cs = getComputedStyle(c);
+        if (cs.position !== 'absolute' || c.offsetHeight < el.offsetHeight * 0.8) return false;
+        if (c.matches('img, picture, video') || c.querySelector('img, video')) return true;
+        const [, , , a = 1] = rgba(cs.backgroundColor);
+        return cs.backgroundImage !== 'none' || a > 0.3;
+    });
+
+    const tone = () => {
+        if (parseFloat(getComputedStyle(footer).marginTop) > 0) return 'light';
+        let el = footer.previousElementSibling;
+        while (el) {
+            const cs = getComputedStyle(el);
+            if (hasCover(el) || cs.backgroundImage.includes('url(')) return 'dark';
+            if (cs.backgroundImage.includes('gradient')) {
+                const first = cs.backgroundImage.match(/rgba?\([^)]+\)/);
+                return first && isLight(rgba(first[0])) ? 'light' : 'dark';
+            }
+            const c = rgba(cs.backgroundColor);
+            if ((c[3] ?? 1) > 0.5) return isLight(c) ? 'light' : 'dark';
+            const kids = [...el.children].filter(visible);
+            el = kids[kids.length - 1];
+        }
+        return 'light'; // nothing painted: the white page background shows
+    };
+
+    footer.classList.toggle('is-dark', tone() === 'light');
+}
+document.addEventListener('DOMContentLoaded', initFooterTone);

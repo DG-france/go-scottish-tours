@@ -1,22 +1,22 @@
-{{-- Footer copied from goscottishtours.com (2026-11-30): white with pale saltire shapes; Call Now / Email / Address, Quick Links, Pages,
+{{-- Footer copied from goscottishtours.com (2026-11-30): white with pale saltire shapes (dark navy via .is-dark when the section above it is light, initFooterTone in app.js); Call Now / Email / Address, Quick Links, Pages,
      logo + blurb; dark bottom bar with red social buttons. --}}
 @php
     $tel = preg_replace('/[^+\d]/', '', $site['phone'] ?? '');
     $logoSrc = asset('images/site/logo.png').'?v='.@filemtime(public_path('images/site/logo.png'));
 @endphp
-<footer class="saltire bg-white text-brand-navy {{ trim(View::yieldContent('flush_footer')) ? '' : 'mt-16' }}">
+<footer data-site-footer class="site-footer saltire bg-white text-brand-navy {{ trim(View::yieldContent('flush_footer')) ? '' : 'mt-16' }}">
     <div class="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.9fr_0.9fr_1.4fr] lg:py-20">
         <ul class="space-y-6">
             @if($tel)
-                <li class="flex gap-3"><x-icon name="phone" class="mt-1 size-5 shrink-0 text-brand-blue"/>
+                <li class="flex gap-3"><x-icon name="phone" class="mt-1 size-5 shrink-0 text-brand-blue footer-icon"/>
                     <span><span class="block text-lg font-bold">Call Now</span><a class="text-sm hover:text-brand-red" href="tel:{{ $tel }}">{{ $site['phone_display'] ?: $site['phone'] }}</a></span></li>
             @endif
             @if(!empty($site['email']))
-                <li class="flex gap-3"><x-icon name="mail" class="mt-1 size-5 shrink-0 text-brand-blue"/>
+                <li class="flex gap-3"><x-icon name="mail" class="mt-1 size-5 shrink-0 text-brand-blue footer-icon"/>
                     <span><span class="block text-lg font-bold">Email</span><a class="text-sm hover:text-brand-red" href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></span></li>
             @endif
             @if(!empty($site['address']))
-                <li class="flex gap-3"><x-icon name="mail" class="mt-1 size-5 shrink-0 text-brand-blue"/>
+                <li class="flex gap-3"><x-icon name="mail" class="mt-1 size-5 shrink-0 text-brand-blue footer-icon"/>
                     <span><span class="block text-lg font-bold">Address</span><span class="block max-w-[15rem] text-sm">{{ $site['address'] }}</span></span></li>
             @endif
         </ul>

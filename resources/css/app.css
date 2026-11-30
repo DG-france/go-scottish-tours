@@ -242,3 +242,11 @@
     .saltire::after { right: -9rem; bottom: -8rem; transform: rotate(10deg); }
     .saltire.saltire-top::after { top: -8rem; bottom: auto; }
 }
+
+/* Dark footer: app.js (initFooterTone) adds .is-dark when the section above the footer is light */
+/* unlayered on purpose: it must beat the footer's bg-white / text / hover utilities */
+.site-footer.is-dark { background-color: var(--color-brand-navy); color: #fff; }
+.site-footer.is-dark::before, .site-footer.is-dark::after { opacity: .06; }
+.site-footer.is-dark .footer-icon { color: #7cc0ea; }
+.site-footer.is-dark a:hover { color: var(--color-brand-gold); }
+.site-footer.is-dark > div:last-child { background-color: var(--color-brand-navy-dark); border-top: 1px solid rgb(255 255 255 / .08); }
