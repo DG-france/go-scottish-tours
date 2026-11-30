@@ -2,6 +2,12 @@
 
 > Not yet performed: nothing here has been run against a real Hostinger account. Hostinger options vary by plan, so check each step against your hPanel. Hosting for this site is not set up yet. Note: goscottishtours.com currently serves the existing WordPress site, so decide where this Laravel site goes (new hosting, a subdomain or a replacement of the WordPress site) before the first deploy.
 
+## Go Scottish Tours on Hostinger (quick path)
+Server: same Hostinger account as Go Germany Tours, temporary domain `molten-steelblue-moose-27.hostingersite.com`, app in `~/domains/<domain>/app`, `public_html` symlinked to `app/public` (the Hostinger default folder is kept as `public_html.hostinger-default-<date>`). Details (no passwords) in the git-ignored `.deploy.env`.
+- **First install, once:** `GST_SSH_PASSWORD=... GST_DB_PASSWORD=... bash scripts/first-deploy.sh` (clones from GitHub, writes the production `.env` on the server only, composer install, key, migrate, seed incl. the 37 photos, storage link, public_html symlink, uploads `public/build`, caches; prints a generated admin login once). Production starts with `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log` and Google test reCAPTCHA keys: set real ones before ads.
+- **Every change after that:** `GST_SSH_PASSWORD=... bash scripts/deploy.sh "message"`.
+- When the real domain is ready, change `APP_URL` in the server `.env` and `GST_URL` in `.deploy.env`.
+
 ## Before you start
 
 - Plan needs **PHP 8.2+** (hPanel > Advanced > PHP Configuration; enable extensions `curl, fileinfo, gd, intl, mbstring, openssl, pdo_mysql, zip`), **MySQL**, **SSH** (Business plans and up; otherwise use File Manager + a pre-built `vendor`), and **Cron Jobs**.

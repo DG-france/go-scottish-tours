@@ -49,7 +49,7 @@ Google Ads landing-page site for one GoTour brand: **Go Scottish Tours** (Scotla
 12. Rich text goes through `Html::clean()` on save (allow-list); output is `{!! !!}` only for that sanitised content.
 
 ## Deploying
-Live site (Hostinger) is updated with `GST_SSH_PASSWORD=... bash scripts/deploy.sh "message"` (see docs/reference/DEPLOYMENT.md). Host details go in a git-ignored `.deploy.env` (`GST_SSH_HOST`, `GST_SSH_PORT`, `GST_SSH_USER`, `GST_REMOTE_APP`, `GST_URL`). [CONFIRM: hosting, domain and GitHub repository for this site are not set up yet.] After any local change, deploy it once hosting exists.
+Live site (Hostinger) is updated with `GST_SSH_PASSWORD=... bash scripts/deploy.sh "message"` (see docs/reference/DEPLOYMENT.md). Host details go in a git-ignored `.deploy.env` (`GST_SSH_HOST`, `GST_SSH_PORT`, `GST_SSH_USER`, `GST_REMOTE_APP`, `GST_URL`). GitHub: https://github.com/xfranzce/Go-Scottish-Tours (public). Hosting: Hostinger, same account as Go Germany Tours, temporary domain https://molten-steelblue-moose-27.hostingersite.com/ (`.deploy.env` also holds `GST_REPO` and the DB names). The one-time install is `scripts/first-deploy.sh` (see DEPLOYMENT.md). After any local change, deploy it.
 
 ## Conventions
 - Logo: `<x-logo-mark>` (compass: double ring follows text colour, red north / gold south needle in the brand red #CB4C46 and gold #FFB000; two-line "Go Scottish" + tracked "TOURS" wordmark) + wordmark in the header/footer when no logo is uploaded in Site settings; files in `public/images/logo/` (svg only; light and white versions) and the favicon is inline in `layouts/app.blade.php`. [CONFIRM: upload the real Go Scottish Tours logo in Admin > Site settings]
