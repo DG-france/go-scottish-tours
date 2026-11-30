@@ -178,10 +178,12 @@
     </section>
 @endforeach
 
-{{-- 9. START YOUR SCOTLAND ADVENTURE: fixed photo, slate overlay, counters --}}
+{{-- 9. START YOUR SCOTLAND ADVENTURE: fixed photo (lg+), slate overlay, counters --}}
 @php $adv = $media('gst-band-adventure'); @endphp
-<section class="relative isolate overflow-hidden py-24 text-center text-white" aria-labelledby="adv-title" data-video-root>
-    @if($adv)<x-picture :path="$adv->path" hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
+{{-- Fixed background (like background-attachment: fixed) from lg up: the photo is position:fixed and the section's
+     clip-path clips it to the band. Phones keep a normal scrolling photo (cheaper, iOS ignores fixed backgrounds). --}}
+<section class="relative isolate overflow-hidden py-24 text-center text-white [clip-path:inset(0)]" aria-labelledby="adv-title" data-video-root>
+    @if($adv)<div class="absolute inset-0 -z-20 lg:fixed" aria-hidden="true"><x-picture :path="$adv->path" alt="" hires sizes="100vw" class="h-full w-full object-cover"/></div>@endif
     <div class="absolute inset-0 -z-10 bg-[#6b8293]/80" aria-hidden="true"></div>
     <div class="container-x max-w-5xl">
         <p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>Scotland · Your next adventure awaits</p>
