@@ -273,11 +273,11 @@
         <p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>How it works</p>
         <h2 id="how-title" class="gst-h2 mt-4 !text-white">Three steps to <span class="gst-accent on-dark">your Scotland tour.</span></h2>
         <p class="mt-4 font-semibold">Enjoy a stress-free Scottish journey with every detail expertly arranged.</p>
-        <ol class="mt-14 grid gap-5 md:grid-cols-3">
+        <ol data-carousel="md" data-carousel-light class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-14 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
             @foreach([['home', 'Get Your Free Quote', 'Share your travel preferences and receive a personalized itinerary and price within 24 hours.'],
                       ['calendar', 'Review Your Itinerary', 'Review your itinerary and pricing, and make any final adjustments with our team.'],
                       ['car', 'Travel With Confidence', 'We organize hotels, transport, and experiences—so you can simply arrive and enjoy Scotland.']] as $n => [$ic, $t, $s])
-                <li class="rounded-lg border border-white/10 bg-[radial-gradient(circle,transparent_20%,#072f47_100%),repeating-linear-gradient(45deg,rgb(255_255_255/0.03)_0_1px,transparent_1px_20px)] px-6 py-10">
+                <li class="w-[85%] shrink-0 snap-center rounded-lg border border-white/10 md:w-auto bg-[radial-gradient(circle,transparent_20%,#072f47_100%),repeating-linear-gradient(45deg,rgb(255_255_255/0.03)_0_1px,transparent_1px_20px)] px-6 py-10">
                     <span class="mx-auto grid size-12 place-items-center rounded-full border {{ $n === 1 ? 'border-brand-red text-brand-red' : 'border-brand-blue text-[#7cc0ea]' }}"><x-icon :name="$ic" class="size-5"/></span>
                     <p class="mt-5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white/60">Step 0{{ $n + 1 }}/03</p>
                     <h3 class="mt-2 text-xl font-bold">{{ $t }}</h3>
