@@ -33,22 +33,22 @@
 
 @section('content')
 {{-- 1. HERO: full-screen photo, centred headline, the survey card with a red frame, trust row --}}
-<section class="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-14 pt-36 text-center text-white lg:pt-40" aria-labelledby="hero-title">
+<section class="relative isolate flex overflow-hidden pb-10 pt-[5.25rem] text-center text-white sm:min-h-[100svh] sm:items-center sm:pb-14 sm:pt-36 lg:pt-40" aria-labelledby="hero-title">
     @if($hero)<x-picture :path="$hero->path" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <x-video-bg src="hero.mp4" class="absolute inset-0 -z-[15] h-full w-full object-cover"/>
     <div class="absolute inset-0 -z-10 bg-[#0b2438]/55" aria-hidden="true"></div>
     <div class="container-x max-w-6xl">
         <p class="gst-eyebrow on-dark justify-center"><span class="dot"></span>Authentic Scotland Experiences</p>
-        <h1 id="hero-title" class="mt-5 text-[2.1rem] font-extrabold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+        <h1 id="hero-title" class="mt-3 text-[1.6rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             Find the best value vacation
             <span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Trip to Scotland</span></span>
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
+        <p class="mx-auto mt-6 hidden max-w-2xl text-base leading-relaxed text-white/95 sm:block sm:text-lg">
             Discover the Highlands and Islands via <strong>self-drive</strong>, <strong>chauffeur-driven</strong>, or guided <strong>coach tours</strong>, complete with expert local insights and boutique accommodations.
         </p>
-        <p class="mt-6 text-lg font-extrabold italic sm:text-xl">Complete The Survey Below For Exclusive Access To Our Top Package Deals</p>
-        <div class="mx-auto mt-5 max-w-2xl text-left"><x-hero-survey/></div>
-        <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] font-bold uppercase tracking-wide">
+        <p class="mx-auto mt-3 max-w-xs text-[0.9rem] font-extrabold italic leading-snug sm:mt-6 sm:max-w-none sm:text-xl">Complete The Survey Below For Exclusive Access To Our Top Package Deals</p>
+        <div class="mx-auto mt-4 max-w-2xl text-left sm:mt-5"><x-hero-survey/></div>
+        <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] sm:mt-8 font-bold uppercase tracking-wide">
             <li class="inline-flex items-center gap-1.5"><x-icon name="star" class="size-4 text-brand-gold"/> 5.0 · 1,200+ Reviews</li>
             <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="shield" class="size-4 text-brand-red"/> Fully Protected</li>
             <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="user" class="size-4 text-brand-red"/> Local Scottish Experts</li>

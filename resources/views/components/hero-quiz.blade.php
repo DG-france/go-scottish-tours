@@ -4,9 +4,9 @@
          class="relative overflow-hidden rounded-2xl border border-white/25 {{ $solid ? 'bg-brand-navy-dark/95 shadow-brand-navy-dark/40' : 'bg-brand-navy-dark/45 shadow-black/40 backdrop-blur-xl' }} text-white shadow-2xl min-h-[26rem] scroll-mt-28 supports-[not(backdrop-filter:blur(1px))]:bg-brand-navy-dark/85"
          x-data="heroQuiz(@js($steps))" x-ref="card">
     <span class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-gold to-transparent" aria-hidden="true"></span>
-    <div class="p-5 sm:p-7">
+    <div class="p-4 sm:p-7">
     <div class="text-center">
-        <h2 id="quiz-title" class="!text-2xl text-white sm:!text-3xl">Start your adventure</h2>
+        <h2 id="quiz-title" class="!text-xl text-white sm:!text-3xl">Start your adventure</h2>
         <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-gold"><x-icon name="lock" class="h-3.5 w-3.5"/> Free quote &middot; under 30 seconds</p>
         <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-white/20" role="progressbar" aria-label="Quiz progress"
              :aria-valuenow="pct" aria-valuemin="0" aria-valuemax="100">
@@ -25,11 +25,11 @@
     @if($first)
         <div class="mt-6" x-show="!ready" x-ref="ssr" inert aria-hidden="true">
             <p class="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-brand-gold">Question 1 of {{ count($steps) }}</p>
-            <p class="mt-1 font-display text-2xl font-bold leading-snug text-white">{{ $first['question'] }}</p>
+            <p class="mt-1 font-display text-xl font-bold leading-snug text-white sm:text-2xl">{{ $first['question'] }}</p>
             @if($first['type'] === 'tiles')
                 <div class="mt-4 grid grid-cols-2 gap-3">
                     @foreach($first['options'] as $o)
-                        <span class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 p-3 text-center font-bold text-white">
+                        <span class="flex min-h-[5.5rem] flex-col sm:min-h-28 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 p-3 text-center font-bold text-white">
                             @if($o['svg'])<span class="text-brand-gold leading-none">{!! $o['svg'] !!}</span>@else<span class="text-4xl leading-none [filter:grayscale(1)_sepia(1)_saturate(4)_brightness(1.15)]">{{ $o['icon'] }}</span>@endif
                             <span class="text-sm text-white">{{ $o['label'] }}</span>
                         </span>
@@ -46,12 +46,12 @@
         <template x-if="!onForm && step">
             <fieldset :class="touched && 'animate-fade-up'" :key="i">
                 <p class="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-brand-gold" x-text="'Question ' + (i + 1) + ' of ' + total"></p>
-                <legend class="mt-1 font-display text-2xl font-bold leading-snug text-white" x-text="step.question"></legend>
+                <legend class="mt-1 font-display text-xl font-bold leading-snug text-white sm:text-2xl" x-text="step.question"></legend>
 
                 <div x-show="step.type === 'tiles'" class="mt-4 grid grid-cols-2 gap-3">
                     <template x-for="(o, idx) in step.options" :key="o.label">
                         <button type="button" @click="pick(o.label)" :data-autofocus="idx === 0 ? '' : null"
-                                class="group flex flex-col items-center justify-center gap-2 text-center rounded-2xl border bg-white/10 p-3 min-h-28 font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:border-brand-gold hover:bg-white/20 focus-visible:border-brand-gold"
+                                class="group flex flex-col items-center justify-center gap-2 text-center rounded-2xl border bg-white/10 p-3 min-h-[5.5rem] sm:min-h-28 font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:border-brand-gold hover:bg-white/20 focus-visible:border-brand-gold"
                                 :class="answers[step.key] === o.label ? 'border-brand-gold bg-brand-gold/25 ring-1 ring-brand-gold' : 'border-white/25'"
                                 :aria-pressed="answers[step.key] === o.label">
                             <span x-show="o.svg" class="text-brand-gold leading-none transition duration-200 group-hover:scale-110" x-html="o.svg" aria-hidden="true"></span>
