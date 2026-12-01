@@ -84,7 +84,7 @@
                 @endif
             @endforeach
         </div>
-        <div>
+        <div class="text-center lg:text-left">
             <p class="gst-eyebrow"><span class="dot"></span>Discover Scotland</p>
             <h2 id="about-title" class="gst-h2 mt-4">A <span class="gst-accent">Scotland trip</span><br>that's truly yours</h2>
             <div class="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-ink-soft">
