@@ -140,7 +140,7 @@
 {{-- 5. ORGANIZER DISCOUNT --}}
 <section class="saltire saltire-top bg-gradient-to-b from-white via-[#e6f0f8] to-white py-14" aria-labelledby="org-title">
     <div class="container-x grid max-w-5xl items-center gap-8 md:grid-cols-[1fr_auto]">
-        <div>
+        <div class="mobile-center-md">
             <p class="gst-eyebrow"><span class="dot"></span>Organizer Discount</p>
             <h2 id="org-title" class="mt-3 text-2xl font-bold sm:text-3xl">Start planning &amp; <span class="gst-accent">claim your discount.</span></h2>
             <p class="mt-4 max-w-2xl text-[0.9rem] leading-relaxed text-ink-soft">Experience Scotland with confidence. Gather your family or a group of friends, and as the group organizer, you’ll receive <strong class="text-ink">25% off your individual spot</strong>. Our expert team will handle every detail—so you can focus on making unforgettable memories.</p>
@@ -158,7 +158,7 @@
     @continue($list->isEmpty())
     <section class="{{ $n === 1 ? 'bg-white' : 'bg-brand-sky-light' }} py-16 lg:py-20" aria-labelledby="row-{{ $slug }}">
         <div class="container-x">
-            <div class="flex flex-wrap items-end justify-between gap-6">
+            <div class="mobile-center flex flex-wrap items-end justify-between gap-6">
                 <div>
                     <p class="gst-eyebrow"><span class="dot"></span>{{ $eyebrow }}</p>
                     <h2 id="row-{{ $slug }}" class="gst-h2 mt-3">{{ $label }} <span class="gst-accent">Tours Packages</span></h2>
@@ -203,7 +203,7 @@
 {{-- 10. TRAVEL WITH CONFIDENCE --}}
 <section class="saltire bg-white py-16 lg:py-24" aria-labelledby="conf-title">
     <div class="container-x grid max-w-6xl items-center gap-12 lg:grid-cols-2">
-        <div>
+        <div class="mobile-center">
             <p class="gst-eyebrow"><span class="dot"></span>Travel with confidence</p>
             <h2 id="conf-title" class="gst-h2 mt-4">Discover Scotland —<span class="block"><span class="gst-accent">stress-free &amp; unforgettable.</span></span></h2>
             <p class="mt-5 text-[1rem] font-medium leading-relaxed text-ink">Everything is taken care of, from expert local guides and comfortable transport to carefully selected accommodations and seamless daily planning. Simply relax and enjoy the journey.</p>
@@ -229,7 +229,7 @@
 @if($testimonials->isNotEmpty())
 <section class="bg-[radial-gradient(at_12%_8%,rgb(4_108_172/0.35),transparent_55%),radial-gradient(at_88%_92%,rgb(203_76_70/0.18),transparent_55%),linear-gradient(#0b2438,#061a29)] py-16 text-white lg:py-24" aria-labelledby="reviews-title">
     <div class="container-x">
-        <div class="flex flex-wrap items-end justify-between gap-8">
+        <div class="mobile-center flex flex-wrap items-end justify-between gap-8">
             <div class="max-w-xl">
                 <p class="gst-eyebrow on-dark"><span class="dot"></span>Travellers' words</p>
                 <h2 id="reviews-title" class="gst-h2 mt-3 !text-white">Stories worth <span class="gst-accent on-dark">retelling</span>.</h2>
@@ -304,9 +304,9 @@
 @php $eb = $media('gst-band-earlybird'); @endphp
 <section class="relative isolate overflow-hidden py-24 text-white lg:py-32" aria-labelledby="eb-title">
     @if($eb)<x-picture :path="$eb->path" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover object-bottom"/>@endif
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#22394d]/95 via-[#22394d]/70 to-transparent" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#22394d]/95 via-[#22394d]/70 to-transparent max-lg:bg-[#22394d]/70" aria-hidden="true"></div>
     <div class="container-x">
-        <div class="max-w-md">
+        <div class="mobile-center max-w-md">
             <p class="gst-eyebrow on-dark"><span class="dot"></span>Early-bird pricing</p>
             <h2 id="eb-title" class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Lock in Your<span class="block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Next Adventure.</span></span></h2>
             <p class="mt-5 font-semibold leading-relaxed">Secure your dream Scotland journey before our February window closes, and experience premium, stress-free travel for considerably less.</p>

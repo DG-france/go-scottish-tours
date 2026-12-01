@@ -257,3 +257,17 @@
 .site-footer.is-dark .footer-icon { color: #7cc0ea; }
 .site-footer.is-dark a:hover { color: var(--color-brand-gold); }
 .site-footer.is-dark > div:last-child { background-color: var(--color-brand-navy-dark); border-top: 1px solid rgb(255 255 255 / .08); }
+
+/* Centre a text block on phones/tablets and keep it left-aligned on desktop (two-column) layouts.
+   .mobile-center: below lg (1024px); .mobile-center-md: below md (768px), for blocks that sit beside a button from md. */
+@media (max-width: 63.98rem) {
+    .mobile-center { text-align: center; margin-inline: auto; }
+    .mobile-center.flex, .mobile-center .flex:not(.btn, .btn-pill) { justify-content: center; }
+    .mobile-center .gst-eyebrow { justify-content: center; }
+    .mobile-center > p, .mobile-center > div > p { margin-inline: auto; }
+}
+@media (max-width: 47.98rem) {
+    .mobile-center-md { text-align: center; margin-inline: auto; }
+    .mobile-center-md .flex, .mobile-center-md .gst-eyebrow { justify-content: center; }
+    .mobile-center-md > p { margin-inline: auto; }
+}
