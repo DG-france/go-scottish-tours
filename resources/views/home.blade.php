@@ -169,7 +169,7 @@
                     @endforeach
                 </dl>
             </div>
-            <div data-carousel="all" class="-mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div data-carousel="all" class="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 @foreach($list as $p)
                     <x-gst-package-card :package="$p" class="w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.4rem)] lg:w-[calc(33.333%-0.5rem)]"/>
                 @endforeach
