@@ -3,6 +3,7 @@
 @php
     $tel = preg_replace('/[^+\d]/', '', $site['phone'] ?? '');
     $logoSrc = asset('images/site/logo.png').'?v='.@filemtime(public_path('images/site/logo.png'));
+    $logoWhite = asset('images/site/logo-white.png').'?v='.@filemtime(public_path('images/site/logo-white.png'));
 @endphp
 <footer data-site-footer class="site-footer saltire bg-white text-brand-navy {{ trim(View::yieldContent('flush_footer')) ? '' : 'mt-16' }}">
     <div class="container-x grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:gap-10 sm:py-16 lg:grid-cols-[1.2fr_0.9fr_0.9fr_1.4fr] lg:py-20">
@@ -41,7 +42,8 @@
             </ul>
         </nav>
         <div class="col-span-2 border-t border-current/10 pt-6 text-center sm:col-span-1 sm:border-0 sm:pt-0 sm:text-left">
-            <img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="mx-auto h-12 w-auto sm:mx-0 sm:h-14" loading="lazy">
+            <img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="footer-logo mx-auto h-12 w-auto sm:mx-0 sm:h-14" loading="lazy">
+            <img src="{{ $logoWhite }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="footer-logo-white mx-auto hidden h-12 w-auto sm:mx-0 sm:h-14" loading="lazy">
             <p class="mx-auto mt-3 max-w-sm text-sm sm:mx-0 sm:mt-4">Enjoy personalized support from Scotland travel experts who help you plan a seamless, unforgettable journey tailored to your interests.</p>
         </div>
     </div>

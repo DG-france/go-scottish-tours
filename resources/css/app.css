@@ -271,3 +271,5 @@
     .mobile-center-md .flex, .mobile-center-md .gst-eyebrow { justify-content: center; }
     .mobile-center-md > p { margin-inline: auto; }
 }
+.site-footer.is-dark .footer-logo { display: none; }
+.site-footer.is-dark .footer-logo-white { display: block; }

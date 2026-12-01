@@ -26,7 +26,9 @@
         ]],
     ];
     $logo = \App\Models\Media::forPath($site['logo'] ?? null);
-    $logoSrc = $logo ? $logo->url(min(480, max($logo->widths))) : asset('images/site/logo.png').'?v='.@filemtime(public_path('images/site/logo.png'));
+    // The header is always dark (see-through over a dark hero, navy after scrolling or on light pages), so it uses the white logo
+    // (Saltire shield kept, wordmark white). An uploaded logo (Site settings) is shown as uploaded.
+    $logoSrc = $logo ? $logo->url(min(480, max($logo->widths))) : asset('images/site/logo-white.png').'?v='.@filemtime(public_path('images/site/logo-white.png'));
     $solid = \Illuminate\Support\Facades\View::hasSection('solid_header');
     $email = $site['email'] ?? '';
     $phone = $site['phone'] ?? '';
