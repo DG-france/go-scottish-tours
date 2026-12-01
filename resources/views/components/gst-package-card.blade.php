@@ -20,7 +20,7 @@
         <h3 class="min-h-[3.2rem] text-lg font-bold leading-snug"><a href="{{ $p->url() }}" class="hover:text-brand-gold">{{ \Illuminate\Support\Str::title($p->title) }}</a></h3>
         <div class="mt-4 flex items-center gap-3 border-b border-white/25 pb-4">
             @if($p->price_from)
-                @if($p->price_was)<span class="text-[0.7rem] text-white/70 line-through">From ${{ number_format($p->price_was) }}</span>@endif
+                @if($off)<span class="text-[0.7rem] text-white/70 line-through">From ${{ number_format($p->price_was) }}</span>@endif
                 <span class="text-2xl font-extrabold">${{ number_format($p->price_from) }}</span>
                 @if($off)<span class="bg-brand-red/30 px-2 py-0.5 text-[0.62rem] font-semibold text-[#ff8a84]">{{ $off }}% OFF</span>@endif
             @else

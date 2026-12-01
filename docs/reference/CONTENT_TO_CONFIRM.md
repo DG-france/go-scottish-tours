@@ -48,7 +48,7 @@ Copied word for word from the owner's site (design rebuilt in this codebase, pho
 - **Home "Early bird offer"** (25% off, month = 3 months ahead, automatic): confirm the offer terms (who qualifies, booking deadline, exclusions) and that the discount is real before running ads.
 
 ## Packages
-The 46 real packages from goscottishtours.com are imported (Scotland, England, Wales, Britain, Scotland & Ireland; prices only where the source shows them, coach tours show "Price on request"). Per-package "5.0 · N customer reviews" lines were not copied. The 13 SAMPLE packages below are unpublished (kept in the admin).
+The 46 real packages from goscottishtours.com are imported (Scotland, England, Wales, Britain, Scotland & Ireland). **Prices** (current "from" price + crossed-out old price, shown with a "% OFF" badge) were copied on 2026-12-01 from the package cards on the source listing pages (the package pages show none), migration `2026_12_01_000002`. Confirm them before ads: the discounts run up to 58% (Royal England $3,595 vs $8,498), and "Chauffeured Scottish Highlands and Skye" lists an old price ($1,149) below its price ($2,799) on the source, so no discount is shown for it. Per-package "5.0 · N customer reviews" lines were not copied. The 13 SAMPLE packages below are unpublished (kept in the admin).
 
 ### The 13 SAMPLE packages (unpublished)
 Routes and stops are real places, but names, durations (4 to 9 nights), hotels, inclusions (`[SAMPLE] ...`) and "from" prices ($1,190 to $2,990) are **illustrative placeholders**. Every package has `is_sample` on, so the site shows a SAMPLE note and no price is emitted in structured data. No ratings are set. Replace with the real tours in Admin > Packages (or tell Claude the real itineraries).
