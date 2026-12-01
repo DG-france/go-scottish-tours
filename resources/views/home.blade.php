@@ -138,7 +138,7 @@
 </section>
 
 {{-- 5. ORGANIZER DISCOUNT --}}
-<section class="saltire saltire-top bg-gradient-to-b from-white via-[#e6f0f8] to-white py-14" aria-labelledby="org-title">
+<section class="saltire saltire-top hidden bg-gradient-to-b from-white via-[#e6f0f8] to-white py-14 md:block" aria-labelledby="org-title">
     <div class="container-x grid max-w-5xl items-center gap-8 md:grid-cols-[1fr_auto]">
         <div class="mobile-center-md">
             <p class="gst-eyebrow"><span class="dot"></span>Organizer Discount</p>
