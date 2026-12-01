@@ -27,7 +27,7 @@
         @if($trust)
             <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] sm:mt-8 font-bold uppercase tracking-wide">
                 @foreach($trust as $n => $t)
-                    <li class="inline-flex items-center gap-1.5 {{ $n ? 'sm:border-l sm:border-white/30 sm:pl-6' : '' }}"><x-icon :name="['star', 'shield', 'pin'][$n % 3]" class="size-4 {{ $n ? 'text-brand-red' : 'text-brand-gold' }}"/> {{ $t }}</li>
+                    <li class="inline-flex items-center gap-1.5 {{ $n ? 'sm:border-l sm:border-white/30 sm:pl-6' : '' }}"><x-icon :name="['star', 'shield', 'pin'][$n % 3]" class="size-4 text-brand-red"/> {{ $t }}</li>
                 @endforeach
             </ul>
         @endif

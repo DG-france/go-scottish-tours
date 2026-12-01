@@ -49,7 +49,7 @@
         <p class="mx-auto mt-3 max-w-xs text-[0.9rem] font-extrabold italic leading-snug sm:mt-6 sm:max-w-none sm:text-xl">Complete The Survey Below For Exclusive Access To Our Top Package Deals</p>
         <div class="mx-auto mt-4 max-w-2xl text-left sm:mt-5"><x-hero-survey/></div>
         <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] sm:mt-8 font-bold uppercase tracking-wide">
-            <li class="inline-flex items-center gap-1.5"><x-icon name="star" class="size-4 text-brand-gold"/> 5.0 · 1,200+ Reviews</li>
+            <li class="inline-flex items-center gap-1.5"><x-icon name="star" class="size-4 text-brand-red"/> 5.0 · 1,200+ Reviews</li>
             <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="shield" class="size-4 text-brand-red"/> Fully Protected</li>
             <li class="inline-flex items-center gap-1.5 sm:border-l sm:border-white/30 sm:pl-6"><x-icon name="user" class="size-4 text-brand-red"/> Local Scottish Experts</li>
         </ul>
