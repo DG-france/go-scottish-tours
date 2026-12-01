@@ -26,9 +26,10 @@
         ]],
     ];
     $logo = \App\Models\Media::forPath($site['logo'] ?? null);
-    // The header is always dark (see-through over a dark hero, navy after scrolling or on light pages), so it uses the white logo
+    // Phones/tablets: the header is always dark (see-through over a dark hero, navy after scrolling or on light pages), so the white logo
     // (Saltire shield kept, wordmark white). An uploaded logo (Site settings) is shown as uploaded.
     $logoSrc = $logo ? $logo->url(min(480, max($logo->widths))) : asset('images/site/logo-white.png').'?v='.@filemtime(public_path('images/site/logo-white.png'));
+    $logoDesktop = $logo ? null : asset('images/site/logo.png').'?v='.@filemtime(public_path('images/site/logo.png')); // desktop keeps the original colours
     $solid = \Illuminate\Support\Facades\View::hasSection('solid_header');
     $email = $site['email'] ?? '';
     $phone = $site['phone'] ?? '';
@@ -62,7 +63,7 @@
     {{-- Logo + menu --}}
     <div class="container-x flex items-center justify-between gap-4 text-white transition-[padding] duration-300" :class="scrolled ? 'py-2.5' : 'py-4'">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }}">
-            <img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="h-11 w-auto lg:h-12">
+            <picture>@if($logoDesktop)<source media="(min-width: 1024px)" srcset="{{ $logoDesktop }}">@endif<img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="h-11 w-auto lg:h-12"></picture>
         </a>
 
         <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap text-[1.02rem]" aria-label="Main">
