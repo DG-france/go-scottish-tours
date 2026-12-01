@@ -29,9 +29,9 @@
         </div>
         @if($incl)
             <p class="mt-4 text-[0.78rem] font-extrabold uppercase tracking-wide">Package inclusions:</p>
-            <ul class="mt-2 space-y-1.5 text-[0.82rem]">
+            <ul class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[0.82rem] sm:block sm:space-y-1.5">
                 @foreach(array_slice($incl, 0, 4) as $i)
-                    <li class="flex items-center gap-2"><img src="{{ asset('images/site/saltire-x.svg') }}" alt="" width="12" height="12" class="size-3">{{ $i }}</li>
+                    <li class="flex items-start gap-2 leading-snug"><img src="{{ asset('images/site/saltire-x.svg') }}" alt="" width="12" height="12" class="mt-[0.2em] size-3 shrink-0">{{ $i }}</li>
                 @endforeach
             </ul>
         @endif
