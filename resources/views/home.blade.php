@@ -210,12 +210,12 @@
             <p class="mt-4 text-[0.9rem] leading-relaxed text-ink-soft">Experience Scotland’s iconic landscapes, historic castles, and hidden gems without the hassle of organizing every detail yourself.</p>
             <button type="button" class="btn-pill mt-8" @click="$store.modal.show()">Start Planning Your Scottish Adventure</button>
         </div>
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div data-carousel="md" class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
             @foreach([['shield', 'Expertly Planned', 'Carefully planned routes with experienced local guides throughout', 'blue'],
                       ['car', 'No Driving. No Worries.', 'Relax and enjoy Scotland while we handle the roads.', 'red'],
                       ['clock', 'Guided, Yet Unrushed', 'The perfect balance of guided experiences and free time.', 'red'],
                       ['bus', 'Seamless Travel', 'Quality accommodations and seamless travel throughout.', 'blue']] as [$ic, $t, $s, $c])
-                <div class="border border-gray-200 bg-white p-5 shadow-sm">
+                <div class="w-[72%] shrink-0 snap-center border border-gray-200 bg-white p-5 shadow-sm md:w-auto">
                     <span class="ml-auto grid size-10 place-items-center rounded-full {{ $c === 'red' ? 'bg-brand-red/10 text-brand-red' : 'bg-brand-sky text-brand-blue' }}"><x-icon :name="$ic" class="size-5"/></span>
                     <h3 class="mt-3 text-[0.95rem] font-bold">{{ $t }}</h3>
                     <p class="mt-3 text-[0.8rem] leading-relaxed text-ink-soft">{{ $s }}</p>
