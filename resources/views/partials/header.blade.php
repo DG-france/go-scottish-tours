@@ -61,7 +61,7 @@
     </div>
 
     {{-- Logo + menu --}}
-    <div class="container-x flex items-center justify-between gap-4 text-white transition-[padding] duration-300" :class="scrolled ? 'py-2.5' : 'py-4'">
+    <div class="container-x flex items-center justify-between gap-4 text-white transition-[padding] duration-300" :class="scrolled || mobile ? 'py-2.5' : 'py-4'">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }}">
             <picture>@if($logoDesktop)<source media="(min-width: 1024px)" srcset="{{ $logoDesktop }}">@endif<img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="h-11 w-auto lg:h-12"></picture>
         </a>
@@ -104,28 +104,63 @@
         </button>
     </div>
 
-    {{-- Mobile menu: accordion --}}
-    <nav id="mobile-menu" class="lg:hidden bg-white text-brand-navy" x-show="mobile" x-cloak aria-label="Mobile" x-data="{ sec: null }">
-        <div class="container-x max-h-[calc(100svh-4.5rem)] overflow-y-auto py-3 font-semibold">
-            <a class="block border-b border-brand-sky py-3.5" href="{{ route('home') }}">Home</a>
-            @foreach($menus as $key => [$label, $href, $cards])
-                <div class="border-b border-brand-sky">
-                    <button type="button" class="flex w-full items-center justify-between py-3.5" :aria-expanded="sec === '{{ $key }}'" aria-controls="m-{{ $key }}" @click="sec = sec === '{{ $key }}' ? null : '{{ $key }}'">
-                        {{ $label }} <span class="inline-flex transition" :class="sec === '{{ $key }}' && 'rotate-180'"><x-icon name="chevron-down" class="size-5"/></span>
-                    </button>
-                    <div id="m-{{ $key }}" x-show="sec === '{{ $key }}'" x-cloak class="space-y-2 pb-4">
-                        @foreach($cards as [$title, $url, $stem, $text])
-                            <a href="{{ $url }}" class="flex items-center gap-3 rounded-lg bg-brand-sky-light p-2" @click="mobile = false">
-                                <span class="block h-14 w-20 shrink-0 overflow-hidden bg-brand-sky">@if($p = $m($stem))<x-picture :path="$p" sizes="6rem" class="h-full w-full object-cover"/>@endif</span>
-                                <span class="text-brand-blue">{{ $title }}</span>
-                            </a>
-                        @endforeach
+    {{-- Mobile mega menu (below lg): fills the screen under the bar and locks the page scroll. Quick actions on top,
+         then one accordion per menu with "View all" + a grid of photo tiles (the same $menus cards as desktop),
+         simple links, and contact details at the bottom. --}}
+    <nav id="mobile-menu" class="lg:hidden bg-white text-brand-navy" x-show="mobile" x-cloak aria-label="Mobile"
+         x-data="{ sec: 'self' }" x-effect="document.documentElement.classList.toggle('overflow-hidden', mobile)"
+         x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+        <div class="flex h-[calc(100svh-4rem)] flex-col overflow-y-auto overscroll-contain">
+            <div class="container-x grid grid-cols-2 gap-2 border-b border-brand-sky py-3">
+                <button type="button" class="btn btn-primary btn-sm" @click="mobile = false; $store.modal.show()">Free Quote</button>
+                @if($phone)
+                    <a class="btn btn-outline-blue btn-sm" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><x-icon name="phone" class="size-3.5"/> Call Us</a>
+                @else
+                    <a class="btn btn-outline-blue btn-sm" href="{{ route('contact') }}">Contact Us</a>
+                @endif
+            </div>
+
+            <div class="container-x py-1">
+                <a class="flex items-center justify-between border-b border-brand-sky py-3.5 text-[0.95rem] font-bold" href="{{ route('home') }}">Home</a>
+                @foreach($menus as $key => [$label, $href, $cards])
+                    <div class="border-b border-brand-sky">
+                        <button type="button" class="flex w-full items-center justify-between py-3.5 text-[0.95rem] font-bold" :class="sec === '{{ $key }}' && 'text-brand-blue'"
+                                :aria-expanded="sec === '{{ $key }}'" aria-controls="m-{{ $key }}" @click="sec = sec === '{{ $key }}' ? null : '{{ $key }}'">
+                            {{ $label }}
+                            <span class="grid size-7 place-items-center rounded-full bg-brand-sky-light transition" :class="sec === '{{ $key }}' && 'rotate-180 bg-brand-sky'"><x-icon name="chevron-down" class="size-4"/></span>
+                        </button>
+                        <div id="m-{{ $key }}" x-show="sec === '{{ $key }}'" x-cloak class="pb-4">
+                            <div class="grid grid-cols-2 gap-2">
+                                @foreach($cards as [$title, $url, $stem, $text])
+                                    <a href="{{ $url }}" class="group relative block h-28 overflow-hidden rounded-lg bg-brand-sky {{ $loop->last && $loop->count % 2 ? 'col-span-2' : '' }}" @click="mobile = false">
+                                        @if($p = $m($stem))<x-picture :path="$p" alt="" sizes="(min-width: 640px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"/>@endif
+                                        <span class="absolute inset-0 bg-gradient-to-t from-[#021a29]/85 via-[#021a29]/25 to-transparent"></span>
+                                        <span class="absolute inset-x-3 bottom-2.5 text-[0.85rem] font-bold leading-tight text-white">{{ $title }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                            <a href="{{ $href }}" class="mt-3 inline-flex items-center gap-1.5 text-[0.8rem] font-bold uppercase tracking-wider text-brand-blue" @click="mobile = false">View all {{ $label }} <x-icon name="arrow-right" class="size-3.5"/></a>
+                        </div>
                     </div>
+                @endforeach
+                <div class="grid grid-cols-2 gap-x-4 py-2 text-[0.9rem] font-semibold">
+                    @foreach([['Destinations', route('destinations.index')], ['All Packages', route('packages.index')], ['Travel Blog', route('blog.index')], ['FAQs', route('faqs')], ['Testimonials', route('testimonials')], ['Contact Us', route('contact')]] as [$t, $u])
+                        <a class="flex items-center justify-between border-b border-brand-sky py-3" href="{{ $u }}" @click="mobile = false">{{ $t }} <x-icon name="arrow-right" class="size-3.5 text-brand-blue"/></a>
+                    @endforeach
                 </div>
-            @endforeach
-            <a class="block border-b border-brand-sky py-3.5" href="{{ route('contact') }}">Contact Us</a>
-            @if($phone)<a class="block py-3.5 text-brand-blue" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ $phoneDisplay }} USA/Canada</a>@endif
-            <button type="button" class="btn-pill mt-2 w-full" @click="mobile = false; $store.modal.show()">Start Your Adventure</button>
+            </div>
+
+            <div class="mt-auto bg-brand-sky-light">
+                <div class="container-x space-y-2 py-4 text-sm">
+                    <button type="button" class="flex w-full items-center gap-3 rounded-lg bg-brand-navy px-4 py-3 text-left text-white"
+                            data-title="Get $1,000 off your Scotland trip" @click="mobile = false; $store.modal.show({form:'header_modal', ...$el.dataset})">
+                        <x-icon name="sparkle" class="size-5 shrink-0 text-brand-gold"/>
+                        <span><span class="block font-bold">Get $1,000 Off</span><span class="block text-[0.75rem] text-white/75">Ask us how to save on your Scotland trip</span></span>
+                    </button>
+                    @if($phone)<a class="flex items-center gap-3 py-1 font-semibold" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><x-icon name="phone" class="size-4 text-brand-blue"/>{{ $phoneDisplay }} <span class="text-ink-soft font-normal">USA/Canada</span></a>@endif
+                    @if($email)<a class="flex items-center gap-3 py-1 font-semibold" href="mailto:{{ $email }}"><x-icon name="mail" class="size-4 text-brand-blue"/>{{ $email }}</a>@endif
+                </div>
+            </div>
         </div>
     </nav>
 </header>
