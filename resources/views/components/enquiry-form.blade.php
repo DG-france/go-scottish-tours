@@ -65,7 +65,7 @@
         <div class="grid gap-4 sm:grid-cols-3">
             <x-form-field name="time_of_year" type="select" label="Time of year" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="['Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']"/>
             <x-form-field name="group_size" type="select" label="Group size" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="array_combine(array_merge(range(1, 8), ['9 or more']), array_merge(range(1, 8), ['9 or more']))"/>
-            <x-form-field name="nights" type="select" label="Nights" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="array_combine(['3 to 4', '5 to 6', '7 to 8', '9 to 10', '11 to 14', '15 or more'], ['3 to 4', '5 to 6', '7 to 8', '9 to 10', '11 to 14', '15 or more'])"/>
+            <x-form-field name="nights" type="select" label="Nights" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="collect([...range(1, 20), '21+'])->mapWithKeys(fn ($n) => [(string) $n => (string) $n])->all()"/>
         </div>
     @endif
 

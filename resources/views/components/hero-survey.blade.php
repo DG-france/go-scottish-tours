@@ -33,7 +33,7 @@
                 <fieldset :class="touched && 'animate-fade-up'" :key="i">
                     <legend class="w-full text-center text-[0.95rem] font-bold" x-text="step.question"></legend>
                     <p class="mt-0.5 text-center text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ink-soft" x-show="i > 0" x-text="'Question ' + (i + 1) + ' of ' + total"></p>
-                    <div x-show="step.type === 'tiles'" class="mx-auto mt-3 grid max-w-md gap-2.5" :style="'grid-template-columns: repeat(' + Math.min(4, step.options.length) + ', minmax(0, 1fr))'">
+                    <div x-show="step.type === 'tiles'" class="mx-auto mt-3 grid max-w-md gap-2.5" :style="{ gridTemplateColumns: 'repeat(' + Math.min(4, step.options.length) + ', minmax(0, 1fr))' }">
                         <template x-for="(o, idx) in step.options" :key="o.label">
                             <button type="button" @click="pick(o.label)" :data-autofocus="idx === 0 ? '' : null"
                                     class="flex min-h-24 flex-col items-center justify-center gap-2 border bg-white p-2 text-center text-sm transition hover:border-brand-blue hover:shadow-md"
