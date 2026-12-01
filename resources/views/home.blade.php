@@ -74,8 +74,8 @@
 
 {{-- 3. ABOUT: pale blue, photo slider left (3 photos), text right --}}
 <section class="bg-brand-sky-light py-16 lg:py-24" aria-labelledby="about-title">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="relative aspect-square max-h-[37rem] overflow-hidden lg:mx-0" x-data="{ s: 0 }" x-init="setInterval(() => s = (s + 1) % 3, 4500)">
+    <div class="container-x grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div class="relative aspect-[3/2] max-h-[37rem] overflow-hidden sm:aspect-[16/10] lg:mx-0 lg:aspect-square" x-data="{ s: 0 }" x-init="setInterval(() => s = (s + 1) % 3, 4500)">
             @foreach(['gst-about-1', 'gst-about-2', 'gst-about-3'] as $n => $stem)
                 @if($m = $media($stem))
                     <div class="absolute inset-0 transition-opacity duration-1000" :class="s === {{ $n }} ? 'opacity-100' : 'opacity-0'" @if($n) aria-hidden="true" @endif>
