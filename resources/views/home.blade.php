@@ -56,8 +56,8 @@
     </div>
 </section>
 
-{{-- 2. PROMISES: navy band, four icons in circles --}}
-<section class="bg-[#0b1f3a] text-white" aria-label="Why book with us">
+{{-- 2. PROMISES: navy band, four icons in circles (hidden on phones, shown from md) --}}
+<section class="hidden bg-[#0b1f3a] text-white md:block" aria-label="Why book with us">
     <div class="container-x grid grid-cols-2 divide-white/15 py-12 lg:grid-cols-4 lg:divide-x lg:py-16">
         @foreach([['star', 'No Hidden Fees', 'What you see is what you pay no surprises, just great value.', 'text-brand-blue border-brand-blue'],
                   ['shield', 'Best Price Guaranteed', 'The best value at the most competitive rates.', 'text-brand-red border-brand-red'],
