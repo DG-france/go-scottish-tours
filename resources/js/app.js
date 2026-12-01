@@ -433,3 +433,37 @@ function initFooterTone() {
     footer.classList.toggle('is-dark', tone() === 'light');
 }
 document.addEventListener('DOMContentLoaded', initFooterTone);
+
+/*
+| Eyebrows stay on one line (white-space: nowrap in app.css). On a narrow
+| screen a long one ("Expert-led small-group tours • ...") is shrunk step by
+| step until it fits its column; recalculated when the width changes.
+*/
+function fitEyebrows() {
+    const els = [...document.querySelectorAll('.gst-eyebrow')];
+    if (!els.length) return;
+    const fit = () => els.forEach((el) => {
+        el.style.fontSize = '';
+        el.style.letterSpacing = '';
+        const box = el.parentElement;
+        if (!box || !el.offsetWidth) return; // hidden (e.g. a section hidden on phones)
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        let track = 0.16;
+        while (el.scrollWidth > box.clientWidth + 1 && size > 8) {
+            size -= 0.5;
+            track = Math.max(0.06, track - 0.02);
+            el.style.fontSize = size + 'px';
+            el.style.letterSpacing = track + 'em';
+        }
+    });
+    fit();
+    let w = window.innerWidth, t;
+    window.addEventListener('resize', () => {
+        if (window.innerWidth === w) return; // ignore mobile address-bar height changes
+        w = window.innerWidth;
+        clearTimeout(t);
+        t = setTimeout(fit, 150);
+    });
+    document.fonts?.ready.then(fit);
+}
+document.addEventListener('DOMContentLoaded', fitEyebrows);

@@ -273,3 +273,10 @@
 }
 .site-footer.is-dark .footer-logo { display: none; }
 .site-footer.is-dark .footer-logo-white { display: block; }
+
+/* Eyebrows are always one line. Phones: smaller, tighter tracking, shorter rule; app.js (fitEyebrows) shrinks any that still overflow. */
+.gst-eyebrow { white-space: nowrap; max-width: 100%; }
+@media (max-width: 39.98rem) {
+    .gst-eyebrow { font-size: .62rem; letter-spacing: .16em; gap: .45rem; }
+    .gst-eyebrow::before { width: 1.1rem; }
+}
