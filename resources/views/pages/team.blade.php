@@ -28,17 +28,24 @@
             </ul>
 
             @foreach($members as $m)
+                @php
+                    // The popup text copied from the source starts with the full name as a heading (and an empty photo figure):
+                    // use that name as the popup title and drop both from the text.
+                    $profile = (string) $m->profile;
+                    $fullName = preg_match('#<h2[^>]*>(.*?)</h2>#s', $profile, $nm) ? trim(strip_tags($nm[1])) : $m->name;
+                    $profile = trim(preg_replace(['#<h2[^>]*>.*?</h2>#s', '#<figure>\s*</figure>#'], '', $profile, 1));
+                @endphp
                 <div x-show="open === {{ $m->id }}" x-cloak x-transition.opacity class="fixed inset-0 z-[70] flex items-center justify-center bg-brand-navy-dark/80 p-4 backdrop-blur-sm" @click.self="open = null"
                      role="dialog" aria-modal="true" aria-labelledby="member-{{ $m->id }}-name">
                     <div class="relative grid max-h-[90vh] w-full max-w-3xl overflow-y-auto bg-white shadow-2xl sm:grid-cols-[0.8fr_1.2fr]" @click.stop>
                         <button type="button" class="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-brand-navy shadow hover:bg-brand-gold" @click="open = null" aria-label="Close profile"><x-icon name="x" class="h-5 w-5"/></button>
                         <div class="relative min-h-56 bg-brand-sky sm:min-h-full">@if($m->image)<x-picture :path="$m->image" sizes="(min-width: 640px) 20rem, 92vw" class="absolute inset-0 h-full w-full object-cover object-top"/>@endif</div>
                         <div class="p-6 sm:p-8">
-                            <h3 id="member-{{ $m->id }}-name" class="text-2xl font-bold text-brand-blue sm:text-3xl">{{ $m->name }}</h3>
+                            <h3 id="member-{{ $m->id }}-name" class="text-2xl font-bold text-brand-blue sm:text-3xl">{{ $fullName }}</h3>
                             @if($m->role)<p class="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">{{ $m->role }}</p>@endif
                             <div class="gst-prose mt-5 text-[0.95rem]">
-                                @if($m->profile && str_contains($m->profile, '<')){!! \App\Support\Html::clean($m->profile) !!}
-                                @else @foreach(preg_split('/\R{2,}/', trim((string) ($m->profile ?: $m->bio))) as $para)@if($para !== '')<p>{{ $para }}</p>@endif @endforeach @endif
+                                @if($profile !== '' && str_contains($profile, '<')){!! \App\Support\Html::clean($profile) !!}
+                                @else @foreach(preg_split('/\R{2,}/', trim(($profile ?: (string) $m->bio))) as $para)@if($para !== '')<p>{{ $para }}</p>@endif @endforeach @endif
                             </div>
                             <button type="button" class="btn btn-primary mt-7" data-title="Ask {{ $m->name }}" data-prefill="I would like to speak to {{ $m->name }}."
                                     @click="open = null; $store.modal.show({form:'package_question', ...$el.dataset})">Ask {{ \Illuminate\Support\Str::before($m->name, ' ') }} a question</button>
