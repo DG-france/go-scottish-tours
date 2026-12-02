@@ -59,7 +59,7 @@ The header and footer stay the new goscottishtours.com home-page design on every
 | Best of Scotland (14 Days) | https://goscottishtours.com/package/best-of-scotland-self-drive/ | self-drive | 14 | $2299 / $1999 |
 | Best of Scotland at Leisure (17 Days) | https://goscottishtours.com/package/best-of-scotland-at-leisure-self-drive/ | self-drive | 17 | $2759 / $2399 |
 | Signature Scotland at Leisure (14 Days) | https://goscottishtours.com/package/signature-scotland-at-leisure-self-drive/ | scotland-tours, self-drive | 14 | $2069 / $1799 |
-| Scottish Highlands and Skye (8 Days) | https://goscottishtours.com/package/scottish-highlands-and-skye-self-drive/ | scotland-tours, self-drive | 10 | $1149 / $999 |
+| Scottish Highlands and Skye (10 Days) | https://goscottishtours.com/package/scottish-highlands-and-skye-self-drive/ | scotland-tours, self-drive | 10 | $1149 / $999 |
 | Signature Scotland (10 Days) | https://goscottishtours.com/package/signature-scotland-self-drive/ | scotland-tours, self-drive | 10 | $1379 / $1199 |
 
 ## Pages (68)
@@ -235,6 +235,6 @@ The header and footer stay the new goscottishtours.com home-page design on every
 ## Source data issues to check (copied as they are)
 - Every package page ends with a "Contact Us Today" block that talks about **Go Irish Tours** and Ireland: not copied.
 - `Chauffeured Scottish Highlands and Skye (Private) (8 Days)`: listing shows "From $1149 $2799" (sale price above the old price).
-- `Scottish Highlands and Skye (8 Days)` (self drive): the page lists a 10-day itinerary.
+- `Scottish Highlands and Skye (8 Days)` (self drive): the page lists a 10-day itinerary; corrected here to "(10 Days)", 9 nights (owner, 2026-12-02, migration `2026_12_02_000001`).
 - Claims on the source that need confirming before ads: "5.0 · 1,200+ reviews", per-package "5.0 · N customer reviews", "Fully protected", "Financial Protection", "Price Guarantee", "Over 12 Years Experience", "Get $1,000 OFF".
 - Blog posts `contact` and `why-should-you-chose-ireland-chapter-1sssss` are near-empty test posts on the source.
