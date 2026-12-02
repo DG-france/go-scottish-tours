@@ -73,7 +73,10 @@
         line-height: 1.6;
         overflow-x: hidden;
     }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700;
+        /* even line lengths: never one word alone on the last line (e.g. "Chauffeur Driven / Tours Packages") */
+        text-wrap: balance; }
+    p { text-wrap: pretty; }
     h1 { font-size: 2.25rem; }
     @media (min-width: 40rem) { h1 { font-size: 3rem; } }
     h2 { font-size: 2rem; } h3 { font-size: 1.375rem; }
