@@ -2,7 +2,8 @@
      Vars: $testimonials (collection), $limit (default 3), $title (optional heading) --}}
 @php $list = $testimonials->take($limit ?? 3); @endphp
 @if($list->isNotEmpty())
-<section class="bg-white py-14" aria-label="What our travelers say">
+{{-- data-tint-near-white: app.js (initTintNearWhite) turns the background #f1faff when the section above or below is white --}}
+<section class="bg-white py-14" data-tint-near-white aria-label="What our travelers say">
     <div class="container-x">
         @if(! empty($title))<h2 class="mb-10 text-center text-2xl font-extrabold">{!! $title !!}</h2>@endif
         <div data-carousel="md" class="-mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">

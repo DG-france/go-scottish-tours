@@ -467,3 +467,48 @@ function fitEyebrows() {
     document.fonts?.ready.then(fit);
 }
 document.addEventListener('DOMContentLoaded', fitEyebrows);
+
+/*
+| Sections with [data-tint-near-white] (the testimonial cards) are white by
+| default; when the section right above OR right below them is white (or
+| nothing is painted there, so the white page shows), they turn #f1faff so the
+| two white blocks do not run together. Photo/gradient/coloured neighbours
+| leave the section white.
+*/
+function initTintNearWhite() {
+    const rgba = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+    const isWhite = ([r, g, b]) => r > 245 && g > 245 && b > 245;
+    const shown = (el) => {
+        const cs = getComputedStyle(el);
+        return !['SCRIPT', 'TEMPLATE', 'STYLE'].includes(el.tagName) && cs.display !== 'none'
+            && !['absolute', 'fixed'].includes(cs.position) && el.offsetHeight > 0;
+    };
+    // 'white' | 'other' | null (nothing painted at that edge of el)
+    const edge = (el, fromTop) => {
+        while (el) {
+            const cs = getComputedStyle(el);
+            if (cs.backgroundImage !== 'none') return 'other';
+            if ([...el.children].some((c) => getComputedStyle(c).position === 'absolute' && c.offsetHeight >= el.offsetHeight * 0.8 && c.matches('img, picture, video, div'))) return 'other';
+            const c = rgba(cs.backgroundColor);
+            if ((c[3] ?? 1) > 0.5) return isWhite(c) ? 'white' : 'other';
+            const kids = [...el.children].filter(shown);
+            el = fromTop ? kids[0] : kids[kids.length - 1];
+        }
+        return null;
+    };
+    // the nearest visible element before/after el, climbing out of wrappers (stops at <body>)
+    const neighbour = (el, before) => {
+        for (let n = el; n && n !== document.body; n = n.parentElement) {
+            let s = before ? n.previousElementSibling : n.nextElementSibling;
+            while (s && !shown(s)) s = before ? s.previousElementSibling : s.nextElementSibling;
+            if (s) return s;
+        }
+        return null;
+    };
+    document.querySelectorAll('[data-tint-near-white]').forEach((sec) => {
+        const above = neighbour(sec, true), below = neighbour(sec, false);
+        const near = (above && (edge(above, false) ?? 'white') === 'white') || (below && (edge(below, true) ?? 'white') === 'white');
+        if (near) sec.style.backgroundColor = '#f1faff';
+    });
+}
+document.addEventListener('DOMContentLoaded', initTintNearWhite);
