@@ -71,16 +71,18 @@ class SourceImport extends Command
             return self::SUCCESS;
         }
 
-        // order matters: landings and pages list packages by slug
-        $run('packages') && $this->packages();
-        $run('landings') && $this->landings();
-        $run('pages') && $this->pages();
-        $run('faqs') && $this->faqs();
-        $run('team') && $this->team();
-        $run('testimonials') && $this->testimonials();
-        $run('posts') && $this->posts();
-
-        $lock->release();
+        // order matters: landings and pages list packages by slug. The lock is released even if a part fails.
+        try {
+            $run('packages') && $this->packages();
+            $run('landings') && $this->landings();
+            $run('pages') && $this->pages();
+            $run('faqs') && $this->faqs();
+            $run('team') && $this->team();
+            $run('testimonials') && $this->testimonials();
+            $run('posts') && $this->posts();
+        } finally {
+            $lock->release();
+        }
 
         return self::SUCCESS;
     }
@@ -106,7 +108,8 @@ class SourceImport extends Command
         $rel = substr($ref, 4);
         $local = storage_path('app/source-cache/'.$rel);
         if (! is_file($local) || ! filesize($local)) {
-            File::ensureDirectoryExists(dirname($local));
+            // @mkdir: two imports running side by side can create the same folder at once (crashed the first live import)
+            is_dir(dirname($local)) || @mkdir(dirname($local), 0755, true) || is_dir(dirname($local));
             $url = self::SOURCE.implode('/', array_map('rawurlencode', explode('/', $rel)));
             try {
                 $res = Http::timeout(90)->withHeaders(['User-Agent' => 'Mozilla/5.0 (GST content import)'])->sink($local)->get($url);
