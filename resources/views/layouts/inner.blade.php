@@ -12,10 +12,12 @@
         'text' => $heroText ?? 'Discover the Highlands and Islands via <strong>self-drive</strong>, <strong>chauffeur-driven</strong>, or guided <strong>coach tours</strong>, complete with expert local insights and boutique accommodations.',
         'h1' => false,
     ])
+    @if(View::hasSection('main') || ($sidebar ?? true))
     <div class="container-x py-14 lg:py-20 {{ ($sidebar ?? true) ? 'grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16' : '' }}">
         <div class="min-w-0">@yield('main')</div>
         @if($sidebar ?? true)@include('partials.gst.sidebar')@endif
     </div>
+    @endif
     @yield('after')
     @if($testimonialsOn ?? true)
         @include('partials.gst.testimonial-cards', ['testimonials' => $testimonials ?? \App\Models\Testimonial::forPage(), 'title' => 'See <span class="text-brand-blue">what people are saying</span> about this trip'])
