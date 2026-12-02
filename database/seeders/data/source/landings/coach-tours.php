@@ -21,7 +21,6 @@ return [
                 'text' => 'Explore the best of Scotland and Ireland on our expert-guided coach tours. Experience historic sites, breathtaking landscapes, charming villages, local culture, and seamless travel with local insights at GoScottishTours.'],
         ]],
         ['type' => 'google_reviews', 'eyebrow' => 'Coach Tour Reviews', 'title' => 'Real Travelers. Real Stories.', 'accent' => 'Real Results.'],
-        ['type' => 'testimonials'],
         ['type' => 'contact_today'],
     ],
 ];

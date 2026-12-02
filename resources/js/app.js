@@ -512,3 +512,12 @@ function initTintNearWhite() {
     });
 }
 document.addEventListener('DOMContentLoaded', initTintNearWhite);
+
+// Lazy images inside a closed <details> (package itinerary days) are often never fetched when the day is opened
+// (Chrome skips them while the content was hidden). Switch them to eager loading as soon as a <details> opens.
+document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (d instanceof HTMLDetailsElement && d.open) {
+        d.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+    }
+}, true);
