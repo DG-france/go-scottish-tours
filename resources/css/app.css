@@ -266,6 +266,11 @@
 /* footer: both shields vertically centred, as on the source */
 .site-footer.saltire::before { top: calc(50% - 15rem); bottom: auto; }
 .site-footer.saltire::after { top: calc(50% - 17.5rem); bottom: auto; }
+/* phones: one centred shield (two would overlap) */
+@media (max-width: 47.98rem) {
+    .site-footer.saltire::before { content: none; }
+    .site-footer.saltire::after { width: 20rem; height: 20rem; left: calc(50% - 10rem); right: auto; top: calc(50% - 10rem); }
+}
 .site-footer.is-dark { background-color: var(--color-brand-navy); color: #fff; }
 .site-footer.is-dark::before, .site-footer.is-dark::after { opacity: .06; }
 .site-footer.is-dark .footer-icon { color: #7cc0ea; }
