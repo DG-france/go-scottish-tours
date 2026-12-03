@@ -25,7 +25,7 @@
     $compact = ($quiz || $modal) && ! $inNoscript;   // shorter layout: tighter spacing, paired fields, optional request box
 @endphp
 <form method="POST" action="{{ route('enquiry.store') }}" id="{{ $formId }}"
-      x-data="enquiryForm({ eager: {{ $eager ? 'true' : 'false' }}, formName: @js($formName) })" data-phones="{{ json_encode(Countries::forScript()) }}" @submit.prevent="submit($event)" class="{{ $compact ? 'space-y-3 [&_.field-input]:!min-h-11 [&_.field-input]:!py-2 [&_.field-label]:!mb-0.5' : 'space-y-4' }}" aria-labelledby="{{ $formId }}-legend">
+      x-data="enquiryForm({ eager: {{ $eager ? 'true' : 'false' }}, formName: @js($formName) })" data-phones="{{ json_encode(Countries::forScript()) }}" @submit.prevent="submit($event)" class="{{ $compact ? 'space-y-3 [&_.field-input]:!min-h-11 [&_.field-input]:!py-2 [&_.field-label]:!mb-0.5'.($modal ? ' max-sm:!space-y-2 max-sm:[&_.field-input]:!min-h-10 max-sm:[&_.field-input]:!py-1.5' : '') : 'space-y-4' }}" aria-labelledby="{{ $formId }}-legend">
     @csrf
     <span id="{{ $formId }}-legend" class="sr-only">Enquiry form</span>
     <input type="hidden" name="form_id" value="{{ $formId }}">
@@ -50,7 +50,7 @@
         <p class="rounded-lg bg-red-50 border border-brand-red text-brand-red-dark font-bold p-3" role="alert">Please check the highlighted fields below.</p>
     @endif
 
-    <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} sm:grid-cols-2">
+    <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} sm:grid-cols-2 {{ $modal ? 'max-sm:grid-cols-2 max-sm:gap-2' : '' }}">
         <x-form-field name="first_name" label="First name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="given-name"/>
         <x-form-field name="last_name" label="Last name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="family-name"/>
     </div>
@@ -62,8 +62,8 @@
     </div>
 
     @if($extras)
-        <div class="grid gap-4 sm:grid-cols-3">
-            <x-form-field name="time_of_year" type="select" label="Time of year" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="['Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']"/>
+        <div class="grid gap-4 sm:grid-cols-3 {{ $modal ? 'max-sm:grid-cols-3 max-sm:gap-2 max-sm:[&_.field-input]:!px-2 max-sm:[&_.field-input]:!text-sm' : '' }}">
+            <x-form-field name="time_of_year" type="select" :label="$modal ? 'Season' : 'Time of year'" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="['Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']"/>
             <x-form-field name="group_size" type="select" label="Group size" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="array_combine(array_merge(range(1, 8), ['9 or more']), array_merge(range(1, 8), ['9 or more']))"/>
             <x-form-field name="nights" type="select" label="Nights" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="collect([...range(1, 20), '21+'])->mapWithKeys(fn ($n) => [(string) $n => (string) $n])->all()"/>
         </div>
@@ -73,7 +73,7 @@
         <x-form-field name="travel_date" type="date" :min="now()->format('Y-m-d')" label="Preferred travel date (approx.)" :form-id="$formId" :hide-label="$compact" :bag="$bag"/>
     </div>
     @if($compact)
-        <div x-data="{ more: {{ $modal ? 'true' : 'false' }} }">
+        <div x-data="{ more: {{ $modal ? 'window.innerWidth >= 640' : 'false' }} }">
             <button type="button" x-show="!more" @click="more = true; $nextTick(() => $refs.sr.querySelector('textarea').focus())"
                     class="text-sm font-bold text-brand-red-dark underline underline-offset-2 hover:text-brand-navy">+ Add a special request (optional)</button>
             <div x-ref="sr" x-show="more" x-cloak>
@@ -88,10 +88,10 @@
 
     {{-- Required consent: unticked by default. Wording is fixed in config/goscottish.php --}}
     <div>
-        <div class="flex items-start gap-3">
+        <div class="flex items-start gap-3 {{ $modal ? 'max-sm:gap-2' : '' }}">
             <input id="{{ $formId }}-consent" type="checkbox" name="consent" value="1" required class="mt-1 h-5 w-5 shrink-0 accent-brand-red"
                    aria-describedby="{{ $formId }}-consent-err" @checked($submitted && old('consent'))>
-            <label for="{{ $formId }}-consent" class="{{ $compact ? 'text-[0.7rem] leading-snug' : 'text-xs leading-relaxed' }} text-ink-soft">{!! $consent !!} <span class="text-brand-red font-bold" aria-hidden="true">*</span></label>
+            <label for="{{ $formId }}-consent" class="{{ $compact ? 'text-[0.7rem] leading-snug' : 'text-xs leading-relaxed' }} {{ $modal ? 'max-sm:text-[0.65rem]' : '' }} text-ink-soft">{!! $consent !!} <span class="text-brand-red font-bold" aria-hidden="true">*</span></label>
         </div>
         <div id="{{ $formId }}-consent-err" aria-live="polite">
             @if($bag->first('consent'))<p class="field-error">{{ $bag->first('consent') }}</p>@endif
@@ -120,7 +120,7 @@
 
     <p class="field-error" x-show="generalError" x-text="generalError" role="alert" x-cloak></p>
 
-    <button type="submit" class="btn btn-primary btn-lg w-full" :disabled="sending || success">
+    <button type="submit" class="btn btn-primary btn-lg w-full {{ $modal ? 'max-sm:!min-h-11 max-sm:!py-2.5' : '' }}" :disabled="sending || success">
         <span x-show="!sending && !success">{{ $submitLabel }}</span>
         <span x-show="sending" x-cloak>Sending...</span>
         <span x-show="success" x-cloak>Thank you!</span>
