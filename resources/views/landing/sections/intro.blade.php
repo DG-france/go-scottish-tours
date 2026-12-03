@@ -1,4 +1,4 @@
-{{-- Photo left, text right: eyebrow, heading, paragraphs, check list (or the "More reasons" box), button. --}}
+{{-- Photo left, text right: eyebrow, heading, paragraphs, check list (or the "More reasons" box), button. The check list is hidden on phones. --}}
 <section class="saltire bg-white py-16 lg:py-24" aria-labelledby="intro-{{ $n }}">
     <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div class="relative">
@@ -11,7 +11,7 @@
                 @foreach($s['paras'] ?? [] as $para)<p>{{ $para }}</p>@endforeach
             </div>
             @if(! empty($s['checks']))
-                <ul class="mt-8 max-w-xl divide-y divide-gray-200">
+                <ul class="mt-8 max-w-xl divide-y divide-gray-200 max-md:hidden">
                     @foreach($s['checks'] as [$t, $sub])
                         <li class="flex gap-3 py-4">
                             <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-brand-blue text-brand-blue"><x-icon name="check" class="size-3"/></span>
