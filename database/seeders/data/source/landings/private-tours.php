@@ -10,7 +10,7 @@ return [
             'title' => 'Scotland’s Most', 'accent' => 'Private & Bespoke', 'title_after' => 'Vacation.',
             'text' => 'Explore Scotland on your terms with a dedicated local guide and custom itineraries. No compromises—just your own private adventure.',
             'trust' => ['Five-star service', 'Exclusive access', 'Personal concierge']],
-        ['type' => 'stats', 'items' => [['Excellent', 'Based on 240+ reviews'], ['Exclusive', 'Private access & experiences'], ['Personal', 'Scottish Guides'], ['Hotels', 'Hand-picked & pre-booked']],
+        ['type' => 'stats', 'items' => [['Excellent', 'Based on 207+ reviews'], ['Exclusive', 'Private access & experiences'], ['Personal', 'Scottish Guides'], ['Hotels', 'Hand-picked & pre-booked']],
             'pills' => ['214 Scottish Locations', '149 Escorted Tours', '16 Personal Advisors']],
         ['type' => 'intro', 'image' => 'src:2026/05/private-tour-img2.png', 'eyebrow' => 'The Private Collection',
             'title' => 'Every Scotland Vacation Should', 'accent' => 'Feel Personal.',

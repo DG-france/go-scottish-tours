@@ -9,7 +9,7 @@ return [
         ['type' => 'hero', 'image' => 'src:2026/05/hero-image-44-scaled-1.webp', 'eyebrow' => 'Scotland • Escorted Journeys',
             'title' => 'Find the Best Value', 'accent' => 'Scotland Escorted Tours.',
             'text' => 'Explore the Highlands and hidden gems with a local driver-guide. Enjoy a comfortable, authentic Scottish journey tailored to you, far from the crowds.',
-            'trust' => ['5.0 · 1,200+ reviews', 'Fully protected', 'Local Scottish experts']],
+            'trust' => ['4.9 · 207+ reviews', 'Fully protected', 'Local Scottish experts']],
         ['type' => 'stats', 'pills' => ['214 Scottish Locations', '149 Escorted Tours', '16 Personal Advisors']],
         ['type' => 'intro', 'image' => 'src:2026/05/about1-3-1024x572-1-6a144fe4c1c95-768x1166.webp', 'eyebrow' => 'Discover Scotland',
             'title' => 'Expert-led', 'accent' => 'Escorted Tours.',

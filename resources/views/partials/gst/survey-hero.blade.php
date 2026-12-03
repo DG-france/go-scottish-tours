@@ -2,7 +2,7 @@
      Vars: $image (media path), $eyebrow, $title, $accent, $titleAfter, $text, $trust (array), $h1 (bool, default true) --}}
 @php
     $heroMedia = \App\Models\Media::forPath($image ?? null) ?? \App\Models\Media::byStem('gst-hero');
-    $trust = $trust ?? ['5.0 · 1,200+ Reviews', 'Fully Protected', 'Local Scottish Experts'];
+    $trust = $trust ?? ['4.9 · 207+ Reviews', 'Fully Protected', 'Local Scottish Experts'];
     $tag = ($h1 ?? true) ? 'h1' : 'h2';
 @endphp
 @if($heroMedia)

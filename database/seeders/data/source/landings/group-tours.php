@@ -10,7 +10,7 @@ return [
             'title' => 'Stress-Free Scotland', 'accent' => 'Group Travel',
             'text' => 'Bring your group to Scotland. We handle the logistics, itineraries, and expert guides, so you can focus on making authentic, shared memories together.',
             'trust' => ['169+ Happy Group Travelers', 'Fully protected', 'Local Scottish experts']],
-        ['type' => 'stats', 'items' => [['Excellent', '240+ Reviews on Google'], ['Flexible', 'Group sizes & itineraries'], ['Expert Guides', 'Scottish-led every step'], ['7 Days', 'A week support']],
+        ['type' => 'stats', 'items' => [['Excellent', '207+ Reviews on Google'], ['Flexible', 'Group sizes & itineraries'], ['Expert Guides', 'Scottish-led every step'], ['7 Days', 'A week support']],
             'pills' => ['214 Scottish Locations', '169+ Group Travelers', '16 Personal Advisors']],
         ['type' => 'intro', 'image' => 'src:2026/05/DISCOVER-SCOTLAND-TOGETHER-scaled.webp', 'eyebrow' => 'Discover Scotland Together',
             'title' => 'Your Group.', 'accent' => 'Unforgettable experiences.',

@@ -9,7 +9,7 @@ return [
         ['type' => 'hero', 'image' => 'src:2026/06/hero-image-57-scaled.webp', 'eyebrow' => 'Scotland · Your Next Adventure Awaits',
             'title' => 'See Scotland in comfort', 'accent' => 'on a Coach Tour.',
             'text' => 'Experience the best of Scotland without the stress of driving or planning. Travel in comfort, enjoy expert local insights, and explore breathtaking scenery, charming villages, and world-famous attractions.',
-            'trust' => ['4.7 · 5,200+ reviews', 'Daily departures', 'Hotel pickups']],
+            'trust' => ['4.9 · 207+ reviews', 'Daily departures', 'Hotel pickups']],
         ['type' => 'intro', 'image' => 'src:2026/05/Why-travellers-choose-coach-touring-scaled.webp', 'eyebrow' => 'Discover Coach Touring',
             'title' => 'Explore Scotland in', 'accent' => 'Comfort',
             'paras' => ['Discover Scotland’s iconic landscapes, historic castles, and charming villages on a fully escorted coach tour. Relax while our expert local guides handle the driving, navigation, and planning—so you can focus on the experience.'],

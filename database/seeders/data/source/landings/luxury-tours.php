@@ -6,11 +6,11 @@ return [
     'seo_title' => 'Private Luxury Tours of Scotland | Go Scottish Tours',
     'meta_description' => 'Immerse yourself in Scotland’s splendors while we handle every detail. From castle stays to private guides, simply enjoy the moment.',
     'sections' => [
-        ['type' => 'hero', 'image' => 'src:2026/06/hero-bg-luxury-6a1d8ffeac51a-scaled.webp', 'eyebrow' => 'Excellent • 240+ Reviews on Google',
+        ['type' => 'hero', 'image' => 'src:2026/06/hero-bg-luxury-6a1d8ffeac51a-scaled.webp', 'eyebrow' => 'Excellent • 207+ Reviews on Google',
             'title' => 'Experience Private', 'accent' => 'Luxury Tours of Scotland', 'title_after' => 'Your Way',
             'text' => 'Immerse yourself in Scotland’s splendors while we handle every detail. From castle stays to private guides, simply enjoy the moment.',
             'trust' => ['4.9/5.0 Average Rating', '240+ Luxury Tour Travelers', 'Dedicated Journey Designers']],
-        ['type' => 'stats', 'items' => [['Excellent', 'Based on 240+ reviews'], ['Exclusive', 'Fully customized itineraries'], ['Personal', 'Local experts & storytellers'], ['Support', 'Customer support']]],
+        ['type' => 'stats', 'items' => [['Excellent', 'Based on 207+ reviews'], ['Exclusive', 'Fully customized itineraries'], ['Personal', 'Local experts & storytellers'], ['Support', 'Customer support']]],
         ['type' => 'intro', 'image' => 'src:2026/05/luxury-img1.png', 'eyebrow' => 'The Private Collection',
             'title' => 'Where Scotland’s finest', 'accent' => 'experiences are yours alone.',
             'paras' => ['Your bespoke journey is designed exclusively for you—tailored to your passions, timeline, and travel preferences. From private driver-guides who reveal Scotland’s best-kept secrets to handpicked luxury stays, every detail is orchestrated for your comfort and discovery.'],
