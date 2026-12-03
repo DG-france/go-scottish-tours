@@ -10,14 +10,14 @@
                 </a>
             @endif
         </div>
-        <div data-carousel="md" data-carousel-light class="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        <div data-carousel="md" data-carousel-light class="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto max-md:items-start px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
             @foreach($s['items'] ?? [] as [$name, $trip, $text])
-                <figure class="w-[85%] shrink-0 snap-center rounded-lg border border-white/15 bg-[linear-gradient(160deg,rgb(255_255_255/0.07),rgb(255_255_255/0.02))] p-5 md:w-auto">
+                <figure class="w-[85%] shrink-0 snap-center max-md:min-h-[17.5rem] rounded-lg border border-white/15 bg-[linear-gradient(160deg,rgb(255_255_255/0.07),rgb(255_255_255/0.02))] p-5 md:w-auto">
                     <figcaption class="flex items-start justify-between gap-3">
                         <span><span class="block text-sm font-bold">{{ $name }}</span>@if($trip)<span class="block text-[0.65rem] text-white/60">{{ $trip }}</span>@endif</span>
                         <span class="text-brand-gold" aria-label="5 stars">★★★★★</span>
                     </figcaption>
-                    <blockquote class="mt-5 text-[0.85rem] leading-relaxed text-white/90">{{ $text }}</blockquote>
+                    <x-review-text :text="$text" bp="md" class="mt-5 text-[0.85rem] leading-relaxed text-white/90"/>
                 </figure>
             @endforeach
         </div>

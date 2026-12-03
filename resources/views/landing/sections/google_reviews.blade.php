@@ -13,10 +13,14 @@
         <div @if(! $light) data-carousel="sm" data-carousel-light @endif @class(['mt-12 gap-5 sm:columns-2 lg:columns-3', 'columns-1' => $light,
             '-mx-4 flex snap-x snap-mandatory items-start overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:block sm:overflow-visible sm:px-0 sm:pb-0' => ! $light])>
             @foreach($reviews as [$name, $text])
-                <figure class="mb-5 break-inside-avoid rounded-lg bg-white p-5 text-ink {{ $light ? 'shadow-[0_6px_18px_-10px_rgb(0_0_0/0.25)] ring-1 ring-gray-200' : 'w-[85%] shrink-0 snap-center sm:w-auto' }}">
+                <figure class="mb-5 break-inside-avoid rounded-lg bg-white p-5 text-ink {{ $light ? 'shadow-[0_6px_18px_-10px_rgb(0_0_0/0.25)] ring-1 ring-gray-200' : 'w-[85%] shrink-0 snap-center max-sm:min-h-[17.5rem] sm:w-auto' }}">
                     <figcaption class="flex items-center justify-between gap-3"><span class="font-bold">{{ $name }}</span><span class="text-[0.65rem] text-ink-soft">Posted on Google</span></figcaption>
                     <p class="mt-1 text-brand-gold" aria-label="5 stars">★★★★★</p>
-                    <blockquote class="mt-2 text-[0.85rem] leading-relaxed text-ink-soft">{{ $text }}</blockquote>
+                    @if($light)
+                        <blockquote class="mt-2 text-[0.85rem] leading-relaxed text-ink-soft">{{ $text }}</blockquote>
+                    @else
+                        <x-review-text :text="$text" class="mt-2 text-[0.85rem] leading-relaxed text-ink-soft"/>
+                    @endif
                 </figure>
             @endforeach
         </div>
