@@ -14,7 +14,7 @@
                         <ul class="mt-4 space-y-1.5 text-[0.82rem] text-ink">
                             @foreach($it['list'] ?? [] as $li)<li class="flex items-center gap-2"><x-icon name="check" class="size-3.5 text-brand-blue"/>{{ $li }}</li>@endforeach
                         </ul>
-                        <div class="mt-auto grid grid-cols-2 gap-3 pt-6">
+                        <div class="mt-auto grid gap-3 pt-6 md:grid-cols-2">
                             <button type="button" class="btn btn-primary btn-sm" data-title="Get a quote: {{ $it['title'] }}" data-prefill="Interested in: {{ $it['title'] }}." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Get a Quote</button>
                             <button type="button" class="btn btn-outline-blue btn-sm" data-title="Ask us a question" data-prefill="Question about {{ $it['title'] }}: " @click="$store.modal.show({form:'package_question', ...$el.dataset})">Ask a Question</button>
                         </div>
