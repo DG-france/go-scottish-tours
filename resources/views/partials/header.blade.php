@@ -66,13 +66,13 @@
             <picture>@if($logoDesktop)<source media="(min-width: 1024px)" srcset="{{ $logoDesktop }}">@endif<img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="h-11 w-auto lg:h-12"></picture>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap text-[1.02rem]" aria-label="Main">
-            <a href="{{ route('home') }}" class="px-4 py-2 hover:text-brand-gold" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
+        <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap text-[0.9rem] xl:text-[1.02rem]" aria-label="Main">
+            <a href="{{ route('home') }}" class="px-2 py-2 hover:text-brand-gold xl:px-4" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
             @foreach($menus as $key => [$label, $href, $cards])
                 <div @mouseenter="hover('{{ $key }}')" @mouseleave="menu === '{{ $key }}' && (menu = null)">
                     <span class="inline-flex items-center" :class="menu === '{{ $key }}' && 'text-brand-gold'">
-                        <a href="{{ $href }}" class="py-2 pl-4 pr-1 hover:text-brand-gold">{{ $label }}</a>
-                        <button type="button" class="py-2 pr-4" :aria-expanded="menu === '{{ $key }}'" aria-controls="mega-{{ $key }}" aria-label="Show the {{ $label }} menu"
+                        <a href="{{ $href }}" class="py-2 pl-2 pr-1 hover:text-brand-gold xl:pl-4">{{ $label }}</a>
+                        <button type="button" class="py-2 pr-2 xl:pr-4" :aria-expanded="menu === '{{ $key }}'" aria-controls="mega-{{ $key }}" aria-label="Show the {{ $label }} menu"
                                 @click="menu = menu === '{{ $key }}' ? null : '{{ $key }}'">
                             <span class="inline-flex transition" :class="menu === '{{ $key }}' && 'rotate-180'"><x-icon name="chevron-down" class="size-4"/></span>
                         </button>
@@ -95,6 +95,7 @@
                     </div>
                 </div>
             @endforeach
+            <a href="{{ route('contact') }}" class="px-2 py-2 hover:text-brand-gold xl:px-4" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
         </nav>
 
         <button type="button" class="lg:hidden flex shrink-0 items-center gap-2 rounded-full border-2 border-white py-1.5 pl-4 pr-3 text-xs font-extrabold uppercase tracking-[0.14em]" :aria-expanded="mobile" aria-controls="mobile-menu" @click="mobile = !mobile">
@@ -143,8 +144,9 @@
                         </div>
                     </div>
                 @endforeach
+                <a class="flex items-center justify-between border-b border-brand-sky py-3.5 text-[0.95rem] font-bold" href="{{ route('contact') }}" @click="mobile = false">Contact Us</a>
                 <div class="grid grid-cols-2 gap-x-4 py-2 text-[0.9rem] font-semibold">
-                    @foreach([['Destinations', route('destinations.index')], ['All Packages', route('packages.index')], ['Travel Blog', route('blog.index')], ['FAQs', route('faqs')], ['Testimonials', route('testimonials')], ['Contact Us', route('contact')]] as [$t, $u])
+                    @foreach([['Destinations', route('destinations.index')], ['All Packages', route('packages.index')], ['Travel Blog', route('blog.index')], ['FAQs', route('faqs')], ['Testimonials', route('testimonials')]] as [$t, $u])
                         <a class="flex items-center justify-between border-b border-brand-sky py-3" href="{{ $u }}" @click="mobile = false">{{ $t }} <x-icon name="arrow-right" class="size-3.5 text-brand-blue"/></a>
                     @endforeach
                 </div>
