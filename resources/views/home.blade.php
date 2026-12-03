@@ -98,7 +98,7 @@
 </section>
 
 {{-- 4. SIGNATURE VACATION: the three ways to travel --}}
-<section class="saltire bg-white py-16 lg:py-24" aria-labelledby="sig-title">
+<section class="saltire saltire-left-only bg-white py-16 lg:py-24" aria-labelledby="sig-title">
     <div class="container-x">
         <div class="mx-auto max-w-3xl text-center">
             <p class="gst-eyebrow justify-center"><span class="dot"></span>Signature Vacation</p>
@@ -138,19 +138,10 @@
 </section>
 
 {{-- 5. ORGANIZER DISCOUNT --}}
-<section class="saltire saltire-top hidden bg-gradient-to-b from-white via-[#e6f0f8] to-white py-14 md:block" aria-labelledby="org-title">
-    <div class="container-x grid max-w-5xl items-center gap-8 md:grid-cols-[1fr_auto]">
-        <div class="mobile-center-md">
-            <p class="gst-eyebrow"><span class="dot"></span>Organizer Discount</p>
-            <h2 id="org-title" class="mt-3 text-2xl font-bold sm:text-3xl">Start planning &amp; <span class="gst-accent">claim your discount.</span></h2>
-            <p class="mt-4 max-w-2xl text-[0.9rem] leading-relaxed text-ink-soft">Experience Scotland with confidence. Gather your family or a group of friends, and as the group organizer, you’ll receive <strong class="text-ink">25% off your individual spot</strong>. Our expert team will handle every detail—so you can focus on making unforgettable memories.</p>
-            <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.75rem] text-ink-soft">
-                @foreach(['25% deposit secures your dates', 'Free consultation', 'Fully protected'] as $x)<li class="inline-flex items-center gap-1.5"><x-icon name="check" class="size-3.5 text-brand-blue"/>{{ $x }}</li>@endforeach
-            </ul>
-        </div>
-        <button type="button" class="btn-pill" data-title="Claim your organizer discount" data-prefill="I'm organizing a group trip and would like the organizer discount." @click="$store.modal.show({form:'package_quote', ...$el.dataset})">Claim Your Discount</button>
-    </div>
-</section>
+<x-discount-band id="org-title" class="hidden md:block" title="Start planning &" accent="claim your discount."
+    modal-title="Claim your organizer discount" prefill="I'm organizing a group trip and would like the organizer discount.">
+    Experience Scotland with confidence. Gather your family or a group of friends, and as the group organizer, you’ll receive <strong>25% off your individual spot</strong>. Our expert team will handle every detail—so you can focus on making unforgettable memories.
+</x-discount-band>
 
 {{-- 6-8. PACKAGE CAROUSELS per tour type --}}
 @foreach($rows as $n => [$slug, $eyebrow, $label])

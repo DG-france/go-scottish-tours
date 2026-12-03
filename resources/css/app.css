@@ -244,6 +244,11 @@
     @media (min-width: 64rem) { .gst-h2 { font-size: 3.25rem; } }
     .gst-accent { font-style: italic; font-weight: 400; color: var(--color-brand-blue); text-decoration: underline; text-decoration-color: var(--color-brand-red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
     .gst-accent.on-dark { color: #fff; }
+    /* Shield saltires of the discount band (<x-discount-band>), sizes and offsets from goscottishtours.com */
+    .discount-shield { position: absolute; display: none; pointer-events: none; }
+    .discount-shield-left { top: 50%; left: -180px; width: 480px; height: 480px; opacity: .07; transform: translateY(-50%) rotate(-8deg); }
+    .discount-shield-right { top: 50%; right: -200px; width: 560px; height: 560px; opacity: .08; transform: translateY(-50%) rotate(6deg); }
+    @media (min-width: 48rem) { .discount-shield { display: block; } }
     /* Pale saltire (St Andrew's cross) shapes behind light sections, as on goscottishtours.com */
     .saltire { position: relative; isolation: isolate; overflow: hidden; }
     .saltire::before, .saltire::after { content: ''; position: absolute; z-index: -1; width: 30rem; height: 30rem; pointer-events: none;
@@ -251,6 +256,7 @@
     .saltire::before { left: -9rem; top: -6rem; transform: rotate(-8deg); }
     .saltire::after { right: -9rem; bottom: -8rem; transform: rotate(10deg); }
     .saltire.saltire-top::after { top: -8rem; bottom: auto; }
+    .saltire.saltire-left-only::after { content: none; }
 }
 
 /* Dark footer: app.js (initFooterTone) adds .is-dark when the section above the footer is light */
