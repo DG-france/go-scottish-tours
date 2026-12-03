@@ -99,19 +99,19 @@
 
 {{-- 4. SIGNATURE VACATION: the three ways to travel --}}
 <section class="saltire saltire-left-only bg-white py-16 lg:py-24" aria-labelledby="sig-title">
-    <div class="container-x">
+    <div class="container-x max-w-[1438px]">
         <div class="mx-auto max-w-3xl text-center">
             <p class="gst-eyebrow justify-center"><span class="dot"></span>Signature Vacation</p>
             <h2 id="sig-title" class="gst-h2 mt-4">Our most-loved <span class="gst-accent">Scotland Tours</span></h2>
             <p class="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">Choose the travel style that suits you—each carefully designed for comfort, ease, and memorable experiences. At <span class="text-ink">Go Scottish Tours</span>, we offer three incredible ways to experience the beauty of <span class="text-ink">Scotland</span>, making it easy for you and your loved ones to travel your way.</p>
         </div>
-        <div data-carousel="md" class="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-auto md:grid md:max-w-6xl md:grid-cols-3 md:overflow-visible md:px-0">
+        <div data-carousel="md" class="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-auto md:grid md:max-w-none md:grid-cols-3 md:overflow-visible md:px-0">
             @foreach($tourOrder as $slug)
                 @php $t = $typesBySlug[$slug] ?? null; @endphp
                 @continue(! $t)
                 <article class="flex w-[85%] shrink-0 snap-center flex-col bg-[#0b2438] text-white shadow-xl md:w-auto">
-                    <div class="relative h-56 overflow-hidden">
-                        @if($m = $media($cardImg[$slug]))<x-picture :path="$m->path" sizes="(min-width: 768px) 24rem, 100vw" class="h-full w-full object-cover"/>@endif
+                    <div class="relative h-56 overflow-hidden xl:h-[17rem]">
+                        @if($m = $media($cardImg[$slug]))<x-picture :path="$m->path" sizes="(min-width: 1280px) 29rem, (min-width: 768px) 33vw, 100vw" class="h-full w-full object-cover"/>@endif
                         <span class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0b2438] to-transparent"></span>
                         <div class="absolute inset-x-5 bottom-4 flex items-center gap-3">
                             <x-icon :name="$cardIcons[$slug]" class="size-8 shrink-0"/>
