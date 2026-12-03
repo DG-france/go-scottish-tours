@@ -4,11 +4,7 @@
 <section {{ $attributes->class('discount-band relative z-[1] overflow-x-clip bg-[linear-gradient(180deg,#fff_0%,#e6f0f8_35%,#e6f0f8_65%,#fff_100%)] py-20') }} aria-labelledby="{{ $id }}">
     <div class="relative mx-auto max-w-[1390px] px-5">
         @foreach(['left', 'right'] as $side)
-            <svg class="discount-shield discount-shield-{{ $side }}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-                <clipPath id="{{ $id }}-{{ $side }}"><path d="M100,8 L180,30 V110 Q180,160 100,192 Q20,160 20,110 V30 Z"/></clipPath>
-                <path d="M100,8 L180,30 V110 Q180,160 100,192 Q20,160 20,110 V30 Z" fill="#046cac"/>
-                <path d="M20,30 L180,192 M180,30 L20,192" stroke="#fff" stroke-width="22" clip-path="url(#{{ $id }}-{{ $side }})"/>
-            </svg>
+            <x-shield-saltire :id="$id.'-'.$side" :class="'discount-shield-'.$side"/>
         @endforeach
         <div class="relative grid items-center gap-8 md:grid-cols-[2fr_1fr] lg:grid-cols-[1fr_2fr_1fr] lg:gap-0">
             <div class="mobile-center-md lg:col-start-2">

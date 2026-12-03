@@ -244,6 +244,7 @@
     @media (min-width: 64rem) { .gst-h2 { font-size: 3.25rem; } }
     .gst-accent { font-style: italic; font-weight: 400; color: var(--color-brand-blue); text-decoration: underline; text-decoration-color: var(--color-brand-red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
     .gst-accent.on-dark { color: #fff; }
+    .gst-accent.plain { text-decoration-color: #7a8794; text-decoration-thickness: 1px; }
     /* Shield saltires of the discount band (<x-discount-band>), sizes and offsets from goscottishtours.com */
     .discount-shield { position: absolute; display: none; pointer-events: none; }
     .discount-shield-left { top: 50%; left: -180px; width: 480px; height: 480px; opacity: .07; transform: translateY(-50%) rotate(-8deg); }

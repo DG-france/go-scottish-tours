@@ -192,24 +192,25 @@
 </section>
 
 {{-- 10. TRAVEL WITH CONFIDENCE --}}
-<section class="saltire bg-white py-16 lg:py-24" aria-labelledby="conf-title">
-    <div class="container-x grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+<section class="relative z-[1] overflow-x-clip bg-white py-16 lg:py-24" aria-labelledby="conf-title">
+    <div class="pointer-events-none absolute inset-0 mx-auto max-w-[1390px]" aria-hidden="true"><x-shield-saltire id="conf-shield" class="discount-shield-left !top-3/4"/></div>
+    <div class="container-x relative grid max-w-[1278px] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:gap-[4.5rem]">
         <div class="mobile-center">
             <p class="gst-eyebrow"><span class="dot"></span>Travel with confidence</p>
-            <h2 id="conf-title" class="gst-h2 mt-4">Discover Scotland —<span class="block"><span class="gst-accent">stress-free &amp; unforgettable.</span></span></h2>
-            <p class="mt-5 text-[1rem] font-medium leading-relaxed text-ink">Everything is taken care of, from expert local guides and comfortable transport to carefully selected accommodations and seamless daily planning. Simply relax and enjoy the journey.</p>
-            <p class="mt-4 text-[0.9rem] leading-relaxed text-ink-soft">Experience Scotland’s iconic landscapes, historic castles, and hidden gems without the hassle of organizing every detail yourself.</p>
+            <h2 id="conf-title" class="mt-4 text-[2.1rem] font-bold leading-[1.15] tracking-[-0.015em] lg:text-[3.0625rem]">Discover Scotland —<span class="block"><span class="gst-accent plain">stress-free &amp; unforgettable.</span></span></h2>
+            <p class="mt-5 text-lg font-medium leading-[1.55] lg:text-[1.1875rem] text-ink">Everything is taken care of, from expert local guides and comfortable transport to carefully selected accommodations and seamless daily planning. Simply relax and enjoy the journey.</p>
+            <p class="mt-6 text-base font-light leading-[1.55] text-ink lg:text-[1.0625rem]">Experience Scotland’s iconic landscapes, historic castles, and hidden gems without the hassle of organizing every detail yourself.</p>
             <button type="button" class="btn-pill mt-8" @click="$store.modal.show()">Start Planning Your Scottish Adventure</button>
         </div>
-        <div data-carousel="md" class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+        <div data-carousel="md" class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
             @foreach([['shield', 'Expertly Planned', 'Carefully planned routes with experienced local guides throughout', 'blue'],
                       ['car', 'No Driving. No Worries.', 'Relax and enjoy Scotland while we handle the roads.', 'red'],
                       ['clock', 'Guided, Yet Unrushed', 'The perfect balance of guided experiences and free time.', 'red'],
-                      ['bus', 'Seamless Travel', 'Quality accommodations and seamless travel throughout.', 'blue']] as [$ic, $t, $s, $c])
-                <div class="w-[72%] shrink-0 snap-center border border-gray-200 bg-white p-5 shadow-sm md:w-auto">
-                    <span class="ml-auto grid size-10 place-items-center rounded-full {{ $c === 'red' ? 'bg-brand-red/10 text-brand-red' : 'bg-brand-sky text-brand-blue' }}"><x-icon :name="$ic" class="size-5"/></span>
-                    <h3 class="mt-3 text-[0.95rem] font-bold">{{ $t }}</h3>
-                    <p class="mt-3 text-[0.8rem] leading-relaxed text-ink-soft">{{ $s }}</p>
+                      ['bed', 'Seamless Travel', 'Quality accommodations and seamless travel throughout.', 'blue']] as [$ic, $t, $s, $c])
+                <div class="w-[72%] shrink-0 snap-center rounded border border-gray-100 bg-white p-[1.55rem] shadow-[0_0_10px_rgb(0_48_73/0.08)] md:w-auto lg:min-h-56">
+                    <span class="ml-auto grid size-[3.375rem] place-items-center rounded-full {{ $c === 'red' ? 'bg-brand-red/10 text-brand-red' : 'bg-brand-sky text-brand-blue' }}"><x-icon :name="$ic" class="size-7"/></span>
+                    <h3 class="mt-5 text-lg font-bold tracking-[-0.015em]">{{ $t }}</h3>
+                    <p class="mt-4 text-[0.9375rem] leading-[1.65] text-[#5a7388]">{{ $s }}</p>
                 </div>
             @endforeach
         </div>
