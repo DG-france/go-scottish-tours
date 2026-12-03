@@ -3,7 +3,7 @@
 @php $reviews = require base_path('database/seeders/data/source/google-reviews.php'); $light = $light ?? false; @endphp
 <section class="{{ $light ? 'bg-white text-ink' : 'bg-[radial-gradient(at_12%_8%,rgb(4_108_172/0.35),transparent_55%),linear-gradient(#0b2438,#061a29)] text-white' }} py-16 lg:py-24" aria-labelledby="gr-{{ $n }}">
     <div class="container-x">
-        <div class="flex flex-wrap items-end justify-between gap-8">
+        <div class="flex flex-wrap items-end justify-between gap-8 max-lg:justify-center">
             @include('partials.gst.heading', ['id' => "gr-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'center' => false, 'dark' => ! $light, 'level' => $level ?? 'h2'])
             @if(($site['google_rating_enabled'] ?? '0') === '1' && ($site['google_rating'] ?? ''))
                 <p class="flex items-center gap-3 rounded-lg border px-5 py-3 {{ $light ? 'border-gray-200 bg-brand-sky-light' : 'border-white/15 bg-white/5' }}"><span class="font-serif text-4xl {{ $light ? 'text-ink' : 'text-white/80' }}">{{ $site['google_rating'] }}</span><span class="text-[0.7rem] leading-tight"><span class="block text-brand-gold">★★★★★</span><span class="block font-bold">Excellent Rated</span>@if($site['google_reviews_count'] ?? '')<span class="block {{ $light ? 'text-ink-soft' : 'text-white/60' }}">{{ $site['google_reviews_count'] }}+ verified reviews</span>@endif</span></p>
