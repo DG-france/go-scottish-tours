@@ -36,4 +36,15 @@ class LandingSectionsTest extends TestCase
             \App\Support\DeadLinks::strip('<p><a href="/irish-gold/">Irish Gold</a> and <a href="/faqs">FAQs</a></p>'),
         );
     }
+
+    public function test_survey_image_icons_are_shown_as_images_not_as_text(): void
+    {
+        $step = \App\Models\QuizStep::create(['key' => 'destination', 'question' => 'Where?', 'type' => 'tiles', 'sort' => 1, 'is_active' => true]);
+        $step->options()->create(['label' => 'Scotland', 'icon' => '/images/site/flag-scotland.png', 'sort' => 1, 'is_active' => true]);
+
+        $view = $this->blade('<x-hero-quiz/>');
+
+        $view->assertSee('<img src="/images/site/flag-scotland.png"', false);
+        $view->assertDontSee('>/images/site/flag-scotland.png<', false);
+    }
 }
