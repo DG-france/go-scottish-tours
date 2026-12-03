@@ -18,9 +18,9 @@ class DestinationsAndTravelStylesTest extends TestCase
         $this->seedContent();
         $d = Destination::where('slug', 'isle-of-skye')->first();
 
-        $this->get('/destinations')->assertOk()->assertSee('Destinations worth slowing down for')->assertSee('All our')
+        $this->get('/destinations')->assertOk()->assertSeeInOrder(['Destinations worth', 'slowing down for'])->assertSee('All our')
             ->assertSee('Jagged peaks, sea lochs &amp; fairy pools', false)->assertSee('Explore Isle of Skye')->assertSee(route('destinations.show', 'isle-of-skye'));
-        $this->get('/destinations/isle-of-skye')->assertOk()->assertSee('Explore Isle of Skye')->assertSee('Trips that visit')->assertSee('Dunvegan Castle')
+        $this->get('/destinations/isle-of-skye')->assertOk()->assertSeeInOrder(['id="hero-title"', 'Explore', 'Isle of Skye'], false)->assertSee('Trips that visit')->assertSee('Dunvegan Castle')
             ->assertSee('More destinations to')->assertSee('Ready for')->assertSee(route('packages.index', ['destination' => 'isle-of-skye']), false)
             ->assertSee($d->packages()->published()->first()->title);
     }
@@ -49,8 +49,8 @@ class DestinationsAndTravelStylesTest extends TestCase
         $in = $style->packages()->published()->first();
         $out = Package::published()->whereDoesntHave('travelStyles', fn ($q) => $q->whereKey($style->id))->first();
 
-        $this->get('/travel-styles')->assertOk()->assertSee('Travel styles for Scotland')->assertSee('Not sure which')->assertSee('Whisky &amp; Food', false)->assertSee('Adventure');
-        $this->get('/travel-styles/whisky-food')->assertOk()->assertSee('Whisky &amp; Food Tours of Scotland', false)->assertSee('Other ways to see')->assertSee('Ready for a')
+        $this->get('/travel-styles')->assertOk()->assertSeeInOrder(['Travel styles', 'for Scotland'])->assertSee('Not sure which')->assertSee('Whisky &amp; Food', false)->assertSee('Adventure');
+        $this->get('/travel-styles/whisky-food')->assertOk()->assertSeeInOrder(['Whisky &amp; Food', 'Tours of Scotland'], false)->assertSee('Other ways to see')->assertSee('Ready for a')
             ->assertSee($in->title)->assertDontSee('&amp;amp;', false)
             // (the header's Tours menu lists every package, so check the page's own list rather than the HTML)
             ->assertViewHas('packages', fn ($list) => $list->contains('id', $in->id) && ! $list->contains('id', $out->id));

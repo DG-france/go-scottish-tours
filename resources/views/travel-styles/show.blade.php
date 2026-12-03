@@ -5,8 +5,7 @@
 @section('content')
 @include('partials.collection-hero', [
     'heroImage' => $style->image, 'eyebrow' => $style->tagline ?: $style->name.' travel',
-    'title' => $style->name.' Tours of Scotland', 'lead' => $style->summary,
-    'crumbs' => [['Home', route('home')], ['Travel styles', route('travel-styles.index')], [$style->name, null]],
+    'title' => $style->name, 'accent' => 'Tours of Scotland', 'lead' => $style->summary,
 ])
 @php $points = $style->points(); @endphp
 

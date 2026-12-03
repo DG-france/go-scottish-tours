@@ -4,9 +4,8 @@
 @section('content')
 @include('partials.collection-hero', [
     'heroImage' => $styles->first()?->image, 'eyebrow' => 'Travel your way',
-    'title' => 'Travel styles for Scotland',
+    'title' => 'Travel styles', 'accent' => 'for Scotland',
     'lead' => 'Slow or active, scenic or full of culture, with a dram of single malt or a private driver. Pick a style to see the trips that fit it.',
-    'crumbs' => [['Home', route('home')], ['Travel styles', null]],
 ])
 
 <section class="bg-white py-16 sm:py-24" aria-labelledby="styles-title">

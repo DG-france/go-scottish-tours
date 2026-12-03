@@ -4,9 +4,8 @@
 @section('content')
 @include('partials.collection-hero', [
     'heroImage' => $destinations->first()?->image, 'eyebrow' => 'Discover Scotland',
-    'title' => 'Destinations worth slowing down for',
+    'title' => 'Destinations worth', 'accent' => 'slowing down for',
     'lead' => $destinations->count().' places to build a Scotland trip around. Pick one and we will show you the tours that go there.',
-    'crumbs' => [['Home', route('home')], ['Destinations', null]],
 ])
 
 <section class="bg-brand-mist py-16 sm:py-24" aria-labelledby="dest-title">

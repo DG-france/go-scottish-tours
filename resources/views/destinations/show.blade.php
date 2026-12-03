@@ -5,8 +5,7 @@
 @section('content')
 @include('partials.collection-hero', [
     'heroImage' => $destination->image, 'eyebrow' => $destination->tagline ?: 'Discover '.$destination->name,
-    'title' => 'Explore '.$destination->name, 'lead' => $destination->summary,
-    'crumbs' => [['Home', route('home')], ['Destinations', route('destinations.index')], [$destination->name, null]],
+    'title' => 'Explore', 'accent' => $destination->name, 'lead' => $destination->summary,
 ])
 @php $places = $destination->placeList(); @endphp
 
