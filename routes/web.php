@@ -49,6 +49,11 @@ foreach (['about-us' => 'about', 'contact-us' => 'contact', 'frequently-asked-qu
 foreach (App\Console\Commands\SourceImport::TOUR_LANDINGS as $from => $type) {
     Route::get("/$from", fn () => redirect()->route('tours.show', $type, 301));
 }
+// older addresses still linked from copied text
+foreach (['scottish-selfdrive', 'self-drive', 'self-drive-old'] as $from) {
+    Route::get("/$from", fn () => redirect()->route('tours.show', 'self-drive', 301));
+}
+Route::get('/meet-the-team', fn () => redirect()->route('team', status: 301));
 Route::get('/package/{slug}', fn (string $slug) => redirect()->route('packages.show', $slug, 301))->where('slug', '[A-Za-z0-9-]+');
 Route::get('/{y}/{m}/{d}/{slug}', fn ($y, $m, $d, string $slug) => redirect()->route('blog.show', $slug, 301))
     ->where(['y' => '\d{4}', 'm' => '\d{2}', 'd' => '\d{2}', 'slug' => '[A-Za-z0-9-]+']);
