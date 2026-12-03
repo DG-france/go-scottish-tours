@@ -29,6 +29,7 @@ class GhlFields
     public const TIME_OF_YEAR = 'Time of Year';
     public const GROUP_SIZE = 'Group Size';
     public const NIGHTS = 'Nights';
+    public const TOUR_TYPE = 'Tour Type'; // Self Drive | Chauffeur Driven | Coach Tours
 
     /** tracking key => label stem. Each exists twice: "<stem> First" and "<stem> Last". */
     public const TRACKING = [
@@ -65,6 +66,7 @@ class GhlFields
             self::PACKAGE => self::TEXT, self::FORM_NAME => self::TEXT, self::QUIZ_FULL => self::LARGE,
             self::CONSENT_GIVEN => self::TEXT, self::CONSENT_AT => self::TEXT, self::CONSENT_VERSION => self::TEXT,
             self::TIME_OF_YEAR => self::TEXT, self::GROUP_SIZE => self::TEXT, self::NIGHTS => self::TEXT,
+            self::TOUR_TYPE => self::TEXT,
         ];
         foreach (self::CLASSIC as $name) {
             $fields[$name] = self::TEXT;

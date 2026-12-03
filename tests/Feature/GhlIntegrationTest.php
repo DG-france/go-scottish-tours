@@ -39,6 +39,24 @@ class GhlIntegrationTest extends TestCase
         ]);
     }
 
+    public function test_leads_are_categorised_by_tour_type(): void
+    {
+        $builder = new GhlPayloadBuilder();
+        $cases = [
+            'Self Drive' => ['quiz_answers' => ['travel_style' => 'Driving yourself']],
+            'Chauffeur Driven' => ['quiz_answers' => [], 'special_request' => 'Interested in: Chauffeur Driven.', 'page_url' => 'https://x.test/'],
+            'Coach Tours' => ['quiz_answers' => [], 'page_url' => 'https://x.test/scotland-coach-tours?gclid=1'],
+        ];
+        foreach ($cases as $type => $data) {
+            $e = $this->enquiry('hero_quiz', $data);
+            $this->assertSame($type, $builder->fieldValues($e)[GhlFields::TOUR_TYPE] ?? null, $type);
+            $this->assertContains("tour type: {$type}", $builder->tags($e));
+        }
+
+        $unclear = $this->enquiry('hero_quiz', ['quiz_answers' => ['travel_style' => "Don't know"], 'page_url' => 'https://x.test/']);
+        $this->assertArrayNotHasKey(GhlFields::TOUR_TYPE, $builder->fieldValues($unclear));
+    }
+
     public function test_plain_utm_and_form_source_fields_use_the_latest_touch_then_the_first(): void
     {
         $e = $this->enquiry('hero_quiz', [
