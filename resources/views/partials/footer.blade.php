@@ -38,7 +38,6 @@
                 <li><a class="hover:text-brand-red" href="{{ route('privacy') }}">Privacy Policy</a></li>
                 <li><a class="hover:text-brand-red" href="{{ route('terms') }}">Terms and Conditions</a></li>
                 <li><a class="hover:text-brand-red" href="{{ route('team') }}">Travel Agents</a></li>
-                <li><a class="hover:text-brand-red" href="{{ route('credits') }}">Photo Credits</a></li>
             </ul>
         </nav>
         <div class="col-span-2 border-t border-current/10 pt-6 text-center sm:col-span-1 sm:border-0 sm:pt-0 sm:text-left">
