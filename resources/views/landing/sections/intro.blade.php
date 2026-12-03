@@ -2,7 +2,7 @@
 <section class="saltire bg-white py-16 lg:py-24" aria-labelledby="intro-{{ $n }}">
     <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div class="relative">
-            @if(! empty($s['image']))<x-picture :path="$s['image']" sizes="(min-width: 1024px) 40rem, 100vw" class="aspect-[4/5] max-h-[38rem] w-full rounded-2xl object-cover shadow-xl sm:aspect-[5/4] lg:aspect-[4/5]"/>@endif
+            @if(! empty($s['image']))<x-picture :path="$s['image']" sizes="(min-width: 1024px) 40rem, 100vw" class="aspect-[4/3] max-h-[38rem] w-full rounded-2xl object-cover shadow-xl sm:aspect-[5/4] lg:aspect-[4/5]"/>@endif
             @if(! empty($s['image2']))<x-picture :path="$s['image2']" sizes="16rem" class="absolute -bottom-8 -right-4 hidden w-60 rounded-xl border-4 border-white object-cover shadow-xl sm:block"/>@endif
         </div>
         <div>
