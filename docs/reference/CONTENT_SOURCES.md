@@ -12,7 +12,7 @@ The header and footer stay the new goscottishtours.com home-page design on every
 - Source URLs redirect (301) here: `/about-us`, `/contact-us`, `/frequently-asked-questions`, `/testimonial`, `/guest-reviews-ratings`, `/travel-agents`, `/blogs`, `/selfdrive`, `/chauffeur-driven`, `/coach-tours`, `/package/{slug}`, `/YYYY/MM/DD/{post}`.
 - `php artisan source:import` loads all of it (and downloads the photos once into `storage/app/source-cache`). Not copied: the Elementor pop-ups (quote forms are our own), test/old/thank-you pages, the "N people booked this month" counters, the per-package "5.0 · N customer reviews" lines, the Google Maps iframe (a link instead).
 
-## Packages (46)
+## Packages (47)
 | Package | Source | Tour type | Days | Price (was / from) |
 |---|---|---|---|---|
 | Icons of England | https://goscottishtours.com/package/icons-of-england/ | coach-tours, england, wales | 6 | none on source |
@@ -33,6 +33,7 @@ The header and footer stay the new goscottishtours.com home-page design on every
 | Scottish & Irish Treasures | https://goscottishtours.com/package/scottish-irish-treasures/ | coach-tours, scotland-and-ireland-tours | 15 | none on source |
 | Scotland & Ireland Explorer | https://goscottishtours.com/package/scotland-ireland-explorer/ | coach-tours, scotland-and-ireland-tours | 7 | none on source |
 | Legends of Scotland & Ireland | https://goscottishtours.com/package/legends-of-scotland-ireland/ | coach-tours, scotland-and-ireland-tours | 13 | none on source |
+| The Emerald & Highland Experience (added 2026-12-04) | https://goscottishtours.com/package/the-emerald-highland-experience/ | coach-tours, scotland-and-ireland-tours | 13 | none on source |
 | Wales Uncovered (5 Days) | https://goscottishtours.com/package/wales-uncovered/ | self-drive, wales | 5 | none on source |
 | Chauffeured Tour through the Heart of Wales (5 Days) | https://goscottishtours.com/package/chauffeured-tour-through-the-heart-of-wales/ | chauffeur-driven, wales-chauffeur-driven, wales | 5 | none on source |
 | Wonders of Wales: A Chauffeured Journey (10 Days) | https://goscottishtours.com/package/wonders-of-wales-a-chauffeured-journey/ | chauffeur-driven, wales, wales-chauffeur-driven | 10 | none on source |

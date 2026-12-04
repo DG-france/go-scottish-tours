@@ -25,6 +25,15 @@
             ['Terms and Conditions', route('terms'), 'gst-mega-terms', 'Read our Terms and Conditions to understand the guidelines, policies, and important information for booking and travelling with us.'],
         ]],
     ];
+    // Coach Tours menu: link list beside the cards, as on goscottishtours.com (labels as written there; slug => label).
+    $coachBox = ['Explore More of Scotland with Our Exclusive Tours!', [
+        'the-emerald-highland-experience' => 'The Emerald & Highland Experience',
+        'signature-scotland-at-leisure-self-drive' => 'Signature Scotland at Leisure (14 Days)',
+        'chauffeured-charm-oxford-cotswolds-and-bath' => 'Chauffeured Charm: Oxford, Cotswolds and Bath',
+        'wonders-of-wales-a-chauffeured-journey' => 'Wonders of Wales: A Chauffeured Journey',
+        'legends-of-scotland-ireland' => 'Legends of Scotland & Ireland Package',
+        'scottish-dreamscape' => 'Scottish Dreamscape Package',
+    ]];
     $logo = \App\Models\Media::forPath($site['logo'] ?? null);
     // Phones/tablets: the header is always dark (see-through over a dark hero, navy after scrolling or on light pages), so the white logo
     // (Saltire shield kept, wordmark white). An uploaded logo (Site settings) is shown as uploaded.
@@ -90,6 +99,16 @@
                                         <span class="mt-1 block text-[0.8rem] leading-snug text-ink-soft">{{ $text }}</span>
                                     </a>
                                 @endforeach
+                                @if($key === 'coach')
+                                    <div class="-my-6 -mr-6 min-w-0 bg-brand-sky p-6">
+                                        <p class="text-2xl font-bold leading-tight text-brand-blue">{{ $coachBox[0] }}</p>
+                                        <ul class="mt-4 space-y-3 text-[0.95rem]">
+                                            @foreach($coachBox[1] as $slug => $t)
+                                                <li><a href="{{ route('packages.show', $slug) }}" class="flex items-start gap-2.5 text-ink hover:text-brand-red" @click="menu = null"><x-icon name="castle" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $t }}</a></li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -140,6 +159,16 @@
                                     </a>
                                 @endforeach
                             </div>
+                            @if($key === 'coach')
+                                <div class="mt-3 rounded-lg bg-brand-sky-light p-4">
+                                    <p class="text-[0.95rem] font-bold leading-snug text-brand-blue">{{ $coachBox[0] }}</p>
+                                    <ul class="mt-2 text-[0.9rem]">
+                                        @foreach($coachBox[1] as $slug => $t)
+                                            <li><a href="{{ route('packages.show', $slug) }}" class="flex items-start gap-2.5 py-1.5" @click="mobile = false"><x-icon name="castle" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $t }}</a></li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                             <a href="{{ $href }}" class="mt-3 inline-flex items-center gap-1.5 text-[0.8rem] font-bold uppercase tracking-wider text-brand-blue" @click="mobile = false">View all {{ $label }} <x-icon name="arrow-right" class="size-3.5"/></a>
                         </div>
                     </div>
