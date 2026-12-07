@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
-# Deploy to the live Hostinger site. Usage: GST_SSH_PASSWORD='...' bash scripts/deploy.sh
-# Server details come from .deploy.env (git-ignored). The password is never stored.
+# Deploy to the live Hostinger site. Usage: bash scripts/deploy.sh "message"
+# Logs in with the SSH key ~/.ssh/hostinger_ed25519 (or GST_SSH_KEY); GST_SSH_PASSWORD='...' still works as a fallback.
+# Server details come from .deploy.env (git-ignored). Neither the key nor a password is ever stored in the repo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source .deploy.env   # GST_SSH_HOST, GST_SSH_PORT, GST_SSH_USER, GST_REMOTE_APP, GST_URL
-: "${GST_SSH_PASSWORD:?Set GST_SSH_PASSWORD}"
 
-ASK="$(mktemp)"; trap 'rm -f "$ASK"' EXIT
-printf '#!/bin/sh\necho "$GST_SSH_PASSWORD"\n' > "$ASK"; chmod +x "$ASK"
-export SSH_ASKPASS="$ASK" SSH_ASKPASS_REQUIRE=force DISPLAY=x GST_SSH_PASSWORD
-SSH=(ssh -p "$GST_SSH_PORT" -o PubkeyAuthentication=no "$GST_SSH_USER@$GST_SSH_HOST")
+KEY="${GST_SSH_KEY:-$HOME/.ssh/hostinger_ed25519}"; ASK=""; trap '[ -n "$ASK" ] && rm -f "$ASK" || true' EXIT
+if [ -n "${GST_SSH_PASSWORD:-}" ]; then
+  ASK="$(mktemp)"; printf '#!/bin/sh\necho "$GST_SSH_PASSWORD"\n' > "$ASK"; chmod +x "$ASK"
+  export SSH_ASKPASS="$ASK" SSH_ASKPASS_REQUIRE=force DISPLAY=x GST_SSH_PASSWORD
+  SSH=(ssh -p "$GST_SSH_PORT" -o PubkeyAuthentication=no "$GST_SSH_USER@$GST_SSH_HOST")
+elif [ -f "$KEY" ]; then
+  SSH=(ssh -p "$GST_SSH_PORT" -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes "$GST_SSH_USER@$GST_SSH_HOST")
+else
+  echo "No SSH key at $KEY and no GST_SSH_PASSWORD set" >&2; exit 1
+fi
 PHP=/opt/alt/php84/usr/bin/php
 
 echo "== build assets"; npm run build >/dev/null
