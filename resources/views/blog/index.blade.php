@@ -34,7 +34,7 @@
                         <h2 @class(['text-xl font-bold', 'text-brand-blue' => $loop->even])>{{ $c['title'] }}</h2>
                         <a href="{{ $c['url'] }}" class="mt-6 block aspect-[737/527] overflow-hidden" tabindex="-1" aria-hidden="true"><img src="{{ $c['image'] }}" alt="" loading="lazy" width="900" height="630" class="h-full w-full object-contain transition duration-700 group-hover:scale-105"></a>
                         <p class="mt-8 flex-1 text-lg text-ink-soft">{{ $c['text'] }}</p>
-                        <a href="{{ $c['url'] }}" class="mt-8 self-start rounded-full bg-brand-orange px-8 py-2.5 text-sm font-extrabold uppercase text-brand-navy">Read more <span class="sr-only">: {{ $c['title'] }}</span></a>
+                        <a href="{{ $c['url'] }}" class="mt-8 self-start rounded-full bg-brand-orange px-8 py-2.5 text-sm font-extrabold uppercase text-white">Read more <span class="sr-only">: {{ $c['title'] }}</span></a>
                     </article>
                 @endforeach
             </div>
