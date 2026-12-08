@@ -4,7 +4,7 @@
      at the paragraphs that open with a bold "Tour name (N Nights)", and the last photo goes to the right of the closing text. --}}
 @extends('layouts.inner', ['sidebar' => false, 'testimonialsOn' => false, 'heroEyebrow' => '', 'heroText' => '',
     'heroTitle' => $hero[0] ?? 'Find the best value vacation', 'heroAccent' => $hero[1] ?? null, 'heroAfter' => 'Search 100s of deals now',
-    'contactParagraphs' => $page->data['contact'] ?? null])
+    'contactParagraphs' => $page->data['contact'] ?? null, 'contactBg' => 'bg-brand-sky-light'])
 
 @php
     $photo = '';
