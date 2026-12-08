@@ -18,7 +18,7 @@ return [
             ['image' => 'src:2023/11/360_F_127944046_0J6one1uvlhwDuyJvcLy7lYBqRH21SZs.jpg', 'title' => 'Scotland and Ireland Coach Tours', 'url' => '/scotland-and-ireland-tours',
                 'text' => 'Journey through Scotland and Ireland on a guided coach tour, taking in dramatic landscapes, vibrant cities and rich cultural traditions, with the driving and planning taken care of.'],
         ]],
-        ['type' => 'google_reviews', 'eyebrow' => 'Coach Tour Reviews', 'title' => 'Real Travelers. Real Stories.', 'accent' => 'Real Results.'],
+        ['type' => 'google_reviews', 'carousel' => true, 'eyebrow' => 'Coach Tour Reviews', 'title' => 'Real Travelers. Real Stories.', 'accent' => 'Real Results.'],
         ['type' => 'contact_today'],
     ],
 ];
