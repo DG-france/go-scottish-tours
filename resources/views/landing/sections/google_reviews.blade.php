@@ -12,16 +12,16 @@
         </div>
         {{-- phones (every width with $carousel): a carousel, except on the light (Testimonials page) version, which stays a stacked list --}}
         <div @if(! $light) data-carousel="{{ $carousel ? 'all' : 'sm' }}" data-carousel-light @endif @if($carousel) data-drag-scroll @endif @class(['mt-12 gap-5', 'sm:columns-2 lg:columns-3' => ! $carousel, 'columns-1' => $light,
-            'flex snap-x snap-mandatory items-stretch overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' => $carousel,
+            'flex snap-x snap-mandatory items-start overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' => $carousel,
             '-mx-4 flex snap-x snap-mandatory items-start overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:block sm:overflow-visible sm:px-0 sm:pb-0' => ! $light && ! $carousel])>
             @foreach($reviews as [$name, $text])
-                <figure class="break-inside-avoid rounded-lg bg-white p-5 text-ink {{ $light ? 'mb-5 shadow-[0_6px_18px_-10px_rgb(0_0_0/0.25)] ring-1 ring-gray-200' : ($carousel ? 'w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]' : 'mb-5 w-[85%] shrink-0 snap-center max-sm:min-h-[17.5rem] sm:w-auto') }}">
+                <figure class="break-inside-avoid rounded-lg bg-white p-5 text-ink {{ $light ? 'mb-5 shadow-[0_6px_18px_-10px_rgb(0_0_0/0.25)] ring-1 ring-gray-200' : ($carousel ? 'w-[85%] shrink-0 snap-start min-h-[17.5rem] sm:min-h-[15rem] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]' : 'mb-5 w-[85%] shrink-0 snap-center max-sm:min-h-[17.5rem] sm:w-auto') }}">
                     <figcaption class="flex items-center justify-between gap-3"><span class="font-bold">{{ $name }}</span><span class="text-[0.65rem] text-ink-soft">Posted on Google</span></figcaption>
                     <p class="mt-1 text-brand-gold" aria-label="5 stars">★★★★★</p>
                     @if($light)
                         <blockquote class="mt-2 text-[0.85rem] leading-relaxed text-ink-soft">{{ $text }}</blockquote>
                     @else
-                        <x-review-text :text="$text" class="mt-2 text-[0.85rem] leading-relaxed text-ink-soft"/>
+                        <x-review-text :text="$text" :bp="$carousel ? 'all' : 'sm'" :limit="$carousel ? 160 : 140" class="mt-2 text-[0.85rem] leading-relaxed text-ink-soft"/>
                     @endif
                 </figure>
             @endforeach

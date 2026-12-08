@@ -1,9 +1,9 @@
 {{-- Review quote. Below the carousel breakpoint ($bp = sm|md) long text is cut to $limit characters with a
-     "Read more" button; from that width up the full text always shows. --}}
+     "Read more" button; from that width up the full text always shows. $bp = all cuts it at every width. --}}
 @props(['text', 'bp' => 'sm', 'limit' => 140])
 @php
     $long = mb_strlen($text) > $limit;
-    [$small, $full] = $bp === 'md' ? ['md:hidden', 'max-md:hidden'] : ['sm:hidden', 'max-sm:hidden'];
+    [$small, $full] = match ($bp) { 'all' => ['', 'hidden'], 'md' => ['md:hidden', 'max-md:hidden'], default => ['sm:hidden', 'max-sm:hidden'] };
 @endphp
 <div x-data="{ open: false }" {{ $attributes }}>
     <blockquote>
