@@ -385,10 +385,11 @@ function initCounters() {
 document.addEventListener('DOMContentLoaded', initCounters);
 
 // Date fields: a click anywhere in the box opens the calendar, not only the small icon.
-// Delegated, so pop-up forms are covered. The compact forms switch to type="date" on focus, before this click.
-document.addEventListener('click', (e) => {
+// Delegated, so pop-up forms are covered. Listens to mouseup, not click: the compact forms switch from type="text"
+// to "date" on focus, and the browser then fires no click event for that first press.
+document.addEventListener('mouseup', (e) => {
     const el = e.target;
-    if (!(el instanceof HTMLInputElement) || el.type !== 'date' || el.disabled || el.readOnly) return;
+    if (e.button !== 0 || !(el instanceof HTMLInputElement) || el.type !== 'date' || el.disabled || el.readOnly) return;
     try { el.showPicker(); } catch { /* older browser: its own date control still works */ }
 });
 
