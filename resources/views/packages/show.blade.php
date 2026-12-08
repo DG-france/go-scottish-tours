@@ -1,5 +1,5 @@
 {{-- Package page, laid out like goscottishtours.com/package/*: survey hero, title + description, day-by-day accordion
-     with two photos per day, Highlights / Overnights / Package Includes tabs; sidebar with the price and quote form,
+     with two photos per day, Highlights / Overnights / Package Includes tabs; sidebar with the price and Get a Quote / Ask buttons (no form),
      "More reasons to choose us" and the quiz / past-customer prompts; related trips, testimonials, Contact Us Today. --}}
 @extends('layouts.inner', ['heroImage' => $package->images->first()?->path])
 
@@ -83,12 +83,13 @@
 @endsection
 
 @section('sidebar_top')
-    <div class="border-[5px] border-brand-orange bg-white p-5 shadow-card" id="package-quote">
+    {{-- price and buttons only: the quote form was removed from the sidebar (owner, 2026-12-08); the button opens it in the pop-up --}}
+    <div class="border-[5px] border-brand-orange bg-white p-5 shadow-card">
         <p class="text-2xl font-extrabold leading-tight text-brand-navy">@if($package->hasSale())<s class="block text-base font-semibold text-ink-soft decoration-brand-red">{{ $package->wasLabel() }}</s>@endif{{ $package->priceLabel() }}</p>
         @if($package->is_sample)<p class="text-xs text-ink-soft">Sample price: placeholder only</p>@endif
-        <h2 class="mt-2 text-xl font-bold">Get a quote for this trip</h2>
-        <div class="mt-4"><x-enquiry-form form-id="package-quote" form-name="package_quote" :package="$package" :extras="true"/></div>
-        <button type="button" class="btn btn-outline mt-4 w-full"
+        <button type="button" class="btn btn-primary mt-4 w-full" data-title="Get a quote for this trip" data-subtitle="{{ $package->title }}"
+            @click="$store.modal.show({form:'package_quote', packageId: {{ $package->id }}, ...$el.dataset})">Get a Quote</button>
+        <button type="button" class="btn btn-outline mt-3 w-full"
             @click="$store.modal.show({form:'package_question', packageId: {{ $package->id }}, title:'Ask us a question', subtitle: @js($package->title)})">Ask Us a Question</button>
     </div>
 @endsection
