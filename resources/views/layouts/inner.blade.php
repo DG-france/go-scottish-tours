@@ -10,7 +10,7 @@
         'image' => $heroImage ?? null, 'eyebrow' => $heroEyebrow ?? 'Authentic Scotland Experiences',
         'title' => $heroTitle ?? 'Find the best value vacation', 'accent' => $heroAccent ?? 'Trip To Scotland',
         'text' => $heroText ?? 'Discover the Highlands and Islands via <strong>self-drive</strong>, <strong>chauffeur-driven</strong>, or guided <strong>coach tours</strong>, complete with expert local insights and boutique accommodations.',
-        'h1' => false,
+        'titleAfter' => $heroAfter ?? null, 'h1' => false,
     ])
     @if(View::hasSection('main') || ($sidebar ?? true))
     <div class="container-x py-14 lg:py-20 {{ ($sidebar ?? true) ? 'grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16' : '' }}">
