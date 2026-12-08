@@ -107,7 +107,9 @@ class PageController extends Controller
             $content = substr($content, strlen($m[0]));
         }
 
-        return view(($page->data['layout'] ?? null) === 'country' ? 'pages.country' : 'pages.content', [
+        $view = ['country' => 'pages.country', 'chauffeur' => 'pages.chauffeur-country'][$page->data['layout'] ?? ''] ?? 'pages.content';
+
+        return view($view, [
             'page' => $page, 'content' => $content, 'h1' => $h1, 'hero' => $page->data['hero'] ?? [], 'packages' => $packages,
             'seo' => Seo::make($page->seo_title ?: $page->title, $page->meta_description, ['image' => $page->og_image, 'noindex' => $page->noindex, 'breadcrumbs' => $crumbs]),
         ]);

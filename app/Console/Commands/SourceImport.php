@@ -313,7 +313,7 @@ class SourceImport extends Command
             $hero = $p['hero'] ?: ['Find the best value vacation', 'Trip To Scotland'];
             Page::updateOrCreate(['key' => $key], [
                 'slug' => $p['slug'], 'template' => 'content', 'title' => $p['title'], 'content' => $body,
-                'data' => ['hero' => $hero, 'packages' => $p['packages'], 'source' => $p['url']] + array_intersect_key($p, ['layout' => 1, 'contact' => 1]),
+                'data' => ['hero' => $hero, 'packages' => $p['packages'], 'source' => $p['url']] + array_intersect_key($p, ['layout' => 1, 'contact' => 1, 'h1' => 1]),
                 'seo_title' => $p['title'].' | Go Scottish Tours',
                 'meta_description' => Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags(str_replace('</', ' </', (string) $body)))), 155),
                 'noindex' => false,
