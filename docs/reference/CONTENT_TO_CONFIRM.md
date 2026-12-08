@@ -69,3 +69,5 @@ Terms and Conditions and Privacy Policy contain `[CONFIRM: ...]` blocks (pricing
 - New GHL sub-account/location, new Google Sheet + Apps Script, new reCAPTCHA keys for the new domain, new GTM container and Google Ads conversion, new notification email.
 - Cookie banner/consent management for non-US visitors: not built.
 - Hostinger plan features (SSH, document root, cron) confirmed against the real plan; `.deploy.env` for this site.
+
+- [CONFIRM: Classic Scotland Loop day-by-day text, overnights and inclusions. Copied as published on goscottishtours.com at the owner's request (2026-12-08), but they describe the Emerald & Highland Experience (Ireland) under Scottish day titles. Correct them in Admin > Packages.]

@@ -8969,5 +8969,574 @@
   "price_from": null,
   "price_was": null,
   "cover": "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-2-6b11833906513.webp"
+ },
+ {
+  "source_id": 168347,
+  "slug": "classic-scotland-loop",
+  "url": "https://goscottishtours.com/package/classic-scotland-loop/",
+  "title": "Classic Scotland Loop",
+  "days_in_title": null,
+  "tour_type": [
+   "coach-tours",
+   "scotland-and-ireland-tours",
+   "scotland-tours"
+  ],
+  "description": "Experience Scotland's greatest hits on a relaxed, small-group journey from Glasgow to Edinburgh. Explore the Highlands, Isle of Skye, iconic lochs, and historic castles with a professional local driver-guide.",
+  "rating_claim": {
+   "rating": "5.0",
+   "reviews": 62
+  },
+  "itinerary": [
+   {
+    "n": 1,
+    "title": "Glasgow",
+    "body": "Arrive in Dublin, Ireland's vibrant capital, where your Celtic adventure begins.\nMeet your tour director and fellow travellers before enjoying a panoramic introduction to the city, discovering some of Dublin's best-known landmarks, elegant Georgian streets and historic neighbourhoods.\nThis evening, enjoy a welcome dinner followed by the Celtic Steps traditional Irish music and dance show, a memorable introduction to Ireland's rich cultural heritage.\nOvernight: Dublin",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-glasgow-6b12b7092a651.webp"
+    ]
+   },
+   {
+    "n": 2,
+    "title": "Fort William",
+    "body": "After breakfast, explore two of Dublin's most celebrated attractions.\nBegin at EPIC The Irish Emigration Museum, an interactive museum exploring the remarkable stories of Irish emigrants and their influence around the world. Continue to the world-famous Guinness Storehouse to learn about Ireland's iconic stout.\nThe afternoon is yours to explore Dublin independently. Browse Grafton Street, discover traditional pubs, visit museums or simply soak up the city's atmosphere.\nOvernight: Dublin",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-loch-lomond-6b12b708dc0c6.webp"
+    ]
+   },
+   {
+    "n": 3,
+    "title": "Isle of Skye",
+    "body": "Leave Dublin behind and travel south through the Irish countryside towards County Tipperary.\nStop at the magnificent Rock of Cashel for a guided visit to this remarkable collection of medieval buildings, dramatically positioned above the surrounding landscape.\nContinue to County Kerry and the charming town of Killarney, renowned for its lakes, mountains and traditional Irish hospitality. Enjoy the evening at leisure in Killarney's restaurants and lively pubs.\nOvernight: Killarney",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-eilean-donan-castle-6b12b70982711.webp"
+    ]
+   },
+   {
+    "n": 4,
+    "title": "Inverness",
+    "body": "Today, experience one of Ireland's most celebrated scenic drives: the spectacular Ring of Kerry.\nTravel through picturesque villages, dramatic mountain scenery and breathtaking stretches of Atlantic coastline on the Iveragh Peninsula, with opportunities for scenic stops, photographs and exploring traditional Kerry villages. Your tour director will bring the region's history, folklore and culture to life along the way.\nBack in Killarney, enjoy the Killarney Jaunting Car experience, a traditional horse-drawn ride, with the rest of the evening free to enjoy at your own pace.\nOvernight: Killarney",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-urquhart-castle-6b12b709b25fa.webp"
+    ]
+   },
+   {
+    "n": 5,
+    "title": "Inverness",
+    "body": "Travel north to County Clare to visit the world-famous Cliffs of Moher, rising dramatically above the Atlantic Ocean.\nContinue through the Burren, a unique limestone landscape celebrated for its unusual geology, ancient monuments and distinctive flora.\nTravel on to Galway, Ireland's cultural capital, for a guided walking tour of its colourful streets and medieval history. The evening is free to enjoy Galway's restaurants, traditional music and welcoming pubs.\nOvernight: Galway",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-culloden-battlefield-6b12b70a0e09b.webp"
+    ]
+   },
+   {
+    "n": 6,
+    "title": "Edinburgh",
+    "body": "This morning, travel through the wild landscapes of Connemara to Killary Harbour, Ireland's only fjord, and enjoy a scenic Killary Fjord Cruise.\nAfterwards, visit Kylemore Abbey, one of Ireland's most photographed landmarks, and explore the historic abbey and its beautifully restored Victorian Walled Garden.\nReturn to Galway via the magnificent Inagh Valley, with its rugged mountains, tranquil lakes and vast open landscapes, for another evening at leisure.\nOvernight: Galway",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-blair-castle-6b12b70a3e27b.webp"
+    ]
+   },
+   {
+    "n": 7,
+    "title": "Edinburgh",
+    "body": "Travel east to the historic town of Athlone on the River Shannon and visit Sean's Bar, widely regarded as Ireland's oldest pub, for an Irish coffee and stories of its remarkable history.\nContinue to the Boyne Valley for a guided visit to Brú na Bóinne, home to the prehistoric monument of Newgrange. Dating back more than 5,000 years, this UNESCO World Heritage Site predates both Stonehenge and the Egyptian pyramids.\nAfterwards, travel north to Dundalk, where your evening meal is included.\nOvernight: Dundalk",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-stirling-6b12b70a8621f.webp"
+    ]
+   },
+   {
+    "n": 8,
+    "title": "Edinburgh",
+    "body": "Bid farewell to Ireland and travel north to Belfast, where you will board the Stena Line ferry to Cairnryan, crossing the Irish Sea in approximately two hours and fifteen minutes.\nIn Scotland, continue through the scenic southwest countryside to Glasgow, Scotland's largest city. Settle into your hotel, with the evening free to enjoy the city's restaurants, historic architecture and lively atmosphere.\nOvernight: Glasgow",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-8-edinburgh-castle-6b12b70ab1525.webp"
+    ]
+   },
+   {
+    "n": 9,
+    "title": "Farewell",
+    "body": "Head into the breathtaking Scottish Highlands, stopping first at the picturesque village of Luss on the shores of Loch Lomond.\nContinue north across Rannoch Moor to the magnificent valley of Glencoe, famous for its towering mountains, extraordinary scenery and turbulent history.\nTravel on through Fort William and follow the Great Glen to Inverness, the Highland capital, for a two-night stay.\nOvernight: Inverness",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-9-edinburgh-6b12b70b16c65.webp"
+    ]
+   }
+  ],
+  "highlights": [
+   "Loch Lomond & Loch Ness cruises",
+   "Eilean Donan, Urquhart, Blair, Stirling & Edinburgh Castles",
+   "Isle of Skye, Fairy Pools, Culloden & Wallace Monument",
+   "The Real Mary King’s Close"
+  ],
+  "overnights": [
+   {
+    "place": "2 nights in Dublin",
+    "nights": null
+   },
+   {
+    "place": "2 nights in Killarney",
+    "nights": null
+   },
+   {
+    "place": "2 nights in Galway",
+    "nights": null
+   },
+   {
+    "place": "1 night in Dundalk",
+    "nights": null
+   },
+   {
+    "place": "1 night in Glasgow",
+    "nights": null
+   },
+   {
+    "place": "2 nights in Inverness",
+    "nights": null
+   },
+   {
+    "place": "2 nights in Edinburgh",
+    "nights": null
+   }
+  ],
+  "includes": [
+   "Breakfast each morning",
+   "Welcome dinner & Celtic Steps show (Day 1)",
+   "Irish coffee at Sean's Bar (Day 7)",
+   "Evening meal in Dundalk (Day 7)",
+   "Whisky tasting at Blair Athol Distillery (Day 11)",
+   "Farewell dinner in Edinburgh (Day 12)",
+   "Premium small-group coach touring",
+   "Maximum of 16 guests, for a more personal and relaxed experience",
+   "Tour director to guide your journey",
+   "Stena Line ferry from Belfast to Cairnryan",
+   "Panoramic Dublin city tour",
+   "Celtic Steps music & dance show",
+   "EPIC The Irish Emigration Museum",
+   "Guinness Storehouse",
+   "Guided visit to the Rock of Cashel",
+   "Ring of Kerry scenic drive",
+   "Killarney Jaunting Car experience",
+   "Cliffs of Moher & the Burren",
+   "Guided walking tour of Galway",
+   "Killary Fjord Cruise",
+   "Connemara & the Inagh Valley",
+   "Kylemore Abbey & Victorian Walled Garden",
+   "Sean's Bar, Athlone",
+   "Guided visit to Brú na Bóinne (Newgrange)",
+   "Luss, Loch Lomond & Glencoe",
+   "Loch Ness cruise",
+   "Urquhart Castle",
+   "Culloden Battlefield & Visitor Centre",
+   "Blair Athol Distillery tour & tasting",
+   "Edinburgh Castle",
+   "Guided walking tour of the Royal Mile"
+  ],
+  "prices": [],
+  "featured_media": null,
+  "images": [
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-glasgow-6b12b7092a651.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-loch-lomond-6b12b708dc0c6.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-eilean-donan-castle-6b12b70982711.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-urquhart-castle-6b12b709b25fa.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-culloden-battlefield-6b12b70a0e09b.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-blair-castle-6b12b70a3e27b.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-stirling-6b12b70a8621f.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-8-edinburgh-castle-6b12b70ab1525.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-9-edinburgh-6b12b70b16c65.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/gemini-generated-image-bf3jt9bf3jt9bf3j-6b12bc82961ab.webp"
+  ],
+  "day_images": [
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-glasgow-6b12b7092a651.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-loch-lomond-6b12b708dc0c6.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-eilean-donan-castle-6b12b70982711.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-urquhart-castle-6b12b709b25fa.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-culloden-battlefield-6b12b70a0e09b.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-blair-castle-6b12b70a3e27b.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-stirling-6b12b70a8621f.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-8-edinburgh-castle-6b12b70ab1525.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-9-edinburgh-6b12b70b16c65.webp"
+  ],
+  "modified": "2026-12-04T13:19:10",
+  "cover": "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-glasgow-6b12b7092a651.webp",
+  "price_from": null,
+  "price_was": null
+ },
+ {
+  "source_id": 168320,
+  "slug": "full-loop-ireland",
+  "url": "https://goscottishtours.com/package/full-loop-ireland/",
+  "title": "Full Loop Ireland",
+  "days_in_title": null,
+  "tour_type": [
+   "coach-tours",
+   "scotland-and-ireland-tours"
+  ],
+  "description": "Experience the ultimate 11-day Irish adventure, exploring vibrant cities, ancient castles, and the dramatic coastlines of the entire island.",
+  "rating_claim": {
+   "rating": "5.0",
+   "reviews": 95
+  },
+  "itinerary": [
+   {
+    "n": 1,
+    "title": "Arrive in Dublin & Celtic Nights",
+    "body": "Touch down in Ireland’s lively capital and kick off your journey with a sweeping panoramic tour of Dublin’s historic thoroughfares and expansive green parks. As evening falls, soak up the local culture at a vibrant Celtic Nights Dinner & Show, complete with energetic traditional music and dance.\nOvernight in Dublin.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-6ae0760cdcf0d.webp"
+    ]
+   },
+   {
+    "n": 2,
+    "title": "Castles & the Road to Killarney",
+    "body": "Step back into Ireland’s storied past with a stop at the dramatic ruins of the Rock of Cashel. Continue on to the lush grounds of Blarney Castle, where you can lean back and kiss the famed Blarney Stone. Follow the scenic roads into the picturesque town of Killarney and unwind with an evening of local charm and entertainment at the historic J.M. Reidy’s.\nOvernight in Killarney.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-blarney-castle-6ae0760d04c36.webp"
+    ]
+   },
+   {
+    "n": 3,
+    "title": "The Ring of Kerry Experience",
+    "body": "Set out along the iconic Ring of Kerry, taking in sweeping views of rugged mountains and the Atlantic coastline. In the afternoon, hop aboard a traditional horse-drawn jaunting car for a ride through the national park to the grand Muckross House. Cap off the night at your own pace, enjoying Killarney’s renowned live music scene.\nOvernight in Killarney.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-muckross-house-gardens-6ae0760dc3ea0.webp"
+    ]
+   },
+   {
+    "n": 4,
+    "title": "Castles, Cliffs & Coastal Clare",
+    "body": "Venture north into historic County Clare to explore the well-preserved halls of medieval Bunratty Castle. From there, head to the coast to stand in awe of the sheer Cliffs of Moher rising high above the crashing Atlantic waves. End your day in the coastal village of Doolin, celebrated worldwide as a hub for authentic Irish folk music.\nOvernight in Doolin.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-cliffs-of-moher-6ae0760e122ef.webp"
+    ]
+   },
+   {
+    "n": 5,
+    "title": "The Wild Burren & Galway City",
+    "body": "Follow the breathtaking Black Head coastal drive, winding past the otherworldly limestone terrain of the Burren. Arrive in colourful Galway City with a free afternoon to roam the bustling Latin Quarter, take a leisurely walk along the waterfront, and sample the city’s acclaimed culinary scene at your leisure.\nOvernight in Galway.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/the-wild-burren-6ae0761177e50.webp"
+    ]
+   },
+   {
+    "n": 6,
+    "title": "Clifden, Kylemore Abbey & Connemara",
+    "body": "Explore the rugged beauty of the Connemara region, pausing in its charming capital, Clifden. Tour the striking neo-Gothic Kylemore Abbey nestled beside a tranquil lake, or opt for an excursion out to the Aran Islands. Head back to Galway for another lively evening exploring the city’s welcoming pubs.\nOvernight in Galway.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-kylemore-abbey-6ae0760eac390-1.webp"
+    ]
+   },
+   {
+    "n": 7,
+    "title": "Journey North, Knock & Carrowmore",
+    "body": "Travel northward to Knock, home to Ireland’s national Marian shrine, before uncovering millennia-old passage tombs at the Carrowmore Megalithic Cemetery. Pause for lunch in the laid-back coastal surf village of Strandhill, then continue to Donegal Town for a relaxed evening exploring its friendly local pubs.\nOvernight in Donegal Town.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-carrowmore-megalithic-cemetery-6ae0760f0d91b.webp"
+    ]
+   },
+   {
+    "n": 8,
+    "title": "Killybegs, Sheepdog Demo & Slieve League",
+    "body": "Visit Killybegs, Ireland’s premier fishing port, and experience rural Irish tradition up close with an exciting sheepdog demonstration. Later, gaze out over dramatic Atlantic panoramas from the towering heights of the Slieve League cliffs before returning for a second night of warm hospitality in town.\nOvernight in Donegal Town.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-8-slieve-league-cliffs-6ae0760fb32d4.webp"
+    ]
+   },
+   {
+    "n": 9,
+    "title": "Derry, Giants Causeway & Belfast",
+    "body": "Stroll atop the historic city walls of Derry to uncover its rich heritage, then trace the rugged North Coast to the UNESCO-listed Giant’s Causeway. Admire the natural wonder of 40,000 interlocking basalt columns before arriving in Belfast, where your evening is free to explore the energetic Cathedral Quarter.\nOvernight in Belfast.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-9-giants-causeway-6ae076100c4b0.webp"
+    ]
+   },
+   {
+    "n": 10,
+    "title": "Titanic Belfast, Guinness & Farewell",
+    "body": "Delve into the compelling history of the world’s most famous ship at the acclaimed Titanic Belfast museum. Journey south back to Dublin for a tour of the legendary Guinness Storehouse, where you’ll enjoy a pint alongside panoramic city views at the Gravity Bar. Gather with your travel companions one last time for a celebratory Farewell Dinner.\nOvernight in Dublin.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-10-titanic-belfast-6ae076109c68e.webp"
+    ]
+   },
+   {
+    "n": 11,
+    "title": "Fond Farewells",
+    "body": "Your 11-day Irish adventure wraps up after a final hearty traditional breakfast. Say goodbye to your guide and fellow travellers as you head home with lasting memories of Ireland’s dramatic landscapes, deep history, and warm spirit—or ask us about adding extra days to keep exploring.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-11-dublin-6ae07610f38cd.webp"
+    ]
+   }
+  ],
+  "highlights": [
+   "Dublin City",
+   "Rock of Cashel",
+   "Blarney",
+   "Killarney",
+   "Ring of Kerry",
+   "Bunratty Castle & Folk Park",
+   "Cliffs of Moher",
+   "Doolin",
+   "Burren",
+   "Galway City",
+   "Clifden & Kylemore Abbey",
+   "Knock",
+   "Carrowmore Megalithic Centre",
+   "Donegal Town",
+   "Killybegs Port",
+   "Sheepdog demonstration",
+   "Slieve League Cliffs",
+   "Derry City",
+   "Giants Causeway",
+   "Belfast City",
+   "Titanic Experience Museum",
+   "Guinness Storehouse"
+  ],
+  "overnights": [
+   {
+    "place": "1 night at Ashling Hotel, Dublin",
+    "nights": null
+   },
+   {
+    "place": "2 nights at Earls Court Hotel, Killarney",
+    "nights": null
+   },
+   {
+    "place": "1 night at Fiddle & Bow Hotel, Doolin",
+    "nights": null
+   },
+   {
+    "place": "2 nights at The Galmont Hotel & Spa, Galway",
+    "nights": null
+   },
+   {
+    "place": "2 nights at the Central Hotel Donegal",
+    "nights": null
+   },
+   {
+    "place": "1 night at the Clayton Hotel Belfast",
+    "nights": null
+   },
+   {
+    "place": "1 night at Ashling Hotel, Dublin (final night)",
+    "nights": null
+   }
+  ],
+  "includes": [
+   "Dublin City",
+   "Rock of Cashel",
+   "Blarney",
+   "Killarney",
+   "Ring of Kerry",
+   "Bunratty Castle & Folk Park",
+   "Cliffs of Moher",
+   "Doolin",
+   "Burren",
+   "Galway City",
+   "Clifden & Kylemore Abbey",
+   "Knock",
+   "Carrowmore Megalithic Centre",
+   "Donegal Town",
+   "Killybegs Port",
+   "Sheepdog demonstration",
+   "Slieve League Cliffs",
+   "Derry City",
+   "Giants Causeway",
+   "Belfast City",
+   "Titanic Experience Museum",
+   "Guinness Storehouse"
+  ],
+  "prices": [],
+  "featured_media": null,
+  "images": [
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-6ae0760cdcf0d.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-blarney-castle-6ae0760d04c36.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-muckross-house-gardens-6ae0760dc3ea0.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-cliffs-of-moher-6ae0760e122ef.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/the-wild-burren-6ae0761177e50.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-kylemore-abbey-6ae0760eac390-1.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-carrowmore-megalithic-cemetery-6ae0760f0d91b.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-8-slieve-league-cliffs-6ae0760fb32d4.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-9-giants-causeway-6ae076100c4b0.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-10-titanic-belfast-6ae076109c68e.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-11-dublin-6ae07610f38cd.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/gemini-generated-image-4eoo94eoo94eoo94-6b12b0732e07e.webp"
+  ],
+  "day_images": [
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-6ae0760cdcf0d.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-blarney-castle-6ae0760d04c36.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-muckross-house-gardens-6ae0760dc3ea0.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-cliffs-of-moher-6ae0760e122ef.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-kylemore-abbey-6ae0760eac390-1.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-carrowmore-megalithic-cemetery-6ae0760f0d91b.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-8-slieve-league-cliffs-6ae0760fb32d4.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-9-giants-causeway-6ae076100c4b0.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-10-titanic-belfast-6ae076109c68e.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-11-dublin-6ae07610f38cd.webp"
+  ],
+  "modified": "2026-12-04T12:32:30",
+  "cover": "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-6ae0760cdcf0d.webp",
+  "price_from": null,
+  "price_was": null
+ },
+ {
+  "source_id": 168290,
+  "slug": "southern-loop-ireland",
+  "url": "https://goscottishtours.com/package/southern-loop-ireland/",
+  "title": "Southern Loop Ireland",
+  "days_in_title": null,
+  "tour_type": [
+   "coach-tours",
+   "scotland-and-ireland-tours"
+  ],
+  "description": "A 7-day adventure through Ireland’s magical south, blending historic castles, lively cities, and the breathtaking scenery of the Wild Atlantic Way.",
+  "rating_claim": {
+   "rating": "5.0",
+   "reviews": 88
+  },
+  "itinerary": [
+   {
+    "n": 1,
+    "title": "Arrive in Dublin & Celtic Nights",
+    "body": "Arrive in Dublin, Ireland's vibrant capital, where your Celtic adventure begins.\nMeet your tour director and fellow travellers before enjoying a panoramic introduction to the city, discovering some of Dublin's best-known landmarks, elegant Georgian streets and historic neighbourhoods.\nThis evening, enjoy a welcome dinner followed by the Celtic Steps traditional Irish music and dance show, a memorable introduction to Ireland's rich cultural heritage.\nOvernight: Dublin",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-2-69dc9b3cd5a08.webp",
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-69dc9b3cefbe8.webp"
+    ]
+   },
+   {
+    "n": 2,
+    "title": "Castles & the Road to Killarney",
+    "body": "Step into medieval legend as you explore the historic Rock of Cashel ruins before heading to the lush Blarney Castle and Gardens to kiss the famous Blarney Stone. Travel the scenic route to charming Killarney for a relaxing evening, and don’t miss the historic J.M. Reidy’s for local fun.\nOvernight in Killarney.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-blarney-castle-69dc9b3dcc580.webp",
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-rock-of-cashel-69dc9b3ddce48.webp"
+    ]
+   },
+   {
+    "n": 3,
+    "title": "The Ring of Kerry Experience",
+    "body": "Embark on the world-famous Ring of Kerry, taking in breathtaking mountain and Atlantic coastal views. Later, enjoy a traditional horse-drawn jaunting car ride to explore the historic Muckross House & Gardens. Finish the day with a free evening and live music in town.\nOvernight in Killarney.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-killarney-national-park-69dc9b3eb542e.webp",
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-muckross-house-and-gardens-69dc9b3ecbe6a.webp"
+    ]
+   },
+   {
+    "n": 4,
+    "title": "Castles, Cliffs & Coastal Clare",
+    "body": "Journey north into County Clare to step inside medieval Bunratty Castle. Next, marvel at the breathtaking Cliffs of Moher towering above the crashing Atlantic Ocean. Conclude your day in Doolin, renowned for its traditional music scene.\nOvernight in Doolin.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-bunratty-castle-69dc9b3f8f730.webp",
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-cliffs-of-moher-69dc9b3f97096.webp"
+    ]
+   },
+   {
+    "n": 5,
+    "title": "The Wild Burren & Galway City",
+    "body": "Drive the spectacular Black Head coastal route along the Burren’s unique limestone landscapes. Arrive in colourful Galway City for a free afternoon to wander through the vibrant Latin Quarter, stroll the waterfront, and dine at leisure in the city's famous food scene.\nOvernight in Galway.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-burren-69dc9b406539a.webp",
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-galway-69dc9b405c213.webp"
+    ]
+   },
+   {
+    "n": 6,
+    "title": "Back to Dublin & Explore",
+    "body": "Enjoy a scenic drive across the Irish midlands back to the vibrant streets of Dublin. Spend your afternoon touring the iconic Guinness Storehouse, capping off the visit with a pint and panoramic views at the Gravity Bar. In the evening, celebrate your journey with your group at a Farewell Dinner.\nOvernight in Dublin.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-dublin-2-69dc9b413747e.webp",
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-dublin-69dc9b413f7e4.webp"
+    ]
+   },
+   {
+    "n": 7,
+    "title": "Fond Farewells",
+    "body": "Enjoy a final hearty traditional Irish breakfast before saying fond farewells to your group and guide. Journey home with unforgettable memories of Ireland’s stunning coastlines, rich history, warm people, and incredible stories—or speak with us about adding extra days to extend your Irish adventure.",
+    "images": [
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-dublin-2-69dc9b4201a95.webp",
+     "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-dublin-69dc9b421a8cd.webp"
+    ]
+   }
+  ],
+  "highlights": [
+   "Dublin City",
+   "Rock of Cashel",
+   "Blarney",
+   "Killarney",
+   "Ring of Kerry",
+   "Bunratty Castle & Folk Park",
+   "Cliffs of Moher",
+   "Doolin",
+   "Burren",
+   "Galway City",
+   "Guinness Storehouse"
+  ],
+  "overnights": [
+   {
+    "place": "2 nights at Ashling Hotel, Dublin",
+    "nights": null
+   },
+   {
+    "place": "2 nights at Earls Court Hotel, Killarney",
+    "nights": null
+   },
+   {
+    "place": "1 night at Fiddle & Bow Hotel, Doolin",
+    "nights": null
+   },
+   {
+    "place": "2 nights at The Galmont Hotel & Spa, Galway",
+    "nights": null
+   }
+  ],
+  "includes": [
+   "Dublin City",
+   "Rock of Cashel",
+   "Blarney",
+   "Killarney",
+   "Ring of Kerry",
+   "Bunratty Castle & Folk Park",
+   "Cliffs of Moher",
+   "Doolin",
+   "Burren",
+   "Galway City",
+   "Guinness Storehouse"
+  ],
+  "prices": [],
+  "featured_media": null,
+  "images": [
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-2-69dc9b3cd5a08.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-69dc9b3cefbe8.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-blarney-castle-69dc9b3dcc580.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-rock-of-cashel-69dc9b3ddce48.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-killarney-national-park-69dc9b3eb542e.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-muckross-house-and-gardens-69dc9b3ecbe6a.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-bunratty-castle-69dc9b3f8f730.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-cliffs-of-moher-69dc9b3f97096.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-burren-69dc9b406539a.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-galway-69dc9b405c213.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-dublin-2-69dc9b413747e.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-dublin-69dc9b413f7e4.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-dublin-2-69dc9b4201a95.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-dublin-69dc9b421a8cd.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/gemini-generated-image-p6z5s4p6z5s4p6z5-6b12aca0985a1.webp"
+  ],
+  "day_images": [
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-2-69dc9b3cd5a08.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-69dc9b3cefbe8.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-blarney-castle-69dc9b3dcc580.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-2-rock-of-cashel-69dc9b3ddce48.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-killarney-national-park-69dc9b3eb542e.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-3-muckross-house-and-gardens-69dc9b3ecbe6a.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-bunratty-castle-69dc9b3f8f730.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-4-cliffs-of-moher-69dc9b3f97096.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-burren-69dc9b406539a.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-5-galway-69dc9b405c213.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-dublin-2-69dc9b413747e.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-6-dublin-69dc9b413f7e4.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-dublin-2-69dc9b4201a95.webp",
+   "https://goscottishtours.com/wp-content/uploads/2026/12/day-7-dublin-69dc9b421a8cd.webp"
+  ],
+  "modified": "2026-12-04T12:35:12",
+  "cover": "https://goscottishtours.com/wp-content/uploads/2026/12/day-1-dublin-2-69dc9b3cd5a08.webp",
+  "price_from": null,
+  "price_was": null
  }
 ]

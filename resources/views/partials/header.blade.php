@@ -25,14 +25,12 @@
             ['Terms and Conditions', route('terms'), 'gst-mega-terms', 'Read our Terms and Conditions to understand the guidelines, policies, and important information for booking and travelling with us.'],
         ]],
     ];
-    // Coach Tours menu: link list beside the cards, as on goscottishtours.com (labels as written there; slug => label).
+    // Coach Tours menu: link list beside the cards, laid out as on goscottishtours.com; the four packages the owner chose (slug => label).
     $coachBox = ['Explore More of Scotland with Our Exclusive Tours!', [
+        'classic-scotland-loop' => 'Classic Scotland Loop',
+        'full-loop-ireland' => 'Full Loop Ireland',
+        'southern-loop-ireland' => 'Southern Loop Ireland',
         'the-emerald-highland-experience' => 'The Emerald & Highland Experience',
-        'signature-scotland-at-leisure-self-drive' => 'Signature Scotland at Leisure (14 Days)',
-        'chauffeured-charm-oxford-cotswolds-and-bath' => 'Chauffeured Charm: Oxford, Cotswolds and Bath',
-        'wonders-of-wales-a-chauffeured-journey' => 'Wonders of Wales: A Chauffeured Journey',
-        'legends-of-scotland-ireland' => 'Legends of Scotland & Ireland Package',
-        'scottish-dreamscape' => 'Scottish Dreamscape Package',
     ]];
     $logo = \App\Models\Media::forPath($site['logo'] ?? null);
     // Phones/tablets: the header is always dark (see-through over a dark hero, navy after scrolling or on light pages), so the white logo
