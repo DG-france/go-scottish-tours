@@ -15,8 +15,8 @@ return [
             'paras' => ['Discover Scotland’s iconic landscapes, historic castles, and charming villages on a fully escorted coach tour. Relax while our expert local guides handle the driving, navigation, and planning—so you can focus on the experience.'],
             'reasons' => true],
         ['type' => 'cards', 'eyebrow' => 'Signature Journeys', 'title' => 'Our Most-Loved', 'accent' => 'Coach Journeys', 'items' => [
-            ['image' => 'src:2023/11/360_F_127944046_0J6one1uvlhwDuyJvcLy7lYBqRH21SZs.jpg', 'title' => 'Scotland and Ireland', 'url' => '/scotland-and-ireland-tours',
-                'text' => 'Explore the best of Scotland and Ireland on our expert-guided coach tours. Experience historic sites, breathtaking landscapes, charming villages, local culture, and seamless travel with local insights at GoScottishTours.'],
+            ['image' => 'src:2023/11/360_F_127944046_0J6one1uvlhwDuyJvcLy7lYBqRH21SZs.jpg', 'title' => 'Scotland and Ireland Coach Tours', 'url' => '/scotland-and-ireland-tours',
+                'text' => 'Journey through Scotland and Ireland on a guided coach tour, taking in dramatic landscapes, vibrant cities and rich cultural traditions, with the driving and planning taken care of.'],
         ]],
         ['type' => 'google_reviews', 'eyebrow' => 'Coach Tour Reviews', 'title' => 'Real Travelers. Real Stories.', 'accent' => 'Real Results.'],
         ['type' => 'contact_today'],

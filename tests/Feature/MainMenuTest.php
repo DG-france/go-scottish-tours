@@ -24,7 +24,7 @@ class MainMenuTest extends TestCase
         foreach (['mega-self', 'mega-chauffeur', 'mega-coach', 'mega-about'] as $id) {
             $this->assertStringContainsString('id="'.$id.'"', $html);
         }
-        foreach (['Scotland Tours', 'England Tours', 'Wales Tours', 'Private Escorted Tours', 'Scotland and Ireland Tours', 'Meet The Team', 'Terms and Conditions'] as $card) {
+        foreach (['Scotland Tours', 'England Tours', 'Wales Tours', 'Private Escorted Tours', 'Scotland and Ireland Coach Tours', 'Meet The Team', 'Terms and Conditions'] as $card) {
             $this->assertStringContainsString($card, $html);
         }
         // top bar: contact details from Site settings and the two call-to-actions

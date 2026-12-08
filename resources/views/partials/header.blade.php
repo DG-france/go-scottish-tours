@@ -15,7 +15,7 @@
             ['Private Escorted Tours', url('/private-escorted'), 'gst-mega-terms', 'Travel with your own private guide and driver, with every day planned around your group.'],
         ]],
         'coach' => ['Coach Tours', route('tours.show', 'coach-tours'), [
-            ['Scotland and Ireland Tours', url('/scotland-and-ireland-tours'), 'gst-mega-inveraray', 'Combine the highlights of Scotland and Ireland on one guided coach journey.'],
+            ['Scotland and Ireland Coach Tours', url('/scotland-and-ireland-tours'), 'gst-mega-inveraray', 'Journey through Scotland and Ireland on a guided coach tour, taking in dramatic landscapes, vibrant cities and rich cultural traditions, with the driving and planning taken care of.'],
         ]],
         'about' => ['About', route('about'), [
             ['About Us', route('about'), 'gst-mega-edinburgh', 'Welcome to GoScottishTours, your gateway to exploring Scotland’s majestic landscapes and rich heritage.'],
