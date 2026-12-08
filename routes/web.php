@@ -29,8 +29,8 @@ Route::get('/terms-and-conditions', [PageController::class, 'terms'])->name('ter
 Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/photo-credits', [PageController::class, 'credits'])->name('credits');
 
-Route::get('/guides', [BlogController::class, 'index'])->name('blog.index');
-Route::get('/guides/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('/blogs', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blogs/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // Every enquiry form posts here.
 Route::post('/enquiry', [EnquiryController::class, 'store'])->middleware('throttle:enquiries')->name('enquiry.store');
@@ -43,7 +43,7 @@ require __DIR__.'/admin.php';
 
 // goscottishtours.com URLs -> the same content here (301), so copied links, bookmarks and old ads keep working
 foreach (['about-us' => 'about', 'contact-us' => 'contact', 'frequently-asked-questions' => 'faqs', 'testimonial' => 'testimonials',
-    'guest-reviews-ratings' => 'testimonials', 'travel-agents' => 'team', 'blogs' => 'blog.index'] as $from => $to) {
+    'guest-reviews-ratings' => 'testimonials', 'travel-agents' => 'team'] as $from => $to) {
     Route::get("/$from", fn () => redirect()->route($to, status: 301));
 }
 foreach (App\Console\Commands\SourceImport::TOUR_LANDINGS as $from => $type) {
@@ -53,6 +53,9 @@ foreach (App\Console\Commands\SourceImport::TOUR_LANDINGS as $from => $type) {
 foreach (['scottish-selfdrive', 'self-drive', 'self-drive-old'] as $from) {
     Route::get("/$from", fn () => redirect()->route('tours.show', 'self-drive', 301));
 }
+// the blog lived at /guides until 2026-12-08
+Route::get('/guides', fn () => redirect()->route('blog.index', status: 301));
+Route::get('/guides/{slug}', fn (string $slug) => redirect()->route('blog.show', $slug, 301))->where('slug', '[A-Za-z0-9-]+');
 Route::get('/meet-the-team', fn () => redirect()->route('team', status: 301));
 Route::get('/package/{slug}', fn (string $slug) => redirect()->route('packages.show', $slug, 301))->where('slug', '[A-Za-z0-9-]+');
 Route::get('/{y}/{m}/{d}/{slug}', fn ($y, $m, $d, string $slug) => redirect()->route('blog.show', $slug, 301))

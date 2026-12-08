@@ -72,7 +72,7 @@ class SourcePagesTest extends TestCase
         $this->get('/contact-us')->assertRedirect(route('contact'));
         $this->get('/frequently-asked-questions')->assertRedirect(route('faqs'));
         $this->get('/travel-agents')->assertRedirect(route('team'));
-        $this->get('/blogs')->assertRedirect(route('blog.index'));
+        $this->get('/blogs')->assertOk();
         $this->get('/selfdrive')->assertRedirect(route('tours.show', 'self-drive'));
         $this->get('/coach-tours')->assertRedirect(route('tours.show', 'coach-tours'));
         $this->get('/package/'.$p->slug)->assertRedirect(route('packages.show', $p->slug));

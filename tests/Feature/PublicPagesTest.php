@@ -59,9 +59,21 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('Sitemap: '.url('/sitemap.xml'), $body);
     }
 
+    public function test_the_old_guides_addresses_redirect_to_the_blog(): void
+    {
+        $this->get('/guides')->assertStatus(301)->assertRedirect(url('/blogs'));
+        $this->get('/guides/food-drink')->assertStatus(301)->assertRedirect(url('/blogs/food-drink'));
+    }
+
+    public function test_page_builder_codes_are_stripped_from_copied_posts(): void
+    {
+        $this->assertSame('<h3>Day one</h3><p>Text</p>', \App\Support\Shortcodes::strip('<p>[vc_row][vc_column]</p>[vc_toggle title="Day one" open="true"]<p>Text</p>[/vc_toggle][/vc_column][/vc_row]'));
+        $this->assertSame('Keep [sic] this', \App\Support\Shortcodes::strip('Keep [sic] this'));
+    }
+
     public function test_every_public_page_renders_with_one_h1_title_description_and_canonical(): void
     {
-        $urls = ['/', '/packages', '/about', '/contact', '/terms-and-conditions', '/privacy-policy', '/guides', '/photo-credits', '/meet-our-team', '/testimonials', '/faqs',
+        $urls = ['/', '/packages', '/about', '/contact', '/terms-and-conditions', '/privacy-policy', '/blogs', '/photo-credits', '/meet-our-team', '/testimonials', '/faqs',
             '/destinations/edinburgh', '/tours/self-drive', Package::first()->url()];
 
         foreach ($urls as $url) {

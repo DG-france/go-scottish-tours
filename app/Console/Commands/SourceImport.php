@@ -14,6 +14,7 @@ use App\Models\TourType;
 use App\Models\TravelStyle;
 use App\Services\ImageService;
 use App\Support\DeadLinks;
+use App\Support\Shortcodes;
 use App\Support\Html;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
@@ -394,10 +395,10 @@ class SourceImport extends Command
                 continue;
             }
             Post::updateOrCreate(['slug' => $p['slug']], [
-                'title' => $p['title'], 'excerpt' => Str::limit(trim((string) $p['excerpt']), 480), 'category' => $map((string) $p['category']),
-                'body' => DeadLinks::strip(Html::clean($p['body'])), 'image' => $this->image($this->ref($p['image']['url'] ?? null), ($p['image']['alt'] ?? '') ?: $p['title']),
+                'title' => $p['title'], 'excerpt' => Str::limit(trim(Shortcodes::strip($p['excerpt'])), 480), 'category' => $map((string) $p['category']),
+                'body' => DeadLinks::strip(Html::clean(Shortcodes::strip($p['body']))), 'image' => $this->image($this->ref($p['image']['url'] ?? null), ($p['image']['alt'] ?? '') ?: $p['title']),
                 'is_published' => true, 'published_at' => $p['date'], 'seo_title' => $p['title'],
-                'meta_description' => Str::limit(trim((string) $p['excerpt']), 155), 'noindex' => false,
+                'meta_description' => Str::limit(trim(Shortcodes::strip($p['excerpt'])), 155), 'noindex' => false,
             ]);
             $n++;
         }
