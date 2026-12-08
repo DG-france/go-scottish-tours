@@ -1,8 +1,8 @@
-{{-- Link cards (Coach Tours hub: Scotland Tours / Scotland and Ireland). --}}
+{{-- Link cards (Coach Tours hub: Scotland and Ireland). --}}
 <section class="bg-white py-16 lg:py-24" aria-labelledby="cd-{{ $n }}">
     <div class="container-x">
         @include('partials.gst.heading', ['id' => "cd-$n", 'eyebrow' => $s['eyebrow'] ?? null, 'title' => $s['title'] ?? '', 'accent' => $s['accent'] ?? null, 'text' => $s['text'] ?? null])
-        <div class="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
+        <div class="mx-auto mt-12 grid gap-6 {{ count($s['items'] ?? []) === 1 ? 'max-w-md' : 'max-w-4xl md:grid-cols-2' }}">
             @foreach($s['items'] ?? [] as $it)
                 <article class="flex flex-col overflow-hidden bg-[#f4f4f4] shadow-md">
                     <a href="{{ $it['url'] }}" class="block aspect-[16/10] overflow-hidden" tabindex="-1" aria-hidden="true">@if(! empty($it['image']))<x-picture :path="$it['image']" sizes="(min-width: 768px) 28rem, 100vw" class="h-full w-full object-cover"/>@endif</a>

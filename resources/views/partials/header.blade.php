@@ -15,8 +15,7 @@
             ['Private Escorted Tours', url('/private-escorted'), 'gst-mega-terms', 'Travel with your own private guide and driver, with every day planned around your group.'],
         ]],
         'coach' => ['Coach Tours', route('tours.show', 'coach-tours'), [
-            ['Scotland and Ireland Tours', url('/scotland-and-ireland-tours'), 'gst-mega-edinburgh', 'Combine the highlights of Scotland and Ireland on one guided coach journey.'],
-            ['Scotland Tours', url('/scotland-coach-tours'), 'gst-mega-inveraray', 'Coach tours in Scotland: guided small-group journeys through the Highlands, islands and cities.'],
+            ['Scotland and Ireland Tours', url('/scotland-and-ireland-tours'), 'gst-mega-inveraray', 'Combine the highlights of Scotland and Ireland on one guided coach journey.'],
         ]],
         'about' => ['About', route('about'), [
             ['About Us', route('about'), 'gst-mega-edinburgh', 'Welcome to GoScottishTours, your gateway to exploring Scotland’s majestic landscapes and rich heritage.'],
@@ -87,7 +86,7 @@
                     <div id="mega-{{ $key }}" x-show="menu === '{{ $key }}'" x-cloak x-transition.opacity.duration.200ms
                          class="absolute inset-x-0 top-full whitespace-normal before:absolute before:inset-x-0 before:-top-4 before:h-4">
                         <div class="container-x">
-                            <div class="grid gap-6 bg-[#d3e6f4] p-6 text-brand-navy shadow-2xl" style="grid-template-columns: repeat({{ count($cards) === 2 ? 3 : count($cards) }}, minmax(0, 1fr))">
+                            <div class="grid gap-6 bg-[#d3e6f4] p-6 text-brand-navy shadow-2xl" style="grid-template-columns: repeat({{ $key === 'coach' || count($cards) === 2 ? 3 : count($cards) }}, minmax(0, 1fr))">
                                 @foreach($cards as [$title, $url, $stem, $text])
                                     <a href="{{ $url }}" class="group block min-w-0" @click="menu = null">
                                         <span class="block aspect-[16/9] overflow-hidden bg-brand-sky">
@@ -98,7 +97,7 @@
                                     </a>
                                 @endforeach
                                 @if($key === 'coach')
-                                    <div class="-my-6 -mr-6 min-w-0 bg-brand-sky p-6">
+                                    <div class="col-span-2 -my-6 -mr-6 min-w-0 bg-brand-sky p-6">
                                         <p class="text-2xl font-bold leading-tight text-brand-blue">{{ $coachBox[0] }}</p>
                                         <ul class="mt-4 space-y-3 text-[0.95rem]">
                                             @foreach($coachBox[1] as $slug => $t)
