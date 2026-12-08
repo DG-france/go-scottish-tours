@@ -50,10 +50,7 @@ class PackageController extends Controller
                 '@type' => 'ListItem', 'position' => $i + 1, 'name' => $d['title'] ?? '', 'description' => $d['body'] ?? '',
             ])->all()],
         ];
-        // Sample prices are placeholders: never publish them as an Offer.
-        if ($package->price_from && ! $package->is_sample) {
-            $schema['offers'] = ['@type' => 'Offer', 'price' => (string) $package->price_from, 'priceCurrency' => $package->currency, 'url' => $package->url()];
-        }
+        // No Offer in the structured data: the page shows no price (price box removed, owner 2026-12-08).
 
         return view('packages.show', [
             'package' => $package,
