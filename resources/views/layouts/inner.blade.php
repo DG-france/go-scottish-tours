@@ -4,7 +4,7 @@
      photo hero with the survey, content column + "More reasons to choose us" sidebar, then optional extra sections,
      testimonial cards and "Contact Us Today".
      Data (pass with @extends): heroImage, heroEyebrow, heroTitle, heroAccent, heroText (HTML), sidebar (bool),
-     testimonialsOn (bool), contactToday (bool). Sections: main, after. --}}
+     testimonialsOn (bool), testimonialTint (bool; false = always white), contactToday (bool), contactBg (class). Sections: main, after. --}}
 @section('content')
     @include('partials.gst.survey-hero', [
         'image' => $heroImage ?? null, 'eyebrow' => $heroEyebrow ?? 'Authentic Scotland Experiences',
@@ -20,7 +20,7 @@
     @endif
     @yield('after')
     @if($testimonialsOn ?? true)
-        @include('partials.gst.testimonial-cards', ['testimonials' => $testimonials ?? \App\Models\Testimonial::forPage(), 'title' => 'See <span class="text-brand-blue">what people are saying</span> about this trip'])
+        @include('partials.gst.testimonial-cards', ['testimonials' => $testimonials ?? \App\Models\Testimonial::forPage(), 'title' => 'See <span class="text-brand-blue">what people are saying</span> about this trip', 'tint' => $testimonialTint ?? true])
     @endif
     @if($contactToday ?? true)@include('partials.gst.contact-today')@endif
 @endsection

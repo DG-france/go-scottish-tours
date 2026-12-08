@@ -1,7 +1,10 @@
 {{-- Package page, laid out like goscottishtours.com/package/*: survey hero, title + description, day-by-day accordion
      with two photos per day, Highlights / Overnights / Package Includes tabs; sidebar (no price box or form: removed at the owner's request),
      "More reasons to choose us" and the quiz / past-customer prompts; related trips, testimonials, Contact Us Today. --}}
-@extends('layouts.inner', ['heroImage' => $package->images->first()?->path])
+{{-- Backgrounds under the trip alternate: Signature Journeys light blue, reviews white, Contact Us Today light blue.
+     With no related trips the reviews follow the white content, so the usual tint applies. --}}
+@extends('layouts.inner', ['heroImage' => $package->images->first()?->path]
+    + ($related->isNotEmpty() ? ['testimonialTint' => false, 'contactBg' => 'bg-brand-sky-light'] : []))
 
 @section('main')
     <h1 class="text-3xl font-bold leading-tight text-brand-blue sm:text-4xl">{{ $package->title }}</h1>
