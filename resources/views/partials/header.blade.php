@@ -31,6 +31,7 @@
         'southern-loop-ireland' => 'Southern Loop Ireland',
         'the-emerald-highland-experience' => 'The Emerald & Highland Experience',
     ]];
+    $coachTrips = \App\Models\Package::with('images')->where('is_published', true)->whereIn('slug', array_keys($coachBox[1]))->get()->keyBy('slug'); // photo + length for the cards
     $logo = \App\Models\Media::forPath($site['logo'] ?? null);
     // Phones/tablets: the header is always dark (see-through over a dark hero, navy after scrolling or on light pages), so the white logo
     // (Saltire shield kept, wordmark white). An uploaded logo (Site settings) is shown as uploaded.
@@ -97,13 +98,28 @@
                                     </a>
                                 @endforeach
                                 @if($key === 'coach')
-                                    <div class="col-span-2 -my-6 -mr-6 min-w-0 bg-brand-sky p-6">
-                                        <p class="text-2xl font-bold leading-tight text-brand-blue">{{ $coachBox[0] }}</p>
-                                        <ul class="mt-4 space-y-3 text-[0.95rem]">
+                                    <div class="col-span-2 -my-6 -mr-6 flex min-w-0 flex-col bg-brand-sky p-6">
+                                        <p class="text-xl font-bold leading-tight text-brand-blue">{{ $coachBox[0] }}</p>
+                                        <ul class="mt-4 grid grid-cols-2 gap-3">
                                             @foreach($coachBox[1] as $slug => $t)
-                                                <li><a href="{{ route('packages.show', $slug) }}" class="flex items-start gap-2.5 text-ink hover:text-brand-red" @click="menu = null"><x-icon name="castle" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $t }}</a></li>
+                                                @php($trip = $coachTrips->get($slug))
+                                                <li class="min-w-0">
+                                                    <a href="{{ route('packages.show', $slug) }}" class="group flex h-full items-center gap-3 rounded-lg bg-white p-2.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md" @click="menu = null">
+                                                        <span class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-md bg-brand-sky-light">
+                                                            @if($cover = $trip?->images->sortBy('sort')->first()?->path)<x-picture :path="$cover" alt="" sizes="5rem" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"/>@else<x-icon name="castle" class="size-6 text-brand-red"/>@endif
+                                                        </span>
+                                                        <span class="min-w-0">
+                                                            <span class="block text-[0.95rem] font-semibold leading-snug text-ink group-hover:text-brand-red">{{ $t }}</span>
+                                                            @if($trip)<span class="mt-1 block text-[0.78rem] text-ink-soft">{{ $trip->nights + 1 }} days &middot; {{ $trip->nights }} nights</span>@endif
+                                                        </span>
+                                                    </a>
+                                                </li>
                                             @endforeach
                                         </ul>
+                                        <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
+                                            <a href="{{ $href }}" class="inline-flex items-center gap-1.5 text-[0.8rem] font-bold uppercase tracking-wider text-brand-blue hover:text-brand-red" @click="menu = null">View all {{ $label }} <x-icon name="arrow-right" class="size-3.5"/></a>
+                                            <button type="button" class="btn btn-primary btn-sm" @click="menu = null; $store.modal.show()">Get a Quote</button>
+                                        </div>
                                     </div>
                                 @endif
                             </div>
