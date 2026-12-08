@@ -303,3 +303,5 @@
     .gst-eyebrow { font-size: .62rem; letter-spacing: .16em; gap: .45rem; }
     .gst-eyebrow::before { width: 1.1rem; }
 }
+
+input[type="date"] { cursor: pointer; }

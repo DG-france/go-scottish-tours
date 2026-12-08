@@ -384,6 +384,14 @@ function initCounters() {
 }
 document.addEventListener('DOMContentLoaded', initCounters);
 
+// Date fields: a click anywhere in the box opens the calendar, not only the small icon.
+// Delegated, so pop-up forms are covered. The compact forms switch to type="date" on focus, before this click.
+document.addEventListener('click', (e) => {
+    const el = e.target;
+    if (!(el instanceof HTMLInputElement) || el.type !== 'date' || el.disabled || el.readOnly) return;
+    try { el.showPicker(); } catch { /* older browser: its own date control still works */ }
+});
+
 Alpine.start();
 
 /*
