@@ -1,10 +1,16 @@
-{{-- Testimonials, laid out like goscottishtours.com/testimonial: survey hero, then the testimonial cards (their
-     "Guest Testimonials" heading is the page's h1). Cards: Admin > Testimonials. --}}
-@extends('layouts.inner', ['sidebar' => false, 'testimonialsOn' => false, 'contactBg' => 'bg-brand-sky-light'])
+{{-- Testimonials, laid out like goscottishtours.com/testimonial: survey hero, reviews on the left with the
+     "More reasons to choose us" sidebar on the right, Contact Us Today. Cards: Admin > Testimonials.
+     (The source's Google reviews widget was removed from this page at the owner's request.) --}}
+@extends('layouts.inner', ['testimonialsOn' => false, 'contactBg' => 'bg-brand-sky-light'])
 
-@section('after')
+@section('main')
     @if($testimonials->isNotEmpty())
-        @include('partials.gst.testimonial-cards', ['testimonials' => $testimonials, 'limit' => 60, 'title' => 'Guest <span class="text-brand-blue">Testimonials</span>', 'titleTag' => 'h1', 'tint' => false])
+        <h1 class="mb-10 text-center text-2xl font-extrabold sm:text-3xl">Guest <span class="text-brand-blue">Testimonials</span></h1>
+        <div data-carousel="sm" class="-mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0">
+            @foreach($testimonials as $r)
+                @include('partials.gst.testimonial-card', ['class' => 'w-[85%] sm:w-auto'])
+            @endforeach
+        </div>
     @else
         <h1 class="sr-only">Testimonials</h1>
     @endif

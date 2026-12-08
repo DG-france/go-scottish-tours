@@ -34,7 +34,13 @@ class PageController extends Controller
             || in_array(preg_replace('/[^a-z]/', '', strtolower(strip_tags($m[1]))), ['aboutus', 'termsandconditions', 'privacypolicy'], true) ? '' : $m[0], $html);
     }
 
-    public function about() { return $this->render('about', 'pages.about', 'about'); }
+    public function about()
+    {
+        // goscottishtours.com/about-us shows these three; if they are switched off, the usual general reviews show
+        $cards = Testimonial::active()->whereIn('name', ['Olivia Davis', 'Michael Reynolds', 'Jessica Wilson'])->get();
+
+        return $this->render('about', 'pages.about', 'about', $cards->isNotEmpty() ? ['testimonials' => $cards] : []);
+    }
 
     /** Meet Our Team: consultant cards from Admin > Team, intro text from Admin > Pages. */
     public function team() { return $this->render('team', 'pages.team', 'team', ['members' => \App\Models\TeamMember::active()->get()]); }
