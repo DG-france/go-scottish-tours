@@ -13,7 +13,7 @@
         ['admin.dashboard', 'Dashboard', 'dashboard'], ['admin.enquiries.index', 'Enquiries', 'inbox'], ['admin.packages.index', 'Packages', 'cube'],
         ['admin.tour-types.index', 'Tour types', 'tag'], ['admin.destinations.index', 'Destinations', 'pin'], ['admin.travel-styles.index', 'Travel styles', 'star'], ['admin.quiz.index', 'Hero quiz', 'adjust'],
         ['admin.pages.index', 'Pages', 'document'], ['admin.testimonials.index', 'Testimonials', 'star'], ['admin.faqs.index', 'FAQs', 'question'], ['admin.team.index', 'Team', 'users'],
-        ['admin.posts.index', 'Travel guides', 'book'], ['admin.media.index', 'Media', 'photo'], ['admin.settings.edit', 'Site settings', 'cog'], ['admin.snippets.index', 'Header & Footer', 'document'], ['admin.maintenance.edit', 'Maintenance mode', 'clock'],['admin.ghl.edit', 'GoHighLevel', 'bolt'], ['admin.sheets.edit', 'Google Sheets', 'table'], ['admin.recaptcha.edit', 'reCAPTCHA', 'shield'], ['admin.users.index', 'Admin users', 'users'], ['admin.history.index', 'History', 'clock'],
+        ['admin.posts.index', 'Travel guides', 'book'], ['admin.media.index', 'Media', 'photo'], ['admin.settings.edit', 'Site settings', 'cog'], ['admin.snippets.index', 'Header & Footer', 'document'], ['admin.maintenance.edit', 'Maintenance mode', 'clock'],['admin.ghl.edit', 'GoHighLevel', 'bolt'], ['admin.sheets.edit', 'Google Sheets', 'table'], ['admin.recaptcha.edit', 'reCAPTCHA', 'shield'], ['admin.users.index', 'Admin users', 'users'], ['admin.security.show', 'My security', 'lock'], ['admin.login-security.edit', 'Login security', 'shield'], ['admin.history.index', 'History', 'clock'],
     ];
     $adminUser = auth('admin')->user();
     $links = array_values(array_filter($links, fn ($l) => $adminUser->canAccessRoute($l[0]) && ! ($adminUser->isEditor() && $l[0] === 'admin.dashboard')));
@@ -26,7 +26,7 @@
         </div>
         <nav class="px-2 pb-4 lg:block" :class="nav ? 'block' : 'hidden'" aria-label="Admin">
             @foreach($links as [$route, $label, $icon])
-                @php $active = request()->routeIs(str_replace(['.index', '.edit'], '.*', $route)); @endphp
+                @php $active = request()->routeIs(str_replace(['.index', '.edit', '.show'], '.*', $route)); @endphp
                 <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-sm {{ $active ? 'bg-brand-gold text-brand-navy' : 'hover:bg-white/10' }}" @if($active) aria-current="page" @endif><x-icon :name="$icon" class="w-5 h-5 shrink-0 {{ $active ? '' : 'text-brand-gold' }}"/>{{ $label }}</a>
             @endforeach
             <a href="{{ url('/') }}" target="_blank" rel="noopener" class="flex items-center gap-3 px-3 py-2 mt-3 text-sm text-white/80 underline"><x-icon name="globe" class="w-5 h-5 shrink-0"/>View website</a>

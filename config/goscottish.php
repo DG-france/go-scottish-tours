@@ -53,6 +53,11 @@ return [
         'instagram_url' => '',
         'youtube_url' => '',
         'notification_emails' => '',
+
+        // Admin brute-force protection (Admin > Login security).
+        'lockout_max_attempts' => '3',
+        'lockout_minutes' => '30',
+        'lockout_alert_emails' => '',
         'gtm_id' => '',
         'google_rating_enabled' => '1',   // ON with the rating goscottishtours.com shows from its Google Business Profile (4.9, 207+ reviews, 2026-11-30): [CONFIRM] keep it current
         'google_rating' => '4.9',

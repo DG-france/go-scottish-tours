@@ -15,6 +15,13 @@
     <x-admin.field name="password_confirmation" label="Confirm password" type="password" :required="$isNew"/>
     <div class="sm:col-span-2"><button class="btn btn-primary">Save</button></div>
 </form>
+@if(! $isNew && ($user->two_factor_secret || $user->passkeys()->exists()))
+<form method="POST" action="{{ route('admin.users.reset-security', $user) }}" class="mt-6 rounded-xl bg-white p-5 shadow max-w-3xl" x-data="{ sure: false }" @submit="if (!sure) { $event.preventDefault(); sure = true }">
+    @csrf @method('DELETE')
+    <p class="mb-3 text-sm">Two-factor: <b>{{ $user->hasTwoFactor() ? 'On' : 'Off' }}</b> · Passkeys: <b>{{ $user->passkeys()->count() }}</b>. Reset these if they lost their phone or device.</p>
+    <button class="btn btn-outline btn-sm" x-text="sure ? 'Click again to reset' : 'Reset two-factor and passkeys'">Reset two-factor and passkeys</button>
+</form>
+@endif
 @unless($isNew)
 <form method="POST" action="{{ route('admin.users.destroy', $user) }}" class="mt-6" x-data="{ sure: false }" @submit="if (!sure) { $event.preventDefault(); sure = true }">
     @csrf @method('DELETE')

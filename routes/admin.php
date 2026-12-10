@@ -8,6 +8,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest:admin')->group(function () {
         Route::get('login', [Admin\AuthController::class, 'showLogin'])->name('login');
         Route::post('login', [Admin\AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login.submit');
+        // Second step (two-factor code) and passkey sign-in. Wrong tries count towards the IP lock-out.
+        Route::get('login/code', [Admin\AuthController::class, 'showCode'])->name('login.code');
+        Route::post('login/code', [Admin\AuthController::class, 'code'])->middleware('throttle:10,1')->name('login.code.submit');
+        Route::post('login/passkey/options', [Admin\AuthController::class, 'passkeyOptions'])->middleware('throttle:20,1')->name('login.passkey.options');
+        Route::post('login/passkey', [Admin\AuthController::class, 'passkeyLogin'])->middleware('throttle:10,1')->name('login.passkey');
     });
 
     Route::middleware(['auth:admin', 'admin.role'])->group(function () {
@@ -64,6 +69,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('maintenance', [Admin\MaintenanceController::class, 'update'])->name('maintenance.update');
         Route::get('history', [Admin\HistoryController::class, 'index'])->name('history.index');   // who changed what and when (administrators only)
         Route::resource('users', Admin\AdminUserController::class)->except('show');
+        Route::delete('users/{user}/security', [Admin\AdminUserController::class, 'resetSecurity'])->name('users.reset-security');
+        // My security: everyone manages their own two-factor and passkeys.
+        Route::get('security', [Admin\SecurityController::class, 'show'])->name('security.show');
+        Route::middleware('throttle:10,1')->group(function () {
+            Route::post('security/two-factor', [Admin\SecurityController::class, 'start'])->name('security.two-factor.start');
+            Route::post('security/two-factor/confirm', [Admin\SecurityController::class, 'confirm'])->name('security.two-factor.confirm');
+            Route::post('security/two-factor/recovery-codes', [Admin\SecurityController::class, 'recoveryCodes'])->name('security.two-factor.codes');
+            Route::delete('security/two-factor', [Admin\SecurityController::class, 'disable'])->name('security.two-factor.disable');
+            Route::post('security/passkeys/options', [Admin\SecurityController::class, 'passkeyOptions'])->name('security.passkeys.options');
+            Route::post('security/passkeys', [Admin\SecurityController::class, 'storePasskey'])->name('security.passkeys.store');
+            Route::delete('security/passkeys/{passkey}', [Admin\SecurityController::class, 'destroyPasskey'])->name('security.passkeys.destroy');
+        });
+        // Login security (administrators only): lock-out rules and locked addresses.
+        Route::get('login-security', [Admin\LoginSecurityController::class, 'edit'])->name('login-security.edit');
+        Route::put('login-security', [Admin\LoginSecurityController::class, 'update'])->name('login-security.update');
+        Route::delete('login-security/{lockout}', [Admin\LoginSecurityController::class, 'unlock'])->name('login-security.unlock');
         Route::get('media', [Admin\MediaController::class, 'index'])->name('media.index');
         Route::post('media', [Admin\MediaController::class, 'store'])->name('media.store');
         Route::put('media/{media}', [Admin\MediaController::class, 'update'])->name('media.update');

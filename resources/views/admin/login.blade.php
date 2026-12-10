@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Admin login | {{ $site['brand_name'] }}</title>
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/passkey.js'])
 </head>
 <body class="min-h-screen bg-brand-navy grid place-items-center p-4">
     <main class="w-full max-w-sm bg-white rounded-2xl shadow-card p-7 border-t-8 border-brand-gold">
@@ -26,6 +26,10 @@
             <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember" value="1" class="accent-brand-red"> Keep me signed in</label>
             <button class="btn btn-primary w-full" type="submit">Sign in</button>
         </form>
+        <div class="mt-3" data-passkey-login data-options-url="{{ route('admin.login.passkey.options') }}" data-login-url="{{ route('admin.login.passkey') }}">
+            <button class="btn btn-outline w-full" type="button">Sign in with a passkey</button>
+            <p class="field-error mt-2" role="alert" data-passkey-error hidden></p>
+        </div>
     </main>
 </body>
 </html>

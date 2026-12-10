@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\AdminUser;
+use App\Services\Security\TwoFactor;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -55,6 +56,15 @@ class AdminUserController extends AdminController
         $user->save();
 
         return redirect()->route('admin.users.index')->with('status', 'Admin user saved.');
+    }
+
+    /** For a colleague who lost their phone: turns their two-factor off and removes their passkeys. */
+    public function resetSecurity(AdminUser $user, TwoFactor $twoFactor)
+    {
+        $twoFactor->disable($user);
+        $user->passkeys()->get()->each->delete();
+
+        return redirect()->route('admin.users.edit', $user)->with('status', 'Two-factor and passkeys reset. They can sign in with their password.');
     }
 
     public function destroy(Request $request, AdminUser $user)

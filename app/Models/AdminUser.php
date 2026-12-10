@@ -23,11 +23,27 @@ class AdminUser extends Authenticatable
 
     protected $guarded = [];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
+
+    /** Change on every sign-in: not worth a History line. */
+    protected array $activityIgnore = ['two_factor_recovery_codes', 'two_factor_last_step'];
 
     protected function casts(): array
     {
-        return ['password' => 'hashed', 'last_login_at' => 'datetime'];
+        return [
+            'password' => 'hashed', 'last_login_at' => 'datetime',
+            'two_factor_secret' => 'encrypted', 'two_factor_recovery_codes' => 'encrypted:array', 'two_factor_confirmed_at' => 'datetime',
+        ];
+    }
+
+    public function passkeys(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AdminPasskey::class);
+    }
+
+    public function hasTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null;
     }
 
     public function isEditor(): bool
@@ -50,6 +66,9 @@ class AdminUser extends Authenticatable
             return true;
         }
         $parts = explode('.', (string) $routeName);
+        if (($parts[1] ?? '') === 'security') {
+            return true; // everyone manages their own two-factor and passkeys
+        }
 
         return ($parts[0] ?? '') === 'admin' && in_array($parts[1] ?? '', self::EDITOR_AREAS, true);
     }

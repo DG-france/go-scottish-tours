@@ -15,7 +15,7 @@ class ActivityLog extends Model
         Package::class => 'Package', TourType::class => 'Tour type', Destination::class => 'Destination', Page::class => 'Page',
         Post::class => 'Travel guide', Testimonial::class => 'Testimonial', Faq::class => 'FAQ', TeamMember::class => 'Team member',
         QuizStep::class => 'Hero quiz step', QuizOption::class => 'Hero quiz option', Media::class => 'Media', AdminUser::class => 'Admin user',
-        CodeSnippet::class => 'Header & Footer code', Setting::class => 'Site setting', Enquiry::class => 'Enquiry',
+        CodeSnippet::class => 'Header & Footer code', Setting::class => 'Site setting', Enquiry::class => 'Enquiry', AdminPasskey::class => 'Passkey',
     ];
 
     public const ACTIONS = [
